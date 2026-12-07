@@ -1,16 +1,42 @@
-import type { PricingColumnProps } from "@/components/ui/pricing-column";
 import { siteConfig } from "@/config/site";
 
+// Live figures of the network from the public API, as numbers: the sections
+// that show them (components/sections/network-snapshot.tsx) word and format
+// them in the page's language.
+
+// One figure of a stats section (components/sections/stats).
 export interface StatItem {
   label: string;
   value: string;
   description: string;
 }
 
+export interface NetworkStats {
+  gpus: number;
+  nodes: number;
+  users: number;
+  tflops: number;
+  countries: number;
+  frames: number;
+}
+
+export interface GpuStat {
+  model: string; // the core's name, "NVIDIA GeForce RTX 4090"
+  label: string; // as the landing page shows it, "RTX 4090" (gpuLabel)
+  total: number;
+  available: number;
+  // USD per GPU-hour: the cheapest listings (p10) of the available GPUs,
+  // null when none is available.
+  price: number | null;
+  // USD per GPU-hour that renters paid (median), null when none was rented.
+  rentedPrice: number | null;
+  aiScore: number; // 0: not measured
+}
+
 export interface OctaNetworkSnapshot {
-  statsItems: StatItem[];
-  stats2Items: StatItem[];
-  plans: PricingColumnProps[];
+  network: NetworkStats | null;
+  // RTX 30 generation and newer, fastest first (aiScore).
+  gpus: GpuStat[];
 }
 
 // `GET /network` of the public API (oas `OasWeb.Schemas.Network`), the fields used here.
@@ -26,130 +52,63 @@ interface NetworkResponse {
 interface GpuCurrentResponse {
   gpus: {
     model: string;
+    total: number;
     available: number;
-    available_price: { p10: number | null; p50: number | null };
+    available_price: { p10: number | null; p50: number | null } | null;
+    rented_price: { p50: number | null } | null;
+    // Median AI score of one GPU, 0 where none was measured.
+    ai_score: number;
   }[];
 }
 
-// Shown first, in this order; the rest by GPUs available.
-const gpuPriority: Record<string, number> = {
-  "NVIDIA H100 80GB HBM3": 100,
-  "NVIDIA A100-SXM4-40GB": 99,
-  "NVIDIA RTX A6000": 98,
-  "NVIDIA GeForce RTX 5090": 90,
-  "NVIDIA GeForce RTX 4090": 85,
-  "NVIDIA GeForce RTX 5080": 80,
-  "NVIDIA GeForce RTX 4080": 75,
-  "NVIDIA GeForce RTX 4070": 70,
-  "NVIDIA GeForce RTX 3090": 60,
-  "NVIDIA GeForce RTX 5070": 50,
-};
+// Generations older than RTX 30 (Ampere) are not offered on the landing page:
+// GTX, RTX 20xx, Quadro and Tesla cards. They stay on Pulse and in the console.
+const legacyGpu = /\bGTX\b|\bRTX 20\d0\b|\bQuadro\b|\bTesla\b/i;
 
 export const fallbackOctaNetworkSnapshot: OctaNetworkSnapshot = {
-  statsItems: [
-    {
-      value: "Global",
-      label: "GPU network:",
-      description: "Available for AI, rendering, and cloud workloads",
-    },
-    {
-      value: "P2P",
-      label: "Node marketplace:",
-      description: "Providers offering compute power directly",
-    },
-    {
-      value: "Pay as you go",
-      label: "Access model:",
-      description: "No subscriptions required",
-    },
-  ],
-  stats2Items: [
-    {
-      value: "On demand",
-      label: "Raw Power Unleashed",
-      description: "Global GPU compute when your workload needs it",
-    },
-    {
-      value: "Worldwide",
-      label: "Global Reach",
-      description: "Decentralized compute locations",
-    },
-    {
-      value: "Distributed",
-      label: "Frames Rendered",
-      description: "Rendering across the global network",
-    },
-  ],
-  plans: [],
+  network: null,
+  gpus: [],
 };
 
-const formatCount = (n: number) => Math.round(n).toLocaleString("en-US");
-
-function toPlans(gpus: GpuCurrentResponse["gpus"]): PricingColumnProps[] {
-  return gpus
-    .flatMap((gpu) => {
-      const price = gpu.available_price.p10 ?? gpu.available_price.p50;
-      return gpu.available > 0 && price ? [{ ...gpu, price }] : [];
-    })
-    .sort(
-      (a, b) =>
-        (gpuPriority[b.model] ?? 0) - (gpuPriority[a.model] ?? 0) ||
-        b.available - a.available,
-    )
-    .map((gpu) => ({
-      name: gpu.model.replace(/NVIDIA\s*|GeForce\s*/g, "").trim(),
-      description: `${gpu.available} available`,
-      price: (gpu.price / 1_000_000).toFixed(2),
-      priceNote: "per hour",
-      cta: {
-        label: "Rent now",
-        href: siteConfig.console.compute,
-        variant: "glow" as const,
-      },
-    }));
+// A model as the landing page names it: no vendor or GeForce, and the long
+// suffixes cut to the word that tells models apart.
+// "NVIDIA RTX PRO 6000 Blackwell Workstation Edition" -> "RTX PRO 6000 Workstation",
+// "NVIDIA RTX 4000 Ada Generation" -> "RTX 4000 Ada". Radeon stays: it names the
+// vendor where the model alone ("AI PRO R9700") would not. The console has its
+// own, shorter rule (cube `HardwareNameSanitizer.compact_gpu_label`).
+export function gpuLabel(model: string): string {
+  return model
+    .replace(/\b(NVIDIA|GeForce|AMD)\b/gi, " ")
+    .replace(/\bBlackwell\b/gi, " ")
+    .replace(/\bEdition\b/gi, " ")
+    .replace(/\bAda Generation\b/gi, "Ada")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
-function normalizeOctaNetworkData(
-  network: NetworkResponse,
-  gpus: GpuCurrentResponse,
-): OctaNetworkSnapshot {
-  return {
-    statsItems: [
-      {
-        value: formatCount(network.power.gpus),
-        label: "Total GPUs:",
-        description: "Online in the network",
-      },
-      {
-        value: formatCount(network.nodes.online),
-        label: "Total nodes:",
-        description: "Offering Compute Power",
-      },
-      {
-        value: formatCount(network.users.total),
-        label: "Registered users:",
-        description: "Users & Growing",
-      },
-    ],
-    stats2Items: [
-      {
-        value: formatCount(network.power.tflops),
-        label: "Raw Power Unleashed",
-        description: "Global TFLOPS on Demand",
-      },
-      {
-        value: formatCount(network.nodes.countries),
-        label: "Global Reach",
-        description: "Countries",
-      },
-      {
-        value: formatCount(network.render.frames_total),
-        label: "Frames Rendered",
-        description: "By OctaRender",
-      },
-    ],
-    plans: toPlans(gpus.gpus),
-  };
+const usd = (micro: number | null | undefined) =>
+  micro ? micro / 1_000_000 : null;
+
+function toGpuStats(gpus: GpuCurrentResponse["gpus"]): GpuStat[] {
+  return (
+    gpus
+      .filter((gpu) => !legacyGpu.test(gpu.model))
+      .map((gpu) => ({
+        model: gpu.model,
+        label: gpuLabel(gpu.model),
+        total: gpu.total ?? 0,
+        available: gpu.available ?? 0,
+        price:
+          gpu.available > 0
+            ? usd(gpu.available_price?.p10 ?? gpu.available_price?.p50)
+            : null,
+        rentedPrice: usd(gpu.rented_price?.p50),
+        aiScore: gpu.ai_score ?? 0,
+      }))
+      // Fastest first (the platform's own AI benchmark), so a new flagship
+      // leads without a hand-kept list; unmeasured models (score 0) go last.
+      .sort((a, b) => b.aiScore - a.aiScore || b.available - a.available)
+  );
 }
 
 async function fetchJson<T>(path: string, signal: AbortSignal): Promise<T> {
@@ -172,7 +131,17 @@ export async function getOctaNetworkSnapshot(): Promise<OctaNetworkSnapshot> {
       fetchJson<GpuCurrentResponse>("/stats/gpu/current", controller.signal),
     ]);
 
-    return normalizeOctaNetworkData(network, gpus);
+    return {
+      network: {
+        gpus: network.power.gpus,
+        nodes: network.nodes.online,
+        users: network.users.total,
+        tflops: network.power.tflops,
+        countries: network.nodes.countries,
+        frames: network.render.frames_total,
+      },
+      gpus: toGpuStats(gpus.gpus),
+    };
   } catch {
     return fallbackOctaNetworkSnapshot;
   } finally {

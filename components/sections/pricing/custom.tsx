@@ -1,4 +1,4 @@
-import { cn } from "@/lib/utils";
+import { cn, linkTarget } from "@/lib/utils";
 
 import Glow from "../../ui/glow";
 import {
@@ -11,6 +11,7 @@ interface PricingProps {
   title: string;
   description: string;
   plans: PricingColumnProps[];
+  more?: { label: string; href: string };
   className?: string;
 }
 
@@ -18,6 +19,7 @@ export default function Pricing({
   title,
   description,
   plans,
+  more,
   className,
 }: PricingProps) {
   return (
@@ -41,6 +43,16 @@ export default function Pricing({
             <PricingColumn key={plan.name} {...plan} />
           ))}
         </div>
+
+        {more && (
+          <a
+            href={more.href}
+            {...linkTarget(more.href)}
+            className="text-muted-foreground hover:text-foreground text-sm font-medium underline-offset-4 hover:underline"
+          >
+            {more.label}
+          </a>
+        )}
       </div>
     </Section>
   );

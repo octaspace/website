@@ -17,9 +17,10 @@ interface HeroButtonProps {
 
 interface HeroLayersProps {
   title: string;
-  description: string;
+  description: ReactNode;
   buttons?: HeroButtonProps[] | false;
   className?: string;
+  screenshotAlts?: { vpn: string; nodes: string; apps: string };
   mockups?:
     | {
         left: ReactNode;
@@ -40,27 +41,32 @@ export default function Hero({
     },
   ],
   className,
+  screenshotAlts = {
+    vpn: "OctaVPN marketplace screenshot",
+    nodes: "OctaSpace node marketplace screenshot",
+    apps: "OctaSpace application marketplace screenshot",
+  },
   mockups = {
     left: (
       <Screenshot
-        src="/img/VPNmarket.png"
-        alt="OctaVPN marketplace screenshot"
+        src="/img/VPNmarket.webp"
+        alt={screenshotAlts.vpn}
         width={1248}
         height={765}
       />
     ),
     center: (
       <Screenshot
-        src="/img/nodes.png"
-        alt="OctaSpace node marketplace screenshot"
+        src="/img/nodes.webp"
+        alt={screenshotAlts.nodes}
         width={1248}
         height={765}
       />
     ),
     right: (
       <Screenshot
-        src="/img/marketplace1.png"
-        alt="OctaSpace application marketplace screenshot"
+        src="/img/marketplace1.webp"
+        alt={screenshotAlts.apps}
         width={1248}
         height={765}
       />
@@ -79,11 +85,11 @@ export default function Hero({
           <h1 className="animate-appear from-foreground to-foreground dark:to-muted-foreground inline-block max-w-[840px] bg-linear-to-r bg-clip-text text-4xl leading-tight font-semibold text-balance text-transparent drop-shadow-2xl sm:text-5xl sm:leading-tight lg:text-6xl lg:leading-tight">
             {title}
           </h1>
-          <p className="text-md animate-appear text-muted-foreground max-w-[840px] font-medium text-balance opacity-0 delay-100 lg:text-xl">
+          <div className="text-md animate-appear text-muted-foreground flex max-w-[840px] flex-col gap-3 font-medium text-balance opacity-0 delay-100 lg:text-xl">
             {description}
-          </p>
+          </div>
           {buttons !== false && buttons.length > 0 && (
-            <div className="animate-appear flex gap-4 opacity-0 delay-300">
+            <div className="animate-appear flex flex-wrap gap-4 opacity-0 delay-300">
               {buttons.map((button, index) => (
                 <Button
                   key={index}

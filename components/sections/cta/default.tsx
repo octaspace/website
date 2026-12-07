@@ -27,7 +27,7 @@ export default function CTA({ title, buttons, className }: CTAProps) {
           {title}
         </h2>
         {buttons.length > 0 && (
-          <div className="flex justify-center gap-4">
+          <div className="flex flex-wrap justify-center gap-4">
             {buttons.map((button, index) => (
               <Button
                 key={index}

@@ -29,7 +29,7 @@ function MockupBrowserIllustration({ className }: { className?: string }) {
               </div>
             </div>
             <Screenshot
-              src="/img/marketplace1.png"
+              src="/img/marketplace1.webp"
               alt="OctaSpace marketplace screenshot"
               width={1340}
               height={820}

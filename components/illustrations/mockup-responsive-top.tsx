@@ -21,7 +21,7 @@ function MockupResponsiveTopIllustration({
         >
           <Mockup type="responsive">
             <Screenshot
-              src="/img/render2.png"
+              src="/img/render2.webp"
               alt="Launch UI app screenshot"
               width={1340}
               height={820}

@@ -14,9 +14,14 @@ export const siteConfig = {
     apps: `${consoleUrl}/marketplace/apps`,
     vpn: `${consoleUrl}/marketplace/vpn`,
     render: `${consoleUrl}/render`,
+    // Pulse: live GPU market prices, and the host earnings calculator (its
+    // first mode is "earn"). Indexable pages of the console.
+    pulse: `${consoleUrl}/pulse`,
+    hostCalculator: `${consoleUrl}/pulse#pulse-calc`,
   },
   links: {
     docs: "https://docs.octa.space/",
+    nodeInstall: "https://docs.octa.space/node-installation",
     privacy: "https://docs.octa.space/privacy-policy",
     terms: "https://docs.octa.space/terms-and-conditions",
     blog: "https://blog.octa.space/",
@@ -34,3 +39,14 @@ export const siteConfig = {
 };
 
 export type SiteConfig = typeof siteConfig;
+
+// A GPU model's Pulse page (`/pulse/gpus/:slug`). The slug is the console's
+// `Marketplace::DataNormalizer.normalize_gpu_key` of the core's model name:
+// "NVIDIA GeForce RTX 4090" -> "nvidia-geforce-rtx-4090".
+export function pulseGpuUrl(model: string): string {
+  const slug = model
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  return `${consoleUrl}/pulse/gpus/${slug}`;
+}

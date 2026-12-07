@@ -1,6 +1,7 @@
 import { Menu } from "lucide-react";
 
 import { siteConfig } from "@/config/site";
+import { type Dictionary, type Locale, localePath } from "@/lib/i18n";
 import { linkTarget } from "@/lib/utils";
 
 import OctaLogo from "../../logos/octa";
@@ -11,34 +12,71 @@ import {
   NavbarRight,
 } from "../../ui/navbar";
 import { Sheet, SheetContent, SheetTrigger } from "../../ui/sheet";
+import LanguageSwitcher from "../language-switcher";
 
 const name = "OctaSpace";
 
-const mobileLinks = [
-  { text: "Get Started", href: siteConfig.console.compute },
-  { text: "Documentation", href: siteConfig.links.docs },
-  { text: "OctaRender", href: siteConfig.console.render },
-  { text: "OctaSpace Console", href: siteConfig.console.home },
-];
+export default function Navbar({
+  t,
+  languageLabel,
+  locale,
+}: {
+  t: Dictionary["nav"];
+  languageLabel: string;
+  locale: Locale;
+}) {
+  // Shown inline from lg up (German and Ukrainian labels are long); the phone
+  // and tablet menu lists them after Get Started.
+  const links = [
+    { text: t.gpuPrices, href: siteConfig.console.pulse },
+    { text: t.earn, href: siteConfig.console.hostCalculator },
+    { text: t.render, href: siteConfig.console.render },
+    { text: t.docs, href: siteConfig.links.docs },
+    { text: t.blog, href: siteConfig.links.blog },
+  ];
+  const mobileLinks = [
+    { text: t.getStarted, href: siteConfig.console.compute },
+    ...links,
+    { text: t.console, href: siteConfig.console.home },
+  ];
+  const home = localePath(locale);
 
-export default function Navbar() {
   return (
-    <header className="fade-bottom sticky top-0 z-50 px-4 pb-1 backdrop-blur-lg">
+    <header
+      data-placement="navbar"
+      className="fade-bottom sticky top-0 z-50 px-4 pb-1 backdrop-blur-lg"
+    >
       <div className="max-w-container mx-auto">
         <NavbarComponent>
           <NavbarLeft>
-            <a href="/" className="flex items-center gap-2 text-xl font-bold">
+            <a
+              href={home}
+              className="flex items-center gap-2 text-xl font-bold"
+            >
               <OctaLogo className="h-8 w-auto" />
               {name}
             </a>
           </NavbarLeft>
           <NavbarRight>
+            <div className="hidden items-center gap-6 text-sm lg:flex">
+              {links.map((link) => (
+                <a
+                  key={link.text}
+                  href={link.href}
+                  {...linkTarget(link.href)}
+                  className="text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  {link.text}
+                </a>
+              ))}
+            </div>
+            <LanguageSwitcher current={locale} label={languageLabel} />
             <Button variant="outline" asChild>
               <a
                 href={siteConfig.console.compute}
                 {...linkTarget(siteConfig.console.compute)}
               >
-                Get Started
+                {t.getStarted}
               </a>
             </Button>
             <Sheet>
@@ -46,16 +84,19 @@ export default function Navbar() {
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="shrink-0 md:hidden"
+                  className="shrink-0 lg:hidden"
                 >
                   <Menu className="size-5" />
-                  <span className="sr-only">Toggle navigation menu</span>
+                  <span className="sr-only">{t.menu}</span>
                 </Button>
               </SheetTrigger>
               <SheetContent side="right">
-                <nav className="grid gap-6 text-lg font-medium">
+                <nav
+                  data-placement="navbar_mobile"
+                  className="grid gap-6 text-lg font-medium"
+                >
                   <a
-                    href="/"
+                    href={home}
                     className="flex items-center gap-2 text-xl font-bold"
                   >
                     <span>{name}</span>

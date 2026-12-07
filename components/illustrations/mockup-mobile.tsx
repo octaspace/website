@@ -15,7 +15,7 @@ function MockupMobileIllustration() {
       >
         <Mockup type="mobile">
           <Screenshot
-            src="/img/VPN.jpg"
+            src="/img/VPN.webp"
             alt="Launch UI app screenshot"
             width={350}
             height={765}

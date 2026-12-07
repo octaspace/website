@@ -6,6 +6,6 @@ module.exports = {
     sitemapSize: 5000,               // optional, for large sites
     changefreq: 'daily',
     priority: 0.7,
-    exclude: ['/api/*', '/admin/*'], // optional: block non-public pages
+    exclude: ['/llms.txt', '/api/*', '/admin/*'], // optional: block non-public pages
   };
   
