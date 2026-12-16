@@ -175,7 +175,8 @@ function trackConsoleClicks() {
       "other";
     w.gtag("event", "console_click", {
       placement,
-      link_url: link.href,
+      // without the source parameters SourceParams adds
+      link_url: link.href.replace(/\?[^#]*/, ""),
       link_text: link.textContent?.trim().slice(0, 100),
     });
   };
@@ -230,7 +231,7 @@ export default function CookieConsent({ t }: { t: Dictionary["consent"] }) {
           <a
             href={siteConfig.links.privacy}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="noopener"
             className="text-foreground underline underline-offset-4"
           >
             {t.privacy}

@@ -3,6 +3,7 @@ import "@/app/globals.css";
 import type { CSSProperties } from "react";
 
 import CookieConsent from "@/components/analytics/consent";
+import SourceParams from "@/components/analytics/source-params";
 import Footer from "@/components/sections/footer/default";
 import Navbar from "@/components/sections/navbar/sticky";
 import { siteConfig } from "@/config/site";
@@ -66,6 +67,7 @@ export default function RootShell({
       <body className={`${inter.className} bg-background antialiased`}>
         {/* Google Analytics: loaded by the banner, only with consent. */}
         <CookieConsent t={t.consent} />
+        <SourceParams />
 
         <script
           id="json-ld-organization"

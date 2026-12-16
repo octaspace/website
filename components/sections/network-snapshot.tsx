@@ -11,6 +11,7 @@ import {
   type OctaNetworkSnapshot,
   type StatItem,
 } from "@/lib/octa-network";
+import { linkTarget } from "@/lib/utils";
 
 import Pricing from "./pricing/custom";
 import Stats from "./stats/default";
@@ -222,8 +223,7 @@ export function HostEarnings({ t }: { t: Dictionary["host"] }) {
           >
             <a
               href={pulseGpuUrl(gpu.model)}
-              target="_blank"
-              rel="noopener noreferrer"
+              {...linkTarget(pulseGpuUrl(gpu.model))}
               className="underline-offset-4 hover:underline"
             >
               {gpu.label}
