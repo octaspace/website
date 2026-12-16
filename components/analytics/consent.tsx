@@ -79,7 +79,9 @@ type GtagWindow = Window & {
 
 const gtagWindow = () => window as unknown as GtagWindow;
 
-function readChoice(): boolean | null {
+export const SOURCE_CONSENT = "octa:source-consent";
+
+export function readChoice(): boolean | null {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "null");
     return saved?.v === CONSENT_VERSION && typeof saved.analytics === "boolean"
@@ -169,14 +171,19 @@ function trackConsoleClicks() {
     if (!w.octaGaLoaded || w[`ga-disable-${GA_ID}`] || !w.gtag) return;
     const link = (event.target as Element | null)?.closest?.("a[href]");
     if (!(link instanceof HTMLAnchorElement)) return;
-    if (new URL(link.href).host !== consoleHost) return;
+    const url = new URL(link.href);
+    if (url.host !== consoleHost) return;
+    const origin = new URLSearchParams(url.hash.slice(1)).get("octa_origin");
     const placement =
       link.closest<HTMLElement>("[data-placement]")?.dataset.placement ??
       "other";
     w.gtag("event", "console_click", {
       placement,
-      // without the source parameters SourceParams adds
-      link_url: link.href.replace(/\?[^#]*/, ""),
+      // Aggregate delivery diagnostics only. Keep the referring host and
+      // website visit time out of the GA click payload.
+      website_origin:
+        origin === null ? "absent" : origin ? "external" : "unknown",
+      link_url: link.href.split(/[?#]/)[0],
       link_text: link.textContent?.trim().slice(0, 100),
     });
   };
@@ -212,6 +219,9 @@ export default function CookieConsent({ t }: { t: Dictionary["consent"] }) {
 
   const answer = (analytics: boolean) => {
     saveChoice(analytics);
+    window.dispatchEvent(
+      new CustomEvent(SOURCE_CONSENT, { detail: analytics }),
+    );
     if (analytics) loadAnalytics();
     else stopAnalytics();
     setOpen(false);
