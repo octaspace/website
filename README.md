@@ -91,3 +91,24 @@ public/                 # Статические ассеты (изображе�
 ## Деплой
 
 Сайт собирается как статический экспорт и публикуется на GitHub Pages через workflow `.github/workflows/gh-pages.yml` при пуше тега вида `v*`.
+
+## Passing the first website visit to Cube
+
+`SourceParams` runs in every language before the analytics listener. For a visit
+from YouTube to the German home page, a link to the console looks like
+`https://console.octa.space/pulse#octa_origin=youtube.com&landing=%2Fde&at=1797432100`.
+An existing calculator link adds `&anchor=pulse-calc`. Keep `rel="noopener"` on
+these links. Cube requires the normal octa.space Referer to accept this context.
+
+The site forwards an external hostname, a public locale path and Unix seconds.
+It never forwards a referring URL or video path. A language switch carries the
+same context for up to one hour. Rejecting analytics clears it and restores
+the original links. A reload may lose the context. No attribution cookie or
+web storage is used. Incoming campaign parameters still travel in the query,
+and hand-tagged destinations retain their own tags. With analytics enabled,
+the GA `console_click` event reports `website_origin` as `external`, `unknown`
+or `absent`, without including the fragment in the event's link URL.
+
+Deploy Cube and its database changes first. Test with Node 22.6+ using
+`node --experimental-strip-types --test components/analytics/attribution.test.mjs`
+and run `npm run build` for the static export.
