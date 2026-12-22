@@ -66,6 +66,9 @@ function useNetworkSnapshot() {
 }
 
 const count = (n: number, intl: string) => Math.round(n).toLocaleString(intl);
+// "156M", "156 млн": for figures too long for a card.
+const compact = (n: number, intl: string) =>
+  n.toLocaleString(intl, { notation: "compact", maximumFractionDigits: 0 });
 const dollars = (n: number) => n.toFixed(2);
 
 const offered = (gpus: GpuStat[]) =>
@@ -89,8 +92,14 @@ export function NetworkStatsGridBoxed({
   const items = network
     ? [
         stat(count(network.gpus, intl), t.gpus),
-        stat(count(network.nodes, intl), t.nodes),
-        stat(count(network.users, intl), t.users),
+        stat(compact(network.sessions, intl), {
+          label: t.sessions.label,
+          description: format(t.sessions.description, {
+            count: count(network.sessionsDay, intl),
+          }),
+        }),
+        stat(count(network.sessionsRunning, intl), t.running),
+        stat(compact(network.aiTokens, intl), t.tokens),
       ]
     : [t.fallback.gpus, t.fallback.nodes, t.fallback.access];
 

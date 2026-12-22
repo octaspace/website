@@ -35,8 +35,18 @@ const de: Dictionary = {
     description:
       "Vom Training von KI-Modellen bis zu komplexen Simulationen: Tausende Nutzer vertrauen auf unsere dezentrale Recheninfrastruktur. Unser wachsendes Netzwerk gibt dir jederzeit Zugriff auf einen großen, weltweiten Pool an Rechenleistung.",
     gpus: { label: "GPUs gesamt:", description: "Online im Netzwerk" },
-    nodes: { label: "Nodes gesamt:", description: "Bieten Rechenleistung an" },
-    users: { label: "Registrierte Nutzer:", description: "Und es werden mehr" },
+    sessions: {
+      label: "Gestartete Sessions:",
+      description: "{count} in den letzten 24 Stunden",
+    },
+    running: {
+      label: "Laufen gerade:",
+      description: "Aktive Sessions",
+    },
+    tokens: {
+      label: "KI-Tokens verarbeitet:",
+      description: "Von Modellen auf OctaSpace",
+    },
     tflops: {
       label: "Rohe Rechenleistung",
       description: "TFLOPS weltweit auf Abruf",

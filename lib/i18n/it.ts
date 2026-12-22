@@ -35,8 +35,18 @@ const it: Dictionary = {
     description:
       "Dall'addestramento di modelli IA alle simulazioni complesse, migliaia di utenti si affidano alla nostra infrastruttura di calcolo decentralizzata. La nostra rete in crescita ti dà sempre accesso a un enorme pool di risorse di calcolo in tutto il mondo.",
     gpus: { label: "GPU totali:", description: "Online nella rete" },
-    nodes: { label: "Nodi totali:", description: "Offrono potenza di calcolo" },
-    users: { label: "Utenti registrati:", description: "E sono in crescita" },
+    sessions: {
+      label: "Sessioni avviate:",
+      description: "{count} nelle ultime 24 ore",
+    },
+    running: {
+      label: "In esecuzione ora:",
+      description: "Sessioni attive",
+    },
+    tokens: {
+      label: "Token IA elaborati:",
+      description: "Dai modelli su OctaSpace",
+    },
     tflops: {
       label: "Potenza pura",
       description: "TFLOPS globali su richiesta",

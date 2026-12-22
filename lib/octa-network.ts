@@ -18,6 +18,10 @@ export interface NetworkStats {
   tflops: number;
   countries: number;
   frames: number;
+  sessions: number; // ever started
+  sessionsDay: number; // started in the last 24 hours
+  sessionsRunning: number;
+  aiTokens: number; // of all time
 }
 
 export interface GpuStat {
@@ -45,6 +49,9 @@ interface NetworkResponse {
   power: { gpus: number; tflops: number };
   users: { total: number };
   render: { frames_total: number };
+  sessions: { running: number; total: number; last_24h: number };
+  // `total` covers the last 30 days; an older core sends no `all_time`.
+  ai: { total: { tokens: number }; all_time?: { tokens: number } };
 }
 
 // `GET /stats/gpu/current` (oas `OasWeb.Schemas.GpuCurrent`). Prices are
@@ -139,6 +146,10 @@ export async function getOctaNetworkSnapshot(): Promise<OctaNetworkSnapshot> {
         tflops: network.power.tflops,
         countries: network.nodes.countries,
         frames: network.render.frames_total,
+        sessions: network.sessions.total,
+        sessionsDay: network.sessions.last_24h,
+        sessionsRunning: network.sessions.running,
+        aiTokens: (network.ai.all_time ?? network.ai.total).tokens,
       },
       gpus: toGpuStats(gpus.gpus),
     };

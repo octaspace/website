@@ -41,8 +41,18 @@ const en = {
     description:
       "From AI model training to complex simulations, thousands of users trust our decentralized compute infrastructure to provide the power they need. Our robust and growing system ensures you always have access to a massive pool of global compute resources.",
     gpus: { label: "Total GPUs:", description: "Online in the network" },
-    nodes: { label: "Total nodes:", description: "Offering Compute Power" },
-    users: { label: "Registered users:", description: "Users & Growing" },
+    sessions: {
+      label: "Sessions launched:",
+      description: "{count} in the last 24 hours",
+    },
+    running: {
+      label: "Running now:",
+      description: "Active sessions",
+    },
+    tokens: {
+      label: "AI tokens served:",
+      description: "By models on OctaSpace",
+    },
     tflops: {
       label: "Raw Power Unleashed",
       description: "Global TFLOPS on Demand",
