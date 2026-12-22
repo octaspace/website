@@ -66,8 +66,8 @@ export default function RootShell({
     <html lang={locale} style={{ colorScheme: "dark" }} className="dark">
       <body className={`${inter.className} bg-background antialiased`}>
         {/* Google Analytics: loaded by the banner, only with consent. */}
-        <CookieConsent t={t.consent} />
         <SourceParams />
+        <CookieConsent t={t.consent} />
 
         <script
           id="json-ld-organization"
