@@ -7,7 +7,7 @@ function Section({ className, ...props }: React.ComponentProps<"section">) {
     <section
       data-slot="section"
       className={cn(
-        "bg-background text-foreground px-4 py-12 sm:py-24 md:py-32",
+        "bg-background text-foreground px-4 py-10 sm:py-16 md:py-20",
         className,
       )}
       {...props}

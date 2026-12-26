@@ -16,7 +16,7 @@ export function homeMetadata(locale: Locale): Metadata {
   const { meta } = getDictionary(locale);
   const url = new URL(localePath(locale), siteConfig.url).toString();
   const languages = Object.fromEntries([
-    ...locales.map((code) => [code, localePath(code)]),
+    ...locales.map((code) => [localeTags[code].lang, localePath(code)]),
     ["x-default", localePath("en")],
   ]);
 

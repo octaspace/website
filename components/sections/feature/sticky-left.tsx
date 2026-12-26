@@ -24,7 +24,7 @@ export default function FeatureStickyLeft({
   return (
     <Section
       className={cn(
-        "border-border dark:border-border/15 relative max-md:mb-16 max-md:max-h-[850px] max-md:overflow-hidden max-md:border-b max-sm:max-h-[650px]",
+        "border-border dark:border-border/15 relative max-md:mb-6 max-md:max-h-[850px] max-md:overflow-hidden max-md:border-b max-sm:max-h-[650px]",
         className,
       )}
     >

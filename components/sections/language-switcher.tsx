@@ -4,7 +4,13 @@ import { Check, ChevronDown } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
-import { type Locale, localeNames, localePath, locales } from "@/lib/i18n";
+import {
+  type Locale,
+  localeNames,
+  localePath,
+  locales,
+  localeTags,
+} from "@/lib/i18n";
 
 import Flag from "../logos/flags";
 
@@ -91,8 +97,8 @@ export default function LanguageSwitcher({
               <li key={locale}>
                 <a
                   href={localePath(locale)}
-                  hrefLang={locale}
-                  lang={locale}
+                  hrefLang={localeTags[locale].lang}
+                  lang={localeTags[locale].lang}
                   aria-current={locale === current ? "page" : undefined}
                   className="hover:bg-muted flex items-center gap-3 rounded px-3 py-2 text-sm transition-colors"
                 >

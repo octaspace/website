@@ -1,6 +1,8 @@
+// Keep in step with cube's `Acquisition::WebsiteOrigin::LANDINGS`, which ignores
+// the origin of a visitor who came through a page it does not know.
 // The only public entry pages of the static export. Do not forward arbitrary
 // paths, queries, or the path of the referring page.
-const LANDINGS = ["/", "/de", "/it", "/ru", "/uk"];
+const LANDINGS = ["/", "/de", "/it", "/ru", "/uk", "/zh"];
 const SOURCE_PARAMS = [
   "utm_source",
   "utm_medium",

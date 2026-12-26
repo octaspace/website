@@ -148,6 +148,40 @@ const it: Dictionary = {
       alt: "Screenshot: configurazione di un deploy su OctaSpace",
     },
   },
+  agents: {
+    title: "Lascia che sia il tuo agente AI a noleggiare la GPU",
+    description:
+      "Collega una volta il tuo agente a OctaSpace tramite MCP, poi chiedi con parole semplici. Trova una macchina, esegue il lavoro via SSH, riporta i risultati e ferma la macchina.",
+    points: [
+      {
+        title: "Descrivi il risultato",
+        description:
+          "Trascrivere registrazioni, fare il fine-tuning di un modello, eseguire test CUDA. Al noleggio, alla configurazione e alla pulizia pensa l'agente.",
+      },
+      {
+        title: "Ogni noleggio ha dei limiti",
+        description:
+          "Prezzo orario, tempo e costo totale. Una macchina dimenticata si ferma da sola, anche se il tuo portatile è in standby.",
+      },
+      {
+        title: "Niente da installare",
+        description:
+          "Aggiungi un indirizzo e la tua chiave API alle impostazioni dell'agente. Bastano circa cinque minuti.",
+      },
+    ],
+    worksWith: "Funziona con",
+    connect: "Collega il tuo agente",
+    prompts: "Esempi di prompt",
+    example: {
+      prompt: "Trascrivi ./recordings su una GPU a noleggio. Spendi al massimo 1 $.",
+      found: "RTX 4090, 24 GB, Germania, 0,47 $ all'ora",
+      rented: "Limiti: 60 minuti, 1 $",
+      work: "Copia le registrazioni via SSH, esegue Whisper, riporta le trascrizioni",
+      stopped: "La macchina è ferma",
+      done: "Fatto: 12 registrazioni, 12 trascrizioni. La macchina è rimasta attiva 25 minuti ed è costata 0,21 $.",
+      note: "Un esempio. I prezzi dipendono dalla macchina.",
+    },
+  },
   features: {
     title:
       "Le funzionalità del marketplace OctaSpace per IA, GPU e cloud computing",
@@ -279,6 +313,11 @@ const it: Dictionary = {
           "Sì. Tutto ciò che fai nella console è disponibile tramite l'API REST, la CLI e gli SDK per Go e JavaScript. Trovi i dettagli nella documentazione.",
       },
       {
+        question: "Un agente AI può noleggiare GPU per me?",
+        answer:
+          "Sì. Aggiungi il server MCP di OctaSpace, con la tua chiave API, a Claude Code, Codex, opencode, Cursor o a un altro agente che supporta MCP. L'agente può cercare, noleggiare, prolungare e fermare le macchine. Ogni suo noleggio ha un limite di tempo e uno di costo. I limiti proteggono dagli errori; l'unico tetto assoluto è il tuo saldo, quindi tieni sul conto solo quanto sei disposto a spendere.",
+      },
+      {
         question: "Come offro le mie GPU?",
         answer:
           "Crea una chiave di registrazione nella console (Hosting → Add a node) ed esegui l'installer con un solo comando sulla tua macchina. Un nodo di calcolo dovrebbe avere 8 core CPU, 32 GB di RAM, 500 GB di spazio libero e una GPU NVIDIA serie RTX 30 o più recente. Tu fissi i prezzi e tieni l'85% di quanto pagano i clienti.",
@@ -298,8 +337,10 @@ const it: Dictionary = {
     earn: "Guadagna con la tua GPU",
     vpn: "VPN",
     render: "OctaRender",
+    agents: "Agenti AI (MCP)",
     resources: "Risorse",
     docs: "Documentazione",
+    developers: "API, CLI e SDK",
     blog: "Blog",
     support: "Supporto",
     contact: "Contatti",

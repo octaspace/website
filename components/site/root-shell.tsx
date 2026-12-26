@@ -8,7 +8,7 @@ import Footer from "@/components/sections/footer/default";
 import Navbar from "@/components/sections/navbar/sticky";
 import { siteConfig } from "@/config/site";
 import { inter } from "@/lib/fonts";
-import { getDictionary, type Locale } from "@/lib/i18n";
+import { getDictionary, type Locale, localeTags } from "@/lib/i18n";
 
 // Maps the semantic theme variables to the `octa` brand (styles/theme.css).
 const octaBrand = {
@@ -19,6 +19,10 @@ const octaBrand = {
   "--muted": "var(--background-titanium)",
   "--radius": "var(--radius-default)",
 } as CSSProperties;
+
+// Inter has no Chinese characters: they come from the system's own font, a web
+// font of them would weigh megabytes.
+const chineseFonts = `${inter.style.fontFamily}, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", sans-serif`;
 
 const organizationJsonLd = {
   "@context": "https://schema.org",
@@ -63,8 +67,15 @@ export default function RootShell({
   const t = getDictionary(locale);
 
   return (
-    <html lang={locale} style={{ colorScheme: "dark" }} className="dark">
-      <body className={`${inter.className} bg-background antialiased`}>
+    <html
+      lang={localeTags[locale].lang}
+      style={{ colorScheme: "dark" }}
+      className="dark"
+    >
+      <body
+        className={`${inter.className} bg-background antialiased`}
+        style={locale === "zh" ? { fontFamily: chineseFonts } : undefined}
+      >
         {/* Google Analytics: loaded by the banner, only with consent. */}
         <SourceParams />
         <CookieConsent t={t.consent} />

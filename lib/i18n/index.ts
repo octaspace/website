@@ -3,10 +3,12 @@ import en, { type Dictionary } from "./en";
 import it from "./it";
 import ru from "./ru";
 import uk from "./uk";
+import zh from "./zh";
 
-// The landing page's languages: the console's (en, de, it, uk) and Russian.
-// English lives at /, the others under their code (/de, /it, /uk, /ru).
-export const locales = ["en", "de", "it", "uk", "ru"] as const;
+// The landing page's languages, the same as the console's.
+// English lives at /, the others under their code (/de, /it, /uk, /ru, /zh).
+// A new one also goes to LANDINGS in components/analytics/attribution.ts.
+export const locales = ["en", "de", "it", "uk", "ru", "zh"] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "en";
 export const localizedLocales = locales.filter(
@@ -19,18 +21,24 @@ export const localeNames: Record<Locale, string> = {
   it: "Italiano",
   uk: "Українська",
   ru: "Русский",
+  zh: "简体中文",
 };
 
-// Open Graph and number formatting.
-export const localeTags: Record<Locale, { og: string; intl: string }> = {
-  en: { og: "en_US", intl: "en-US" },
-  de: { og: "de_DE", intl: "de-DE" },
-  it: { og: "it_IT", intl: "it-IT" },
-  uk: { og: "uk_UA", intl: "uk-UA" },
-  ru: { og: "ru_RU", intl: "ru-RU" },
+// `lang` is for <html lang> and hreflang (Chinese names its script), the
+// others for Open Graph and number formatting.
+export const localeTags: Record<
+  Locale,
+  { lang: string; og: string; intl: string }
+> = {
+  en: { lang: "en", og: "en_US", intl: "en-US" },
+  de: { lang: "de", og: "de_DE", intl: "de-DE" },
+  it: { lang: "it", og: "it_IT", intl: "it-IT" },
+  uk: { lang: "uk", og: "uk_UA", intl: "uk-UA" },
+  ru: { lang: "ru", og: "ru_RU", intl: "ru-RU" },
+  zh: { lang: "zh-Hans", og: "zh_CN", intl: "zh-CN" },
 };
 
-const dictionaries: Record<Locale, Dictionary> = { en, de, it, uk, ru };
+const dictionaries: Record<Locale, Dictionary> = { en, de, it, uk, ru, zh };
 
 export function isLocale(value: string): value is Locale {
   return (locales as readonly string[]).includes(value);

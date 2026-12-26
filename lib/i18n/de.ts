@@ -148,6 +148,40 @@ const de: Dictionary = {
       alt: "Screenshot: Konfiguration eines Deployments bei OctaSpace",
     },
   },
+  agents: {
+    title: "Lass deinen KI-Agenten die GPU mieten",
+    description:
+      "Verbinde deinen Agenten einmal per MCP mit OctaSpace und beschreibe die Aufgabe in einfachen Worten. Er findet eine Maschine, erledigt den Job über SSH, holt die Ergebnisse zurück und stoppt die Maschine.",
+    points: [
+      {
+        title: "Beschreibe das Ergebnis",
+        description:
+          "Aufnahmen transkribieren, ein Modell feintunen, CUDA-Tests ausführen. Mieten, Einrichten und Aufräumen übernimmt der Agent.",
+      },
+      {
+        title: "Jede Miete hat Limits",
+        description:
+          "Preis pro Stunde, Zeit und Gesamtkosten. Eine vergessene Maschine stoppt von selbst, auch wenn dein Laptop schläft.",
+      },
+      {
+        title: "Nichts zu installieren",
+        description:
+          "Trage eine Adresse und deinen API-Schlüssel in die Einstellungen deines Agenten ein. Das dauert etwa fünf Minuten.",
+      },
+    ],
+    worksWith: "Funktioniert mit",
+    connect: "Agenten verbinden",
+    prompts: "Beispiel-Prompts",
+    example: {
+      prompt: "Transkribiere ./recordings auf einer gemieteten GPU. Gib höchstens 1 $ aus.",
+      found: "RTX 4090, 24 GB, Deutschland, 0,47 $ pro Stunde",
+      rented: "Limits: 60 Minuten, 1 $",
+      work: "Kopiert die Aufnahmen über SSH, startet Whisper, kopiert die Transkripte zurück",
+      stopped: "Die Maschine ist gestoppt",
+      done: "Fertig: 12 Aufnahmen, 12 Transkripte. Die Maschine lief 25 Minuten und kostete 0,21 $.",
+      note: "Ein Beispiel. Die Preise hängen von der Maschine ab.",
+    },
+  },
   features: {
     title:
       "Funktionen des OctaSpace-Marktplatzes für KI, GPU und Cloud Computing",
@@ -279,6 +313,11 @@ const de: Dictionary = {
           "Ja. Alles, was du in der Console tust, geht auch über die REST-API, die CLI und die SDKs für Go und JavaScript. Details in der Dokumentation.",
       },
       {
+        question: "Kann ein KI-Agent für mich GPUs mieten?",
+        answer:
+          "Ja. Füge den MCP-Server von OctaSpace mit deinem API-Schlüssel zu Claude Code, Codex, opencode, Cursor oder einem anderen Agenten mit MCP-Unterstützung hinzu. Der Agent kann Maschinen suchen, mieten, verlängern und stoppen. Jede seiner Mieten hat ein Zeit- und ein Kostenlimit. Limits schützen vor Fehlern; die einzige feste Obergrenze ist dein Guthaben. Halte dort nur so viel, wie du ausgeben möchtest.",
+      },
+      {
         question: "Wie biete ich meine eigenen GPUs an?",
         answer:
           "Erstelle in der Console einen Enrollment-Key (Hosting → Add a node) und starte den einzeiligen Installer auf deiner Maschine. Ein Compute-Node sollte 8 CPU-Kerne, 32 GB RAM, 500 GB freien Speicher und eine NVIDIA-GPU der RTX-30-Serie oder neuer haben. Du legst die Preise fest und behältst 85 % dessen, was Mieter zahlen.",
@@ -298,8 +337,10 @@ const de: Dictionary = {
     earn: "Mit deiner GPU verdienen",
     vpn: "VPN",
     render: "OctaRender",
+    agents: "KI-Agenten (MCP)",
     resources: "Ressourcen",
     docs: "Dokumentation",
+    developers: "API, CLI und SDKs",
     blog: "Blog",
     support: "Support",
     contact: "Kontakt",

@@ -35,12 +35,14 @@ export default function Footer({
         { text: t.earn, href: consoleLinks.hostCalculator },
         { text: t.vpn, href: consoleLinks.vpn },
         { text: t.render, href: consoleLinks.render },
+        { text: t.agents, href: links.agents },
       ],
     },
     {
       title: t.resources,
       links: [
         { text: t.docs, href: links.docs },
+        { text: t.developers, href: links.developers },
         { text: t.blog, href: links.blog },
         { text: t.support, href: links.support },
         { text: t.contact, href: links.email },

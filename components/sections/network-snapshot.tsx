@@ -66,9 +66,10 @@ function useNetworkSnapshot() {
 }
 
 const count = (n: number, intl: string) => Math.round(n).toLocaleString(intl);
-// "156M", "156 млн": for figures too long for a card.
+// "156M", "156 млн", "1.56亿": for figures too long for a card. Three digits, so
+// that 158 million is not "2亿" in Chinese, which counts in hundreds of millions.
 const compact = (n: number, intl: string) =>
-  n.toLocaleString(intl, { notation: "compact", maximumFractionDigits: 0 });
+  n.toLocaleString(intl, { notation: "compact", maximumSignificantDigits: 3 });
 const dollars = (n: number) => n.toFixed(2);
 
 const offered = (gpus: GpuStat[]) =>

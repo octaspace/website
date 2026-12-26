@@ -19,7 +19,7 @@ export default function FeatureIllustrationBottom({
   return (
     <Section
       className={cn(
-        "fade-bottom relative mb-12 w-full overflow-hidden pb-0 sm:mb-24 sm:pb-0 md:mb-32 md:pb-0",
+        "fade-bottom relative mb-10 w-full overflow-hidden pb-0 sm:mb-16 sm:pb-0 md:mb-20 md:pb-0",
         className,
       )}
     >

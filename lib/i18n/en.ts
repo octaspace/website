@@ -1,9 +1,10 @@
-// Every text of the landing page. The other languages (de.ts, it.ts, uk.ts, ru.ts)
+// Every text of the landing page. The other languages (de.ts, it.ts, uk.ts, ru.ts, zh.ts)
 // have the same shape (`Dictionary`), so a missing string fails the build.
 // "{name}" is a placeholder filled by `format` (lib/i18n).
 //
 // Facts about billing, payments and hosting come from docs.octa.space
-// (Billing, Pricing and billing, Node Installation, Node Security, Overview):
+// (Billing, Pricing and billing, Node Installation, Node Security, Overview,
+// OctaSpace for AI agents):
 // keep them in step with the docs, not with the code.
 
 const en = {
@@ -154,6 +155,40 @@ const en = {
       alt: "OctaSpace deployment configuration screenshot",
     },
   },
+  agents: {
+    title: "Let your AI agent rent the GPU",
+    description:
+      "Connect your agent to OctaSpace once, over MCP, then ask in plain words. It finds a machine, runs the job over SSH, brings the results back and stops the machine.",
+    points: [
+      {
+        title: "Describe the result",
+        description:
+          "Transcribe recordings, fine-tune a model, run CUDA tests. The agent does the renting, the setup and the cleaning up.",
+      },
+      {
+        title: "Every rental has limits",
+        description:
+          "A price per hour, a time and a total cost. A forgotten machine stops by itself, even if your laptop is asleep.",
+      },
+      {
+        title: "Nothing to install",
+        description:
+          "Add one address and your API key to your agent's settings. It takes about five minutes.",
+      },
+    ],
+    worksWith: "Works with",
+    connect: "Connect your agent",
+    prompts: "Example prompts",
+    example: {
+      prompt: "Transcribe ./recordings on a rented GPU. Spend at most $1.",
+      found: "RTX 4090, 24 GB, Germany, $0.47 an hour",
+      rented: "Limits: 60 minutes, $1",
+      work: "Copies the recordings over SSH, runs Whisper, copies the transcripts back",
+      stopped: "The machine is stopped",
+      done: "Done: 12 recordings, 12 transcripts. The machine ran for 25 minutes and cost $0.21.",
+      note: "An example. Prices depend on the machine.",
+    },
+  },
   features: {
     title: "OctaSpace Marketplace Features for AI, GPU & Cloud Computing",
     items: [
@@ -284,6 +319,11 @@ const en = {
           "Yes. Everything you do in the console is available through the REST API, the CLI and the Go and JavaScript SDKs. See the documentation.",
       },
       {
+        question: "Can an AI agent rent GPUs for me?",
+        answer:
+          "Yes. Add the OctaSpace MCP server to Claude Code, Codex, opencode, Cursor or another agent that supports MCP, with your API key. The agent can search for machines, rent, extend and stop them. Every rental it makes has a time limit and a cost limit. Limits protect you from mistakes; the only hard ceiling is your balance, so keep on it what you are ready to spend.",
+      },
+      {
         question: "How do I offer my own GPUs?",
         answer:
           "Create an enrollment key in the console (Hosting → Add a node) and run the one-line installer on your machine. A compute node should have 8 CPU cores, 32 GB of RAM, 500 GB of free disk space and an NVIDIA RTX 30 series GPU or newer. You set the prices and keep 85% of what renters pay.",
@@ -303,8 +343,10 @@ const en = {
     earn: "Earn with your GPU",
     vpn: "VPN",
     render: "OctaRender",
+    agents: "AI Agents (MCP)",
     resources: "Resources",
     docs: "Documentation",
+    developers: "API, CLI & SDKs",
     blog: "Blog",
     support: "Support",
     contact: "Contact",

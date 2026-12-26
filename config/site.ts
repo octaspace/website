@@ -8,6 +8,8 @@ export const siteConfig = {
     "Access a global, decentralized GPU network for AI and cloud computing. Get high-performance, cost-effective compute with no subscriptions and pay-per-minute pricing.",
   // Public API of the platform (oas): `/network`, `/stats/gpu/current`.
   apiUrl: "https://api.octa.space",
+  // MCP server for AI agents (Streamable HTTP, API key in the header).
+  mcpUrl: "https://api.octa.space/mcp",
   console: {
     home: `${consoleUrl}/`,
     compute: `${consoleUrl}/marketplace/compute`,
@@ -21,6 +23,11 @@ export const siteConfig = {
   },
   links: {
     docs: "https://docs.octa.space/",
+    developers: "https://docs.octa.space/developers/overview",
+    agents: "https://docs.octa.space/agents/overview",
+    agentsConnect: "https://docs.octa.space/agents/connect",
+    agentsPrompts: "https://docs.octa.space/agents/prompts",
+    renderDocs: "https://docs.octa.space/rendering/introduction",
     nodeInstall: "https://docs.octa.space/node-installation",
     privacy: "https://docs.octa.space/privacy-policy",
     terms: "https://docs.octa.space/terms-and-conditions",

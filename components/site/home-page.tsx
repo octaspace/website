@@ -23,6 +23,7 @@ import PipelineIllustration from "@/components/illustrations/pipeline";
 import RisingLargeIllustration from "@/components/illustrations/rising-large";
 import SshTerminalIllustration from "@/components/illustrations/terminal";
 import TilesIllustration from "@/components/illustrations/tiles";
+import AgentsSection from "@/components/sections/agents/default";
 import BentoGrid from "@/components/sections/bento-grid/3-rows-top";
 import CTA from "@/components/sections/cta/default";
 import FAQ, { faqJsonLd } from "@/components/sections/faq/default";
@@ -298,6 +299,7 @@ export default async function HomePage({ locale }: { locale: Locale }) {
             },
           ]}
         />
+        <AgentsSection t={t.agents} />
         <Items
           title={t.features.title}
           items={t.features.items.map((item, index) => {
@@ -317,30 +319,22 @@ export default async function HomePage({ locale }: { locale: Locale }) {
         <div data-placement="host" className="contents">
           <HostSection t={t.host} />
         </div>
-        <div data-placement="render" className="contents">
-          <FeatureStickyRight
-            title=""
-            description={
-              <div className="top-32 flex flex-col items-start gap-4 py-4 text-center sm:gap-12 md:sticky md:py-12 md:text-left">
-                <h2 className="from-foreground to-foreground dark:to-muted-foreground relative z-10 inline-block max-w-[920px] bg-linear-to-r bg-clip-text text-3xl font-semibold text-balance text-transparent drop-shadow-2xl sm:text-4xl sm:leading-tight md:text-5xl md:leading-tight lg:text-6xl lg:leading-tight">
-                  {t.render.title}
-                </h2>
-                <div className="text-md text-muted-foreground relative z-10 flex max-w-[620px] flex-col gap-4 font-medium sm:text-xl">
-                  <p>{t.render.description}</p>
-                  <a
-                    href={siteConfig.console.render}
-                    {...linkTarget(siteConfig.console.render)}
-                    className="text-foreground inline-block underline-offset-6 hover:underline"
-                    style={{ lineHeight: "1.5" }}
-                  >
-                    {t.render.more}
-                  </a>
-                </div>
-              </div>
-            }
-            videoSrc="/img/ship.mp4"
-          />
-        </div>
+        <FeatureStickyRight
+          title={t.render.title}
+          description={
+            <>
+              <p>{t.render.description}</p>
+              <a
+                href={siteConfig.links.renderDocs}
+                {...linkTarget(siteConfig.links.renderDocs)}
+                className="text-foreground underline-offset-6 hover:underline"
+              >
+                {t.render.more}
+              </a>
+            </>
+          }
+          videoSrc="/img/ship.mp4"
+        />
         <FeatureStickyLeft
           title={t.vpn.title}
           image="/img/phone.webp"

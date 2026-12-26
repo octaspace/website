@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import RootShell from "@/components/site/root-shell";
 import { isLocale, localizedLocales } from "@/lib/i18n";
 
-// /de, /it, /uk: built once each, nothing else under this path.
+// /de, /it, /uk, /ru, /zh: built once each, nothing else under this path.
 export const dynamicParams = false;
 
 export function generateStaticParams() {
