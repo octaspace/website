@@ -5,7 +5,7 @@ const TelegramIcon = (props: React.SVGProps<SVGSVGElement>) => (
     fill="currentColor"
     width="24"
     height="24"
-    viewBox="0 0 24 24"
+    viewBox="-1.43 -1.43 22.86 22.86"
     xmlns="http://www.w3.org/2000/svg"
     {...props}
   >

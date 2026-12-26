@@ -7,7 +7,9 @@ import TelegramIcon from "../../logos/telegram";
 import XIcon from "../../logos/x";
 import YouTubeIcon from "../../logos/youtube";
 
-// Export components, not instances
+// Export components, not instances.
+// Each logo has a square viewBox centered on its artwork, padded so that all of
+// them look the same size. Keep that when adding or replacing an icon.
 export const SocialIcons = {
   x: XIcon,
   github: GithubIcon,

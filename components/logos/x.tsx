@@ -1,7 +1,7 @@
 const XIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg
     fill="currentColor"
-    viewBox="0 0 1200 1227" // keep original
+    viewBox="-174.55 -161.36 1549.1 1549.1"
     xmlns="http://www.w3.org/2000/svg"
     {...props}
   >

@@ -5,7 +5,7 @@ const YouTubeIcon = (props: React.SVGProps<SVGSVGElement>) => (
     fill="currentColor"
     width="24"
     height="24"
-    viewBox="0 0 24 24"
+    viewBox="0.51 0.51 22.97 22.97"
     xmlns="http://www.w3.org/2000/svg"
     {...props}
   >

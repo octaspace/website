@@ -3,7 +3,7 @@ import * as React from "react";
 const MediumIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg
     fill="currentColor"
-    viewBox="0 0 24 24"
+    viewBox="0.57 0.51 22.87 22.87"
     xmlns="http://www.w3.org/2000/svg"
     {...props}
   >

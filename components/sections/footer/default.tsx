@@ -80,7 +80,7 @@ export default function Footer({
                   className="text-muted-foreground hover:text-foreground transition"
                 >
                   <span className="sr-only">{label}</span>
-                  <Icon className="h-5 w-auto" />
+                  <Icon className="block size-5.5" />
                 </a>
               ))}
             </div>

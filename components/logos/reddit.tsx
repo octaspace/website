@@ -3,7 +3,7 @@ import * as React from "react";
 const RedditIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg
     fill="currentColor"
-    viewBox="0 0 24 24"
+    viewBox="-0.56 -1.26 26.53 26.53"
     xmlns="http://www.w3.org/2000/svg"
     {...props}
   >
