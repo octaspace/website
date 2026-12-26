@@ -56,6 +56,9 @@ const zh: Dictionary = {
     },
     countries: { label: "覆盖全球", description: "个国家" },
     frames: { label: "已渲染帧数", description: "由 OctaRender 完成" },
+    cores: { label: "CPU 核心", description: "网络在线" },
+    memory: { label: "内存", description: "所有节点的内存总量" },
+    disk: { label: "存储", description: "所有节点的磁盘空间" },
     fallback: {
       gpus: {
         value: "全球",

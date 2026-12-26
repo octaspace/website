@@ -70,6 +70,13 @@ const count = (n: number, intl: string) => Math.round(n).toLocaleString(intl);
 // that 158 million is not "2亿" in Chinese, which counts in hundreds of millions.
 const compact = (n: number, intl: string) =>
   n.toLocaleString(intl, { notation: "compact", maximumSignificantDigits: 3 });
+// "15.6 TB", "15,6 ТБ": bytes in decimal terabytes.
+const terabytes = (bytes: number, intl: string) =>
+  (bytes / 1e12).toLocaleString(intl, {
+    style: "unit",
+    unit: "terabyte",
+    maximumSignificantDigits: 3,
+  });
 const dollars = (n: number) => n.toFixed(2);
 
 const offered = (gpus: GpuStat[]) =>
@@ -124,6 +131,9 @@ export function NetworkStatsStrip({
         stat(count(network.tflops, intl), t.tflops),
         stat(count(network.countries, intl), t.countries),
         stat(count(network.frames, intl), t.frames),
+        stat(count(network.cpuCores, intl), t.cores),
+        stat(terabytes(network.memory, intl), t.memory),
+        stat(terabytes(network.disk, intl), t.disk),
       ]
     : [t.fallback.power, t.fallback.reach, t.fallback.frames];
 

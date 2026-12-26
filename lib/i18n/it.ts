@@ -53,6 +53,9 @@ const it: Dictionary = {
     },
     countries: { label: "Presenza globale", description: "Paesi" },
     frames: { label: "Frame renderizzati", description: "Con OctaRender" },
+    cores: { label: "Core CPU", description: "Online nella rete" },
+    memory: { label: "Memoria", description: "RAM di tutti i nodi" },
+    disk: { label: "Archiviazione", description: "Spazio su disco di tutti i nodi" },
     fallback: {
       gpus: {
         value: "Globale",

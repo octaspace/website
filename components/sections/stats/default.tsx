@@ -12,7 +12,7 @@ export default function Stats({ items, className }: StatsProps) {
     <Section className={className}>
       <div className="container mx-auto max-w-[960px]">
         {items.length > 0 && (
-          <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 md:grid-cols-3">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-12 md:grid-cols-3">
             {items.map((item, index) => (
               <div
                 key={index}
@@ -24,7 +24,7 @@ export default function Stats({ items, className }: StatsProps) {
                   </div>
                 )}
                 <div className="flex items-baseline gap-2">
-                  <div className="from-foreground to-foreground dark:to-brand bg-linear-to-r bg-clip-text text-4xl font-medium text-transparent drop-shadow-[2px_1px_24px_var(--brand-foreground)] transition-all duration-300 sm:text-5xl md:text-6xl">
+                  <div className="from-foreground to-foreground dark:to-brand bg-linear-to-r bg-clip-text text-3xl font-medium whitespace-nowrap text-transparent drop-shadow-[2px_1px_24px_var(--brand-foreground)] transition-all duration-300 sm:text-5xl lg:text-6xl">
                     {item.value}
                   </div>
                 </div>

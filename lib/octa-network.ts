@@ -16,6 +16,9 @@ export interface NetworkStats {
   nodes: number;
   users: number;
   tflops: number;
+  cpuCores: number;
+  memory: number; // bytes
+  disk: number; // bytes
   countries: number;
   frames: number;
   sessions: number; // ever started
@@ -46,7 +49,13 @@ export interface OctaNetworkSnapshot {
 // `GET /network` of the public API (oas `OasWeb.Schemas.Network`), the fields used here.
 interface NetworkResponse {
   nodes: { online: number; countries: number };
-  power: { gpus: number; tflops: number };
+  power: {
+    gpus: number;
+    tflops: number;
+    cpu_cores: number;
+    memory: number;
+    disk: number;
+  };
   users: { total: number };
   render: { frames_total: number };
   sessions: { running: number; total: number; last_24h: number };
@@ -144,6 +153,9 @@ export async function getOctaNetworkSnapshot(): Promise<OctaNetworkSnapshot> {
         nodes: network.nodes.online,
         users: network.users.total,
         tflops: network.power.tflops,
+        cpuCores: network.power.cpu_cores,
+        memory: network.power.memory,
+        disk: network.power.disk,
         countries: network.nodes.countries,
         frames: network.render.frames_total,
         sessions: network.sessions.total,

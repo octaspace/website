@@ -60,6 +60,9 @@ const en = {
     },
     countries: { label: "Global Reach", description: "Countries" },
     frames: { label: "Frames Rendered", description: "By OctaRender" },
+    cores: { label: "CPU Cores", description: "Online in the network" },
+    memory: { label: "Memory", description: "RAM across all nodes" },
+    disk: { label: "Storage", description: "Disk space across all nodes" },
     fallback: {
       gpus: {
         value: "Global",

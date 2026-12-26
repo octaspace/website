@@ -53,6 +53,9 @@ const uk: Dictionary = {
     },
     countries: { label: "Глобальна присутність", description: "Країн" },
     frames: { label: "Відрендерених кадрів", description: "У OctaRender" },
+    cores: { label: "Ядра CPU", description: "Онлайн у мережі" },
+    memory: { label: "Оперативна пам'ять", description: "На всіх нодах" },
+    disk: { label: "Сховище", description: "Місце на дисках усіх нод" },
     fallback: {
       gpus: {
         value: "Глобально",
