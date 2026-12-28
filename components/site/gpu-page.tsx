@@ -213,12 +213,6 @@ export default async function GpuPage({ gpu, locale }: { gpu: GpuInfo; locale: L
       </Section>
 
       {en && <FAQ t={gpu.faq} />}
-      {gpu.modelCredit && (
-        <p className="text-muted-foreground px-4 text-center text-xs">
-          {t("3D model")}: <a className="underline" href={gpu.modelCredit.source}>“{gpu.modelCredit.title}” by {gpu.modelCredit.author}</a>,{" "}
-          <a className="underline" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, {t("modified")}.
-        </p>
-      )}
 
       <section className="px-4 py-16">
         <div className="max-w-container glass-1 border-border/10 mx-auto flex flex-col items-center gap-6 rounded-3xl border px-6 py-16 text-center">
