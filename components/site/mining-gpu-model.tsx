@@ -11,7 +11,17 @@ const TILT_Y = -0.48;
 const TILT_Z = 0.07;
 
 /** Animated GPU model used in the mining hero illustration. */
-export default function MiningGpuModel() {
+export default function MiningGpuModel({
+  src = "/mining/GPU_mobile.glb",
+  autoOrient = false,
+  zoom = 1,
+}: {
+  src?: string;
+  /** Lay an unfamiliar model flat: longest side across, thinnest side toward the camera. */
+  autoOrient?: boolean;
+  /** Above 1 draws the model larger inside the same box. */
+  zoom?: number;
+}) {
   const hostRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -122,7 +132,7 @@ export default function MiningGpuModel() {
     loader.setMeshoptDecoder(MeshoptDecoder);
 
     loader.load(
-      "/mining/GPU_mobile.glb",
+      src,
       (gltf) => {
         if (disposed) {
           gltf.scene.traverse((object) => {
@@ -139,8 +149,20 @@ export default function MiningGpuModel() {
         }
 
         model = new THREE.Group();
-        model.rotation.z = Math.PI;
         model.scale.setScalar(1.18);
+        if (autoOrient) {
+          const s = new THREE.Box3().setFromObject(gltf.scene).getSize(new THREE.Vector3()).toArray();
+          const [thin, mid, long] = [0, 1, 2].sort((a, b) => s[a] - s[b]);
+          const axis = (i: number) => new THREE.Vector3().setComponent(i, 1);
+          const x = axis(long);
+          const y = axis(mid);
+          const z = axis(thin);
+          // Keep a right-handed basis so the model is never mirrored.
+          if (x.clone().cross(y).dot(z) < 0) z.negate();
+          model.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z).invert());
+        } else {
+          model.rotation.z = Math.PI;
+        }
         model.add(gltf.scene);
 
         const meshes: THREE.Mesh[] = [];
@@ -221,7 +243,7 @@ export default function MiningGpuModel() {
           size.x * 0.92,
         );
 
-        camera.position.set(0, 0, distance);
+        camera.position.set(0, 0, distance / zoom);
         camera.near = Math.max(distance / 100, 0.01);
         camera.far = distance * 100;
         camera.lookAt(0, 0, 0);
@@ -287,7 +309,7 @@ export default function MiningGpuModel() {
       renderer.dispose();
       renderer.domElement.remove();
     };
-  }, []);
+  }, [src, autoOrient, zoom]);
 
   return (
     <div

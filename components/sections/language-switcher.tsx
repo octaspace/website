@@ -13,6 +13,7 @@ import {
   localeTags,
 } from "@/lib/i18n";
 
+import { gpuPath } from "../site/gpu-copy";
 import { miningPath } from "../site/mining-copy";
 import Flag from "../logos/flags";
 
@@ -30,7 +31,8 @@ export default function LanguageSwitcher({
   current: Locale;
   label: string;
 }) {
-  // Stay on the mining page when changing language.
+  // Stay on the mining or GPU page when changing language.
+  const gpu = usePathname().match(/\/gpu\/([^/]+)\/?$/)?.[1];
   const onMining = usePathname().replace(/\/$/, "").endsWith("/gpu-mining");
   const [place, setPlace] = useState<Place | null>(null);
   const button = useRef<HTMLButtonElement>(null);
@@ -100,7 +102,7 @@ export default function LanguageSwitcher({
             {locales.map((locale) => (
               <li key={locale}>
                 <a
-                  href={onMining ? miningPath(locale) : localePath(locale)}
+                  href={gpu ? gpuPath(locale, gpu) : onMining ? miningPath(locale) : localePath(locale)}
                   hrefLang={localeTags[locale].lang}
                   lang={localeTags[locale].lang}
                   aria-current={locale === current ? "page" : undefined}
