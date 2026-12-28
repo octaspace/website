@@ -1,3 +1,4 @@
+import { consoleMining } from "@/components/site/mining-links";
 import { ArrowUpRight, BookOpen, Cpu } from "lucide-react";
 
 import { AudienceArt, CostArt, EarnArt, GpuCpuArt, MarketplaceArt, MultiGpuArt, NotCloudArt, PowerArt, SingleGpuArt, stepArt, VignetteCard } from "@/components/site/mining-cards";
@@ -86,7 +87,7 @@ export default async function MiningPage({ locale }: { locale: Locale }) {
   const steps = [1, 3, 5, 7].map((i) => [t[i], t[i + 1]]);
   const videoSteps = t.slice(14, 17);
   const { network, gpus } = await getOctaNetworkSnapshot();
-  const rent = siteConfig.console.compute;
+  const rent = consoleMining;
 
   return (
     <main className="flex-1">

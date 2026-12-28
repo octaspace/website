@@ -4,7 +4,8 @@ import { useEffect, useState } from "react";
 
 import { miningTools } from "@/components/site/mining-copy-tools";
 import type { Locale } from "@/lib/i18n";
-import { siteConfig } from "@/config/site";
+import GpuSelect from "@/components/sections/gpu-select";
+import { consoleMining } from "@/components/site/mining-links";
 import { getOctaNetworkSnapshot, type GpuStat } from "@/lib/octa-network";
 import { linkTarget } from "@/lib/utils";
 
@@ -46,27 +47,19 @@ export default function MiningCalculator({ initial, locale }: { initial: GpuStat
   const ready = Number(hourly) > 0 && revenue !== "" && n > 0;
 
   return (
-    <div className="glass-1 border-border/10 grid overflow-hidden rounded-2xl border md:grid-cols-2">
+    <div className="glass-1 border-border/10 grid rounded-2xl border md:grid-cols-2">
       <div className="flex flex-col gap-4 p-6">
         {gpus.length > 0 && (
-          <label className="flex flex-col gap-1 text-sm">
-            {t.gpu}
-            <select
-              className={field}
-              value={gpu?.model}
-              onChange={(e) => {
-                setModel(e.target.value);
-                setRate(null);
-                setRevenue("");
-              }}
-            >
-              {gpus.map((g) => (
-                <option key={g.model} value={g.model}>
-                  {g.label}
-                </option>
-              ))}
-            </select>
-          </label>
+          <GpuSelect
+            label={t.gpu}
+            options={gpus}
+            value={gpu?.model ?? ""}
+            onChange={(next) => {
+              setModel(next);
+              setRate(null);
+              setRevenue("");
+            }}
+          />
         )}
         {gpu && (
           <p className="text-muted-foreground text-sm">
@@ -122,8 +115,8 @@ export default function MiningCalculator({ initial, locale }: { initial: GpuStat
           {t.disclaimer}
         </p>
         <a
-          href={siteConfig.console.compute}
-          {...linkTarget(siteConfig.console.compute)}
+          href={consoleMining}
+          {...linkTarget(consoleMining)}
           className="underline underline-offset-4"
         >
           {t.nodes}

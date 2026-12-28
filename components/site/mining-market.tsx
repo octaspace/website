@@ -1,3 +1,4 @@
+import { consoleMining } from "@/components/site/mining-links";
 import { miningTools } from "@/components/site/mining-copy-tools";
 import type { Locale } from "@/lib/i18n";
 import { siteConfig } from "@/config/site";
@@ -11,7 +12,7 @@ const num = (n: number) => Math.round(n).toLocaleString("en-US");
 export default function MiningMarket({ stats, gpus, locale }: { stats: NetworkStats | null; gpus: GpuStat[]; locale: Locale }) {
   const t = miningTools[locale];
   const offers = gpus.filter((g) => g.price !== null && /nvidia/i.test(g.model)).slice(0, 7);
-  const rent = siteConfig.console.compute;
+  const rent = consoleMining;
 
   const cards = stats
     ? [

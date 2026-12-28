@@ -1,4 +1,5 @@
 import { CookieSettingsButton } from "@/components/analytics/consent";
+import { miningCopy, miningPath } from "@/components/site/mining-copy";
 import { siteConfig } from "@/config/site";
 import { type Dictionary, type Locale, localePath } from "@/lib/i18n";
 import { linkTarget } from "@/lib/utils";
@@ -31,6 +32,7 @@ export default function Footer({
       title: t.product,
       links: [
         { text: t.compute, href: consoleLinks.compute },
+        { text: miningCopy[locale].nav, href: miningPath(locale) },
         { text: t.gpuPrices, href: consoleLinks.pulse },
         { text: t.earn, href: consoleLinks.hostCalculator },
         { text: t.vpn, href: consoleLinks.vpn },
