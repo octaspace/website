@@ -1,0 +1,20 @@
+/* Motion for the four fact cards. */
+.marquee { animation: marquee 24s linear infinite; }
+.reverse { animation-direction: reverse; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* Each bar is one minute: the lit crest walks along them. */
+.tick { animation: tick 3.6s ease-in-out infinite both; }
+@keyframes tick { 0%, 30%, 100% { opacity: 0.2; transform: scaleY(0.7); } 10% { opacity: 1; transform: scaleY(1); } }
+
+.beam { animation: beam 2.8s ease-in-out infinite; }
+.back { animation-direction: reverse; }
+@keyframes beam { from { left: 0; opacity: 0; } 20%, 80% { opacity: 1; } to { left: calc(100% - 2rem); opacity: 0; } }
+
+.ripple { animation: ripple 4.5s linear infinite both; }
+@keyframes ripple { from { transform: scale(0.4); opacity: 0.9; } to { transform: scale(1.6); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee, .tick, .ripple { animation: none; }
+  .beam { display: none; }
+}

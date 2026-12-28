@@ -288,51 +288,68 @@ const en = {
       "Your privacy is a priority. Our decentralized VPN provides a new level of security for all your devices. Go from mobile to desktop with seamless access, securing your connection with a flexible pay as you go model.",
     imageAlt: "OctaVPN mobile app screenshot",
   },
-  faq: {
-    title: "Frequently asked questions",
-    items: [
-      {
-        question: "How do I pay?",
-        answer:
-          "Top up your balance with USDC on the Base network. The minimum deposit is 5 USDC. There are no subscriptions: running sessions are charged to your balance.",
-      },
-      {
-        question: "How is usage billed?",
-        answer:
-          "Each node owner sets an hourly price. You are charged continuously while a session runs, and your balance is updated about once a minute. Disk space is charged per GB per hour and traffic per GB. Downloading the image and setting up the session are not billed. A node owner may set a minimum rent of up to 60 minutes.",
-      },
-      {
-        question: "Can I withdraw my unused balance?",
-        answer:
-          "No. Deposited funds are credits for OctaSpace services: they cannot be withdrawn, refunded or transferred.",
-      },
-      {
-        question: "What can I run?",
-        answer:
-          "Any Docker image, from Docker Hub or Hugging Face, or one of more than 50 ready-made apps. Nodes with GPU passthrough also run full virtual machines. You connect over SSH or WebSSH in the browser.",
-      },
-      {
-        question: "Whose hardware runs my workload?",
-        answer:
-          "GPUs on OctaSpace belong to independent providers around the world. Each session runs in its own container, isolated from other sessions on the same machine. Treat it as you would any shared hardware: keep secrets out of your images and encrypt sensitive data.",
-      },
-      {
-        question: "Is there an API?",
-        answer:
-          "Yes. Everything you do in the console is available through the REST API, the CLI and the Go and JavaScript SDKs. See the documentation.",
-      },
-      {
-        question: "Can an AI agent rent GPUs for me?",
-        answer:
-          "Yes. Add the OctaSpace MCP server to Claude Code, Codex, opencode, Cursor or another agent that supports MCP, with your API key. The agent can search for machines, rent, extend and stop them. Every rental it makes has a time limit and a cost limit. Limits protect you from mistakes; the only hard ceiling is your balance, so keep on it what you are ready to spend.",
-      },
-      {
-        question: "How do I offer my own GPUs?",
-        answer:
-          "Create an enrollment key in the console (Hosting → Add a node) and run the one-line installer on your machine. A compute node should have 8 CPU cores, 32 GB of RAM, 500 GB of free disk space and an NVIDIA RTX 30 series GPU or newer. You set the prices and keep 85% of what renters pay.",
-      },
-    ],
-  },
+  
+faq: {
+  title: "Frequently asked questions",
+  items: [
+    {
+      question: "How do I pay?",
+      answer:
+        "Add funds to your OctaSpace balance using USDC on the Base network. The minimum deposit is 5 USDC. There are no subscriptions or fixed commitments: you pay for the resources you use while your sessions are running.",
+    },
+    {
+      question: "How is usage billed?",
+      answer:
+        "Each node owner sets an hourly rental price. Compute usage is charged continuously while your session is running, with your balance updated approximately once per minute. Storage is billed per GB per hour, and network traffic per GB. Downloading container images and initial session setup are not billed. Some node owners may require a minimum rental period of up to 60 minutes.",
+    },
+    {
+      question: "Can I withdraw my unused balance?",
+      answer:
+        "Deposited funds are added to your OctaSpace service balance and can be used for future rentals. They cannot be withdrawn, refunded or transferred. Please deposit only the amount you intend to use.",
+    },
+    {
+      question: "What can I run?",
+      answer:
+        "Run almost any workload using Docker images from Docker Hub or Hugging Face, or choose from more than 50 ready-made applications. Nodes with GPU passthrough can also run full virtual machines. Connect to your machines using SSH or WebSSH directly in your browser.",
+    },
+    {
+      question: "Whose hardware runs my workload?",
+      answer:
+        "OctaSpace connects you to GPUs and CPUs operated by independent hardware providers around the world. Your workloads run in isolated containers or virtual machines, depending on the node configuration. Because hardware is operated by third parties, we recommend avoiding storing sensitive credentials or unencrypted confidential data in your workloads.",
+    },
+    {
+      question: "Can I rent multiple GPUs or machines at once?",
+      answer:
+        "Yes. You can rent multiple GPU and CPU nodes simultaneously, allowing you to distribute workloads across machines and scale your computing capacity as needed. Each machine can be configured and managed independently.",
+    },
+    {
+      question: "Where are the machines located?",
+      answer:
+        "OctaSpace connects you to independent hardware providers in different locations around the world. You can browse available machines, compare their specifications and pricing, and choose the hardware that best fits your requirements. Availability depends on providers currently online.",
+    },
+    {
+      question: "Can I access my rented machine remotely?",
+      answer:
+        "Yes. Connect to your machine using SSH or WebSSH directly through your browser. You can also expose application ports to access services running inside your workload.",
+    },
+    {
+      question: "Is there an API?",
+      answer:
+        "Yes. Everything you can do in the console is available through the REST API, CLI, and Go and JavaScript SDKs. This makes it easy to automate rentals, manage workloads and integrate OctaSpace into your own applications. See the documentation for details.",
+    },
+    {
+      question: "Can an AI agent rent GPUs for me?",
+      answer:
+        "Yes. Connect the OctaSpace MCP server to Claude Code, Codex, opencode, Cursor or another MCP-compatible agent using your API key. Your agent can search for machines, create rentals, extend sessions and stop them. Rental time and cost limits help prevent unexpected spending, but you should always keep your API key secure and maintain enough balance for the usage you authorize.",
+    },
+    {
+      question: "How do I offer my own GPUs?",
+      answer:
+        "Create an enrollment key in the console under Hosting → Add a node, then run the one-line installer on your machine. Recommended hardware includes at least 8 CPU cores, 32 GB RAM, 500 GB of free disk space and an NVIDIA RTX 30-series GPU or newer. You set your own rental prices and receive 85% of the revenue generated by your hardware.",
+    },
+  ],
+},
+
   cta: {
     title: "Ready to Revolutionize Your Computing?",
     start: "Get Started",

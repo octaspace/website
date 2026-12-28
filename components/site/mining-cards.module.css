@@ -1,0 +1,20 @@
+/* Slow, small motion: each card moves one thing. */
+.float { animation: float 6s ease-in-out infinite; }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+.pulse { animation: pulse 4s ease-in-out infinite both; }
+@keyframes pulse { 0%, 100% { opacity: 0.35; } 40% { opacity: 1; } }
+
+.ripple { animation: ripple 4.5s linear infinite both; }
+@keyframes ripple { from { transform: scale(0.5); opacity: 0.8; } to { transform: scale(1.8); opacity: 0; } }
+
+.grow { transform-origin: left; animation: grow 5s ease-out infinite both; }
+@keyframes grow { 0% { transform: scaleX(0.08); } 30%, 100% { transform: scaleX(1); } }
+
+.cursor { animation: cursor 5s ease-in-out infinite; }
+@keyframes cursor { 0%, 100% { transform: translate(56px, 36px); } 35%, 80% { transform: translate(0, 0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .float, .pulse, .ripple, .grow, .cursor { animation: none; }
+  .ripple { opacity: 0.3; }
+}

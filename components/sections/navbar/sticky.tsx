@@ -2,6 +2,7 @@ import { Menu } from "lucide-react";
 
 import { siteConfig } from "@/config/site";
 import { type Dictionary, type Locale, localePath } from "@/lib/i18n";
+import { miningCopy, miningPath } from "@/components/site/mining-copy";
 import { linkTarget } from "@/lib/utils";
 
 import OctaLogo from "../../logos/octa";
@@ -30,6 +31,7 @@ export default function Navbar({
   const links = [
     { text: t.gpuPrices, href: siteConfig.console.pulse },
     { text: t.earn, href: siteConfig.console.hostCalculator },
+    { text: miningCopy[locale].nav, href: miningPath(locale) },
     { text: t.render, href: siteConfig.console.render },
     { text: t.docs, href: siteConfig.links.docs },
     { text: t.blog, href: siteConfig.links.blog },

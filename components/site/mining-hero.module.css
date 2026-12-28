@@ -1,0 +1,33 @@
+.current { opacity: 0.9; }
+.ring { opacity: 0; transform-box: fill-box; transform-origin: center; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .current { animation: run 3.2s linear infinite; }
+  .dashes { animation: march 4s linear infinite; }
+  .ring { animation: ring 3.6s ease-out infinite; }
+  .float { animation: float 6s ease-in-out infinite; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .current { display: none; }
+}
+
+@keyframes run { to { stroke-dashoffset: -100; } }
+@keyframes march { to { stroke-dashoffset: -36; } }
+@keyframes ring { from { transform: scale(1); opacity: 0.8; } to { transform: scale(1.9); opacity: 0; } }
+@keyframes float { 50% { transform: translateY(-6px); } }
+
+/* Headline: white fading into a soft tint of the brand, with one pass of light on load.
+   The top layer is the light, the bottom layer is the colour of the letters. */
+.title {
+  --tint: color-mix(in oklab, var(--brand) 55%, var(--foreground));
+  background:
+    linear-gradient(105deg, transparent 40%, var(--brand) 50%, transparent 60%) 100% 0 / 300% 100% no-repeat,
+    linear-gradient(170deg, var(--foreground) 45%, var(--tint));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .title { animation: shine 1.8s 0.4s ease-in-out both; }
+}
+@keyframes shine { from { background-position: 100% 0, 0 0; } to { background-position: 0 0, 0 0; } }

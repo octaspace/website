@@ -1,6 +1,7 @@
 "use client";
 
 import { Check, ChevronDown } from "lucide-react";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
@@ -12,6 +13,7 @@ import {
   localeTags,
 } from "@/lib/i18n";
 
+import { miningPath } from "../site/mining-copy";
 import Flag from "../logos/flags";
 
 // The navbar's language menu: the current language's flag (and code from sm
@@ -28,6 +30,8 @@ export default function LanguageSwitcher({
   current: Locale;
   label: string;
 }) {
+  // Stay on the mining page when changing language.
+  const onMining = usePathname().replace(/\/$/, "").endsWith("/gpu-mining");
   const [place, setPlace] = useState<Place | null>(null);
   const button = useRef<HTMLButtonElement>(null);
   const list = useRef<HTMLUListElement>(null);
@@ -96,7 +100,7 @@ export default function LanguageSwitcher({
             {locales.map((locale) => (
               <li key={locale}>
                 <a
-                  href={localePath(locale)}
+                  href={onMining ? miningPath(locale) : localePath(locale)}
                   hrefLang={localeTags[locale].lang}
                   lang={localeTags[locale].lang}
                   aria-current={locale === current ? "page" : undefined}

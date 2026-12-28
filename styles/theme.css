@@ -3,6 +3,10 @@
   --brand-ember-foreground: oklch(75.77% 0.159 55.91); /* orange-400 */
   --background-ember: oklch(97.65% 0.001 17.18);
 
+  --brand-octa: oklch(59.87% 0.233 325.88);
+  --brand-octa-foreground: oklch(66.27% 0.309 325.64);
+  --background-octa: oklch(97.65% 0.001 17.18);
+
   --brand-fire: oklch(57.41% 0.2344 29.12); /* red-500 */
   --brand-fire-foreground: oklch(70.89% 0.1571 45.44); /* custom orange */
   --background-fire: oklch(97.5% 0.0033 17.21);
@@ -35,6 +39,9 @@
   --radius-default: 0.5rem;
   --radius-large: 1rem;
   --radius-xl: 2rem;
+}
+.sceneOcta {
+  --brand: var(--brand-octa);
 }
 
 .dark {
