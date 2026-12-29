@@ -259,7 +259,7 @@ function VideoArt() {
 
 const piano = [[2, 14, 62], [2, 14, 34], [19, 9, 48], [30, 16, 18], [30, 16, 56], [49, 7, 40], [58, 18, 66], [58, 18, 28], [79, 9, 44], [90, 8, 12]];
 const drums = Array.from({ length: 32 }, (_, i) => (i % 8 === 0 ? 100 : i % 8 === 4 ? 75 : i % 2 ? 0 : 30));
-const rain = Array.from({ length: 56 }, (_, i) => 18 + ((i * 37) % 23) * 1.6 + Math.sin(i / 5) * 14);
+const rain = Array.from({ length: 56 }, (_, i) => Math.round(18 + ((i * 37) % 23) * 1.6 + Math.sin(i / 5) * 14));
 
 function Lane({ name, children, at }: { name: string; children: React.ReactNode; at: number }) {
   return (
@@ -326,7 +326,7 @@ function SpeechArt() {
           const part = Math.min(Math.max(p * lines.length - i, 0), 1);
           return (
             <li key={time} className="bg-foreground/5 flex gap-3 rounded-lg px-3 py-2 transition-opacity duration-500" style={{ opacity: part ? 1 : 0 }}>
-              <span className="text-brand shrink-0 tabular-nums">{time}</span>
+              <span className="text-muted-foreground shrink-0 tabular-nums">{time}</span>
               <span className="truncate">
                 {text.slice(0, Math.round(part * text.length))}
                 {part > 0 && part < 1 && cursor}

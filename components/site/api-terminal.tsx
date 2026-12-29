@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 
+import { paint } from "@/components/site/code-paint";
 import { CopyButton } from "@/components/site/copy-button";
 import Glow from "@/components/ui/glow";
 
@@ -38,16 +39,6 @@ const result = await client.audio.transcriptions.create({
 console.log(result.text);`,
 });
 
-// Colours quoted strings and keywords.
-const paint = (code: string) =>
-  code.split(/("[^"\n]*"|\b(?:curl|from|import|const|await|new|print)\b)/g).map((part, i) =>
-    i % 2 ? (
-      <span key={i} className={part.startsWith('"') ? "text-brand" : "text-foreground font-semibold"}>{part}</span>
-    ) : (
-      part
-    ),
-  );
-
 export function ApiTerminal({ base }: { base: string }) {
   const all = examples(base);
   const [tab, setTab] = useState("curl");
@@ -82,9 +73,17 @@ export function ApiTerminal({ base }: { base: string }) {
           ))}
           <span className="ml-auto"><CopyButton text={code} /></span>
         </div>
-        <pre className="text-muted-foreground h-72 overflow-auto p-5 text-left font-mono text-xs sm:text-sm">
-          <code>{paint(code.slice(0, length))}<span className="text-brand animate-pulse">▍</span></code>
-        </pre>
+        {/* All examples share one cell, so the box fits the longest: no scrollbar, no jumping. */}
+        <div className="text-foreground/80 grid p-5 text-left font-mono text-xs leading-relaxed sm:text-[13px]">
+          {Object.entries(all).map(([name, text]) => (
+            <pre key={name} aria-hidden={name !== tab} className={`col-start-1 row-start-1 min-w-0 break-words whitespace-pre-wrap ${name === tab ? "" : "invisible"}`}>
+              <code translate="no">
+                {paint(name === tab ? text.slice(0, length) : text)}
+                <span className="text-foreground animate-pulse">▍</span>
+              </code>
+            </pre>
+          ))}
+        </div>
       </div>
     </div>
   );

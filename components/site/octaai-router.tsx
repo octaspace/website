@@ -1,5 +1,6 @@
 "use client";
 
+import T from "@/components/site/ai-t";
 import { useEffect, useRef } from "react";
 
 const kinds: Record<string, { label: string; prompt: string; color: string }> = {
@@ -204,8 +205,8 @@ export default function OctaRouter({ requests }: { requests: { kind: string; mod
             {kinds[kind].label} <span className="font-normal opacity-60">{model.split("/").pop()}</span>
           </button>
         ))}
-        <button type="button" onClick={() => items.forEach(({ kind }) => api.current(kind, 14))} className="bg-brand text-background rounded-full px-6 py-2 text-sm font-semibold shadow-[0_0_40px_var(--brand)] transition-transform hover:scale-105">
-          Flood the queue
+        <button type="button" onClick={() => items.forEach(({ kind }) => api.current(kind, 14))} className="bg-foreground text-background hover:bg-foreground/85 rounded-full px-6 py-2 text-sm font-semibold transition-colors">
+          <T>Flood the queue</T>
         </button>
       </div>
     </div>

@@ -1,7 +1,8 @@
 "use client";
 
-import { type ReactNode, useState } from "react";
+import { useState } from "react";
 
+import { paint } from "@/components/site/code-paint";
 import { CopyButton } from "@/components/site/copy-button";
 import { Button } from "@/components/ui/button";
 
@@ -61,49 +62,6 @@ agent = Agent(
 print(agent.kickoff("Hello").raw)`,
 });
 
-type TokenKind = "comment" | "string" | "keyword" | "literal" | "number" | "class" | "function" | "property" | "decorator";
-
-const tokenStyle: Record<TokenKind, string> = {
-  comment: "text-[#7d8590] italic",
-  string: "text-[#ce9178]",
-  keyword: "text-[#c586c0]",
-  literal: "text-[#569cd6]",
-  number: "text-[#b5cea8]",
-  class: "text-[#4ec9b0]",
-  function: "text-[#dcdcaa]",
-  property: "text-[#9cdcfe]",
-  decorator: "text-[#d7ba7d]",
-};
-
-// Dependency-free, Pygments-style tokenizer for the Python and TypeScript snippets above.
-const tokenPattern = /(#[^\n]*|\/\/[^\n]*)|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|\b(import|from|as|export|default|const|let|var|async|await|function|return|new|delete|typeof|instanceof|class|extends|this|super|if|elif|else|for|while|in|of|try|except|catch|finally|with|lambda|raise|throw|assert|yield|and|or|not|is)\b|\b(True|False|None|true|false|null|undefined)\b|\b\d+(?:\.\d+)?\b|@[A-Za-z_]\w*|\.[A-Za-z_$][\w$]*|\b[A-Za-z_$][\w$]*(?=\s*\()/g;
-
-function paint(code: string) {
-  const output: ReactNode[] = [];
-  let lastIndex = 0;
-
-  for (const match of code.matchAll(tokenPattern)) {
-    const index = match.index ?? 0;
-    const token = match[0];
-    if (index > lastIndex) output.push(code.slice(lastIndex, index));
-
-    let kind: TokenKind;
-    if (match[1]) kind = token.startsWith("#") || token.startsWith("//") ? "comment" : "string";
-    else if (match[2]) kind = "keyword";
-    else if (match[3]) kind = "literal";
-    else if (match[4]) kind = "number";
-    else if (token.startsWith("@")) kind = "decorator";
-    else if (token.startsWith(".")) kind = "property";
-    else kind = /^[A-Z]/.test(token) ? "class" : "function";
-
-    output.push(<span key={output.length} className={tokenStyle[kind]}>{token}</span>);
-    lastIndex = index + token.length;
-  }
-
-  if (lastIndex < code.length) output.push(code.slice(lastIndex));
-  return output;
-}
-
 export function AgentSnippets({ base, model, href }: { base: string; model: string; href: string }) {
   const all = examples(base, model);
   const [tab, setTab] = useState("OpenAI SDK");
@@ -133,10 +91,14 @@ export function AgentSnippets({ base, model, href }: { base: string; model: stri
             </button>
           ))}
         </div>
-        {/* Fixed height, so the page does not jump between tabs. */}
-        <pre className="h-[24rem] overflow-auto p-5 text-left text-[13px] leading-relaxed">
-          <code>{paint(all[tab])}</code>
-        </pre>
+        {/* All examples share one cell, so the box fits the longest: no scrollbar, no jumping. */}
+        <div className="grid p-5 text-left text-[13px] leading-relaxed">
+          {Object.entries(all).map(([name, text]) => (
+            <pre key={name} aria-hidden={name !== tab} className={`col-start-1 row-start-1 min-w-0 break-words whitespace-pre-wrap ${name === tab ? "" : "invisible"}`}>
+              <code>{paint(text)}</code>
+            </pre>
+          ))}
+        </div>
         <div className="border-border/10 flex justify-center border-t p-3">
           <CopyButton key={tab} text={all[tab]} />
         </div>

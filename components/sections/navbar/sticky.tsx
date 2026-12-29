@@ -32,7 +32,7 @@ export default function Navbar({
     { text: t.gpuPrices, href: siteConfig.console.pulse },
     { text: t.earn, href: siteConfig.console.hostCalculator },
     { text: miningCopy[locale].nav, href: miningPath(locale) },
-    { text: "AI Inference", href: "/ai-inference" },
+    { text: "AI Inference", href: `${localePath(locale).replace(/\/$/, "")}/ai-inference` },
     { text: t.render, href: siteConfig.console.render },
     { text: t.docs, href: siteConfig.links.docs },
     { text: t.blog, href: siteConfig.links.blog },

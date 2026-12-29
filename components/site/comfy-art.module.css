@@ -1,0 +1,22 @@
+.noise { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .noise { animation: denoise 5s ease-in-out infinite both; }
+  .wave { animation: roll 4s linear infinite; }
+  .head { animation: play 4s linear infinite; }
+  .arm { animation: lift 3s ease-in-out infinite alternate; transform-origin: 0 0; }
+  .wipe { animation: wipe 5s ease-in-out infinite alternate; }
+}
+@keyframes denoise { 0%, 10% { opacity: 1; } 55%, 92% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes roll { to { transform: translateX(-80px); } }
+@keyframes play { from { transform: translateX(0); } to { transform: translateX(176px); } }
+@keyframes lift { to { transform: rotate(-55deg); } }
+@keyframes wipe { from { transform: translateX(45px); } to { transform: translateX(155px); } }
+/* The upscaling comparison. Both edges follow the same position. */
+.before { clip-path: inset(0 50% 0 0); }
+.line { left: 50%; }
+@media (prefers-reduced-motion: no-preference) {
+  .before { animation: reveal 5s ease-in-out infinite alternate; }
+  .line { animation: slide 5s ease-in-out infinite alternate; }
+}
+@keyframes reveal { from { clip-path: inset(0 80% 0 0); } to { clip-path: inset(0 20% 0 0); } }
+@keyframes slide { from { left: 20%; } to { left: 80%; } }

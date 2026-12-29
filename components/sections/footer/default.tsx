@@ -20,6 +20,8 @@ const socials = [
   { label: "Instagram", href: links.instagram, icon: SocialIcons.instagram },
 ];
 
+const explore: Record<Locale, string> = { en: "Explore", de: "Entdecken", it: "Esplora", uk: "Огляд", ru: "Обзор", zh: "探索" };
+
 export default function Footer({
   t,
   locale,
@@ -33,10 +35,16 @@ export default function Footer({
       links: [
         { text: t.compute, href: consoleLinks.compute },
         { text: miningCopy[locale].nav, href: miningPath(locale) },
-        { text: t.gpuPrices, href: consoleLinks.pulse },
-        { text: t.earn, href: consoleLinks.hostCalculator },
+        { text: "OctaAI", href: locale === "en" ? "/ai-inference" : `/${locale}/ai-inference` },
         { text: t.vpn, href: consoleLinks.vpn },
         { text: t.render, href: consoleLinks.render },
+      ],
+    },
+    {
+      title: explore[locale],
+      links: [
+        { text: t.gpuPrices, href: consoleLinks.pulse },
+        { text: t.earn, href: consoleLinks.hostCalculator },
         { text: t.agents, href: links.agents },
       ],
     },
@@ -93,7 +101,7 @@ export default function Footer({
             </div>
           </div>
 
-          <nav className="grid grid-cols-2 gap-x-12 gap-y-6 sm:grid-cols-3">
+          <nav className="grid grid-cols-2 gap-x-12 gap-y-6 sm:grid-cols-4">
             {columns.map((column) => (
               <div key={column.title} className="flex flex-col gap-2">
                 <h3 className="text-sm font-semibold">{column.title}</h3>

@@ -1,5 +1,6 @@
 "use client";
 
+import T from "@/components/site/ai-t";
 import { ArrowUp, AudioLines, Box, ImageIcon, MessageSquare, Music, Video } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
@@ -49,13 +50,16 @@ export function OctaGenesis({ studio, facts, prices }: { studio: string; facts: 
   const [typed, setTyped] = useState(0);
   const canvas = useRef<HTMLCanvasElement>(null);
   const box = useRef<HTMLDivElement>(null);
-  const current = useRef({ id: modes[0].id, burst: true, t: 0 });
+  const current = useRef({ id: modes[0].id, burst: false, quiet: true, t: 0 });
+  const moved = useRef(false);
   const mode = modes[active];
   const frameRef = useRef<HTMLDivElement>(null);
   const [shown, setShown] = useState("");
 
   useEffect(() => {
-    current.current = { id: modes[active].id, burst: true, t: 0 };
+    // No particles on first load; they start with the first change of mode.
+    if (active !== 0) moved.current = true;
+    current.current = { id: modes[active].id, burst: moved.current, quiet: !moved.current, t: 0 };
     setTyped(0);
     setShown("");
     // Let the burst play before the file appears.
@@ -108,7 +112,7 @@ export function OctaGenesis({ studio, facts, prices }: { studio: string; facts: 
         const dx = q.x - mouse.x, dy = q.y - mouse.y, d = dx * dx + dy * dy;
         if (d < 0.09) { q.vx += dx * 0.05; q.vy += dy * 0.05; }
         q.x += q.vx; q.y += q.vy;
-        if (z < -1) continue;
+        if (z < -1 || now.quiet) continue;
         const dot = i % 90 === 0 ? 3.4 : 1.7 + z * 0.5;
         ctx.fillStyle = `hsl(${hue} 95% ${62 + z * 16}% / 0.8)`;
         ctx.fillRect(w / 2 + q.x * s, cy + q.y * s, dot, dot);
@@ -147,10 +151,10 @@ export function OctaGenesis({ studio, facts, prices }: { studio: string; facts: 
         </p>
       )}
       <h1 className="relative mt-4 text-4xl font-semibold tracking-[-0.045em] text-balance sm:text-6xl lg:text-7xl">
-        Watch your prompt <span className="text-brand">take shape</span>
+        <T>Watch your prompt</T> <span className="text-[color-mix(in_oklab,var(--brand)_45%,var(--foreground))]"><T>take shape</T></span>
       </h1>
       <p className="text-muted-foreground relative mt-3 max-w-xl">
-        Open models for chat, images, video, music, speech and 3D. No subscription, pay for what you use.
+        <T>Open models for chat, images, video, music, speech and 3D. No subscription, pay for what you use.</T>
       </p>
 
       <div ref={box} className="relative min-h-0 w-full flex-1">
@@ -168,20 +172,20 @@ export function OctaGenesis({ studio, facts, prices }: { studio: string; facts: 
         </div>
       </div>
 
-      <a href={studio} className="border-brand/50 bg-background/70 relative flex w-full max-w-3xl items-center gap-3 rounded-2xl border py-2 pr-2 pl-5 text-left shadow-[0_0_60px_-15px_var(--brand)] backdrop-blur-xl">
+      <a href={studio} className="border-foreground/15 bg-background/70 relative flex w-full max-w-3xl items-center gap-3 rounded-2xl border py-2 pr-2 pl-5 text-left shadow-2xl backdrop-blur-xl">
         <span className="min-w-0 flex-1">
-          <span className="text-brand block text-xs font-semibold">{mode.label} · {prices[mode.id]}</span>
+          <span className="text-muted-foreground block text-xs font-semibold"><T>{mode.label}</T> · {prices[mode.id]}</span>
           <span className="block truncate">{mode.prompt.slice(0, typed)}<span className="bg-brand ml-0.5 inline-block h-4 w-0.5 align-middle motion-safe:animate-pulse" /></span>
         </span>
-        <span className="bg-brand text-background flex h-11 items-center gap-2 rounded-xl px-4 text-sm font-semibold whitespace-nowrap">
-          Try in AI Studio <ArrowUp aria-hidden className="size-4" />
+        <span className="bg-foreground text-background hover:bg-foreground/85 flex h-11 items-center gap-2 rounded-xl px-4 text-sm font-semibold whitespace-nowrap transition-colors">
+          <T>Try in AI Studio</T> <ArrowUp aria-hidden className="size-4" />
         </span>
       </a>
       <div role="group" aria-label="Output type" className="relative mt-3 flex flex-wrap justify-center gap-2">
         {modes.map(({ id, label, icon: Icon }, i) => (
           <button key={id} type="button" aria-pressed={i === active} onClick={() => { setActive(i); setAuto(false); }}
-            className={`flex items-center gap-2 rounded-full border px-4 py-1.5 text-sm font-semibold ${i === active ? "border-brand bg-brand/20 text-brand" : "border-border/15 bg-background/60 text-muted-foreground"}`}>
-            <Icon aria-hidden className="size-4" /> {label}
+            className={`flex items-center gap-2 rounded-full border px-4 py-1.5 text-sm font-semibold ${i === active ? "border-foreground bg-foreground text-background" : "border-border/15 bg-background/60 text-muted-foreground"}`}>
+            <Icon aria-hidden className="size-4" /> <T>{label}</T>
           </button>
         ))}
       </div>
