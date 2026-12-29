@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 
+import { comfyPath } from "@/components/site/comfy-copy";
 import { gpuPath } from "@/components/site/gpu-copy";
 import { hostPath } from "@/components/site/host-copy";
 import { gpuData } from "@/components/site/gpu-data";
@@ -29,5 +30,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...Object.keys(gpuData).flatMap((gpu) => localized((locale) => gpuPath(locale, gpu))),
     ...localized((locale) => (locale === "en" ? "/ai-inference" : `/${locale}/ai-inference`)),
     ...localized(hostPath),
+    ...localized(comfyPath),
   ];
 }

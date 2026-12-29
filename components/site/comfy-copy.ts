@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 
 import { type Locale, localePath, locales, localeTags } from "@/lib/i18n";
 
+export const comfyPath = (locale: Locale) => `${locale === "en" ? "" : `/${locale}`}/comfyui`;
+
 // Page text in reading order; the last two entries are the page title and description.
 export const comfyCopy: Record<Locale, string[]> = {
  "en": [
