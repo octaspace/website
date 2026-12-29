@@ -1,0 +1,20 @@
+.sky { position: absolute; inset: 0; background: radial-gradient(60% 45% at 50% 0%, color-mix(in oklab, var(--brand) 18%, transparent), transparent), radial-gradient(35% 40% at 85% 30%, rgb(90 60 255 / 0.12), transparent); }
+.floor { position: absolute; inset: auto -50% 0; height: 45%; opacity: 0.15; background-image: linear-gradient(var(--brand) 1px, transparent 1px), linear-gradient(90deg, var(--brand) 1px, transparent 1px); background-size: 60px 60px; transform: perspective(400px) rotateX(62deg); transform-origin: bottom; mask-image: linear-gradient(transparent, #000); }
+.shine { background: linear-gradient(100deg, #fff 20%, #c9b8ff 38%, var(--brand) 50%, #c9b8ff 62%, #fff 80%) 0 0 / 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; }
+.stage { height: clamp(220px, 45vw, 400px); max-width: 70rem; perspective: 1400px; transform-style: preserve-3d; }
+.card { position: absolute; top: 0; left: 50%; width: min(86vw, 660px); height: 100%; padding: 1.5px; border-radius: 24px; background: color-mix(in oklab, var(--brand) 30%, transparent); cursor: pointer; transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.9s; }
+.front { cursor: default; box-shadow: 0 0 70px -20px color-mix(in oklab, var(--brand) 55%, transparent); background: conic-gradient(from var(--spin, 0deg), var(--brand), transparent 30%, #8b6cff 50%, transparent 75%, var(--brand)); }
+.screen { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; overflow: hidden; border-radius: 23px; background: radial-gradient(70% 90% at 50% 60%, color-mix(in oklab, var(--brand) 9%, var(--background)), var(--background)); }
+.noisy { filter: blur(18px) contrast(1.8) saturate(2); opacity: 0.55; transform: scale(1.08); }
+.resolve { transition: filter 1s ease-out, opacity 1s, transform 1s; }
+.bar { border: 1px solid color-mix(in oklab, var(--brand) 28%, transparent); background: color-mix(in oklab, var(--background) 82%, transparent); backdrop-filter: blur(16px); box-shadow: 0 20px 60px -30px var(--brand); }
+@property --spin { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@media (prefers-reduced-motion: no-preference) {
+  .shine { animation: shine 5s linear infinite; }
+  .front { animation: spin 4s linear infinite; }
+  .floor { animation: drive 2s linear infinite; }
+}
+@keyframes shine { to { background-position: -250% 0; } }
+@keyframes spin { to { --spin: 360deg; } }
+@keyframes drive { to { background-position: 0 60px; } }
+.word { position: absolute; inset: -0.62em 0 auto; text-align: center; font-size: clamp(5rem, 17vw, 13rem); font-weight: 700; line-height: 1; letter-spacing: -0.04em; white-space: nowrap; color: transparent; -webkit-text-stroke: 1.5px color-mix(in oklab, var(--foreground) 32%, transparent); pointer-events: none; user-select: none; }

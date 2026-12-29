@@ -1,0 +1,46 @@
+.board { position: relative; min-width: 800px; aspect-ratio: 1000 / 490; color: var(--foreground); }
+.wires { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke-width: 1.5; }
+.route { stroke: currentColor; stroke-width: 2; animation: fade 4.8s both; }
+.comet, .answer { stroke: currentColor; stroke-width: 6; stroke-linecap: round; stroke-dasharray: 8 200; filter: drop-shadow(0 0 7px currentColor); }
+.comet { animation: go 1.2s cubic-bezier(.5,0,.3,1) both; }
+.answer { stroke: #fff; stroke-width: 4; opacity: 0; animation: back 1.2s 3.4s cubic-bezier(.5,0,.3,1) both; }
+.core { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 50%; background: #14091a; border: 2px solid var(--brand); box-shadow: 0 0 60px var(--brand), inset 0 0 30px color-mix(in oklab, var(--brand) 50%, transparent); }
+.core span { font-size: 11px; opacity: .7; }
+.core::before, .core::after { content: ""; position: absolute; inset: -16px; border-radius: 50%; border: 1px solid transparent; border-top-color: var(--brand); border-bottom-color: var(--brand); animation: spin 6s linear infinite; }
+.core::after { inset: -30px; opacity: .45; animation-duration: 11s; animation-direction: reverse; }
+.card { position: absolute; display: flex; align-items: center; gap: 12px; padding: 0 16px; overflow: hidden; text-align: left; border-radius: 18px; border: 1px solid color-mix(in oklab, currentColor 40%, transparent); background: linear-gradient(160deg, #1d1a24, #0e0c12); transition: box-shadow .4s, border-color .4s, transform .3s; }
+.card > span { min-width: 0; display: flex; flex-direction: column; color: #fff; }
+.card b { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card small { font-size: 11px; opacity: .55; display: grid; }
+.model { cursor: pointer; }
+.model:hover, .model:focus-visible { transform: translateX(4px); border-color: currentColor; }
+.model i { flex: none; width: 12px; height: 12px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 7px color-mix(in oklab, currentColor 18%, transparent); }
+.live, .working { border-color: currentColor; box-shadow: 0 0 32px -6px currentColor, inset 0 0 24px -12px currentColor; }
+.gpu { flex: none; width: 40%; height: 100%; pointer-events: none; transition: filter .4s; filter: grayscale(1) brightness(.8); }
+.working .gpu { filter: drop-shadow(0 0 10px currentColor); }
+.status em { grid-area: 1 / 1; font-style: normal; }
+.status em:first-child { animation: hide 0s 3.4s forwards; }
+.status em:last-child { visibility: hidden; animation: show 0s 3.4s forwards; }
+.card u { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: currentColor; transform-origin: left; animation: fill 2.2s 1.2s linear both; }
+@keyframes go { from { stroke-dashoffset: 8; } to { stroke-dashoffset: -100; } }
+@keyframes back { 0% { opacity: 1; stroke-dashoffset: -100; } 99% { opacity: 1; } 100% { opacity: 0; stroke-dashoffset: 8; } }
+@keyframes fade { 0%, 100% { opacity: 0; } 12%, 85% { opacity: .5; } }
+@keyframes fill { from { transform: scaleX(0); } }
+@keyframes spin { to { rotate: 360deg; } }
+@keyframes hide { to { visibility: hidden; } }
+@keyframes show { to { visibility: visible; } }
+@media (prefers-reduced-motion: reduce) { .core::before, .core::after, .route, .comet, .answer { animation: none; } }
+.icon { flex: none; width: 38px; height: 38px; padding: 9px; border-radius: 12px; background: color-mix(in oklab, currentColor 18%, transparent); }
+.tail { stroke-width: 2.5; animation-delay: .18s; opacity: .7; }
+.info { flex: 1; }
+.output { display: flex; height: 34px; margin-top: 6px; gap: 2px; align-items: center; color: inherit; }
+.output i { display: block; background: currentColor; border-radius: 2px; animation: appear .3s both; }
+.music, .stt { align-items: center; }
+.music i, .video i, .stt i, .\33 d i { flex: 1; height: var(--h); }
+.video i { height: 100%; opacity: .8; }
+.llm, .stt { flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; }
+.llm i, .stt i { flex: none; width: var(--h); height: 4px; }
+.image { display: grid; grid-template-columns: repeat(8, 1fr); width: 90px; gap: 1px; }
+.image i { height: 100%; filter: brightness(var(--h)); }
+@keyframes appear { from { opacity: 0; transform: scale(.2); } }
+@media (prefers-reduced-motion: reduce) { .output i { animation: none; } }

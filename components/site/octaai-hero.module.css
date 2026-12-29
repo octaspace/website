@@ -1,0 +1,17 @@
+.aurora { position: absolute; inset: -20% -10% 30%; pointer-events: none; filter: blur(70px); opacity: .55;
+  background: radial-gradient(40% 50% at 25% 40%, var(--brand), transparent 70%), radial-gradient(35% 45% at 75% 30%, #5b21ff, transparent 70%), radial-gradient(30% 40% at 55% 65%, #ff2d8a, transparent 70%);
+  animation: drift 14s ease-in-out infinite alternate; }
+.floor { position: absolute; left: -50%; right: -50%; bottom: 0; height: 55%; pointer-events: none; transform: perspective(500px) rotateX(64deg); transform-origin: bottom;
+  background: linear-gradient(var(--brand) 1px, transparent 1px) 0 0 / 100% 48px, linear-gradient(90deg, var(--brand) 1px, transparent 1px) 0 0 / 48px 100%;
+  opacity: .22; mask-image: linear-gradient(transparent, black); animation: run 2.4s linear infinite; }
+.shine { background: linear-gradient(100deg, var(--brand) 20%, #fff 40%, #b9a2ff 55%, var(--brand) 80%) 0 0 / 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 5s linear infinite; }
+@property --spin { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.beam { padding: 2px; border-radius: 1.6rem; background: conic-gradient(from var(--spin), transparent 0 55%, var(--brand) 75%, #fff 80%, transparent 85%), color-mix(in oklab, var(--brand) 30%, transparent);
+  box-shadow: 0 30px 120px -20px color-mix(in oklab, var(--brand) 60%, transparent); animation: spin 5s linear infinite; }
+.reveal { animation: reveal 1.1s 1.9s both; }
+@keyframes drift { to { transform: translate3d(6%, 8%, 0) rotate(8deg) scale(1.15); } }
+@keyframes run { to { background-position: 0 48px, 0 0; } }
+@keyframes shine { to { background-position: -250% 0; } }
+@keyframes spin { to { --spin: 360deg; } }
+@keyframes reveal { from { opacity: 0; transform: scale(1.12); filter: blur(18px) brightness(2.5); } }
+@media (prefers-reduced-motion: reduce) { .aurora, .floor, .shine, .beam, .reveal { animation: none; } }

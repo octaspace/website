@@ -1,0 +1,48 @@
+.line { transform-origin: left; }
+.bar { transform-origin: bottom; }
+.panel { opacity: 0; }
+.panel:first-child { opacity: 1; }
+.cube { transform-style: preserve-3d; transform: rotateX(-24deg) rotateY(35deg); }
+.cube > span { position: absolute; inset: 0; border: 1.5px solid var(--brand); background: color-mix(in oklab, var(--brand) 8%, transparent); }
+@media (prefers-reduced-motion: no-preference) {
+  .line { animation: type 4s ease-out infinite both; }
+  .bar { animation: eq 1.1s ease-in-out infinite alternate; }
+  .pixel { animation: pixel 3.2s ease-in-out infinite alternate both; }
+  .film { animation: slide 6s linear infinite; }
+  .cube { animation: turn 9s linear infinite; }
+  .panel, .panel:first-child { opacity: 0; animation: panel 12s infinite both; }
+}
+@keyframes type { 0% { transform: scaleX(0.3); } 45%, 90% { transform: scaleX(1); } 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes eq { from { transform: scaleY(0.15); } to { transform: scaleY(1); } }
+@keyframes pixel { from { opacity: 0.06; } to { opacity: 0.9; } }
+@keyframes slide { to { transform: translateX(-50%); } }
+@keyframes turn { to { transform: rotateX(-24deg) rotateY(395deg); } }
+@keyframes panel { 0% { opacity: 0; transform: translateY(10px); } 4%, 22% { opacity: 1; transform: none; } 26%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) { .strip { animation: slide 40s linear infinite; } }
+@media (prefers-reduced-motion: no-preference) { .chip { animation: bob 4s ease-in-out infinite; } } @keyframes bob { 50% { transform: translateY(-8px); } }
+.star { opacity: 0.3; }
+@media (prefers-reduced-motion: no-preference) {
+  .star { animation: drift 13s ease-in-out infinite alternate; }
+  .orb { animation: sway 18s ease-in-out infinite alternate; }
+}
+@keyframes drift { from { transform: translate(0, 0); opacity: 0.1; } to { transform: translate(14px, -30px); opacity: 0.7; } }
+@keyframes sway { to { transform: translate(12vw, 6vh) scale(1.2); } }
+
+/* A short bright pulse running along a wire (paths use pathLength=100). */
+.current { stroke-dasharray: 8 92; stroke-dashoffset: 100; opacity: 0; }
+/* Rows of model names, moving in opposite directions. */
+.roll { width: max-content; }
+@media (prefers-reduced-motion: no-preference) {
+  .current { opacity: 0.9; animation: current 2.4s linear infinite; }
+  .roll { animation: slide 24s linear infinite; }
+  .back { animation-direction: reverse; }
+  .day { animation: day 8s ease-out infinite both; }
+  .fade { animation: fade 8s ease-in-out infinite both; }
+  .flip { animation: flip 6s ease-in-out infinite both; }
+  .ghost { animation: ghost 6s ease-in-out infinite both; }
+}
+@keyframes current { to { stroke-dashoffset: 0; } }
+@keyframes day { 0% { transform: scaleX(0); } 8%, 90% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+@keyframes fade { 0%, 66% { opacity: 1; transform: none; filter: none; } 80%, 92% { opacity: 0; transform: translateY(-8px); filter: blur(6px); } 100% { opacity: 1; } }
+@keyframes flip { 0%, 15% { transform: translateX(0); } 25%, 85% { transform: translateX(16px); } 95%, 100% { transform: translateX(0); } }
+@keyframes ghost { 0%, 20% { border-style: solid; opacity: 1; } 35%, 75% { border-style: dashed; opacity: 0.55; } 90%, 100% { border-style: solid; opacity: 1; } }
