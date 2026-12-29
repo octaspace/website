@@ -302,7 +302,6 @@ export const comfyCopy: Record<Locale, string[]> = {
  ]
 };
 
-export const comfyPath = (locale: Locale) => `${localePath(locale).replace(/\/$/, "")}/comfyui`;
 
 export function comfyMetadata(locale: Locale): Metadata {
   const [title, description] = comfyCopy[locale].slice(45);
