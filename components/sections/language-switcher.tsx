@@ -13,6 +13,7 @@ import {
   localeTags,
 } from "@/lib/i18n";
 
+import { finetunePath } from "../site/finetune-copy";
 import { comfyPath } from "../site/comfy-copy";
 import { hostPath } from "../site/host-copy";
 import { gpuPath } from "../site/gpu-copy";
@@ -35,6 +36,7 @@ export default function LanguageSwitcher({
 }) {
   // Stay on the mining or GPU page when changing language.
   const gpu = usePathname().match(/\/gpu\/([^/]+)\/?$/)?.[1];
+  const onTune = usePathname().replace(/\/$/, "").endsWith("/ai-fine-tuning");
   const onAi = usePathname().replace(/\/$/, "").endsWith("/ai-inference");
   const onHost = usePathname().replace(/\/$/, "").endsWith("/host-gpu");
   const onComfy = usePathname().replace(/\/$/, "").endsWith("/comfyui");
@@ -107,7 +109,7 @@ export default function LanguageSwitcher({
             {locales.map((locale) => (
               <li key={locale}>
                 <a
-                  href={onHost ? hostPath(locale) : gpu ? gpuPath(locale, gpu) : onMining ? miningPath(locale) : onComfy ? comfyPath(locale) : onAi ? `${localePath(locale).replace(/\/$/, "")}/ai-inference` : localePath(locale)}
+                  href={onTune ? finetunePath(locale) : onHost ? hostPath(locale) : gpu ? gpuPath(locale, gpu) : onMining ? miningPath(locale) : onComfy ? comfyPath(locale) : onAi ? `${localePath(locale).replace(/\/$/, "")}/ai-inference` : localePath(locale)}
                   hrefLang={localeTags[locale].lang}
                   lang={localeTags[locale].lang}
                   aria-current={locale === current ? "page" : undefined}

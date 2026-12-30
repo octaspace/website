@@ -7,6 +7,7 @@ import { comfyCopy } from "@/components/site/comfy-copy";
 import type { Locale } from "@/lib/i18n";
 import { comfyMore } from "@/components/site/comfy-more";
 import { gpuPath } from "@/components/site/gpu-copy";
+import StickyCta from "@/components/site/sticky-cta";
 import FAQ, { faqJsonLd } from "@/components/sections/faq/default";
 import ComfyPicker from "@/components/site/comfy-picker";
 import { Button } from "@/components/ui/button";
@@ -72,6 +73,15 @@ const heroFacts: Record<Locale, string[]> = {
   zh: ["GPU 租用起价", "每 GB 每月保存模型"],
 };
 
+const nudges: Record<Locale, string[]> = {
+  en: ["GPUs from", "No subscription", "No hardware to buy"],
+  de: ["GPUs ab", "Kein Abo", "Keine Hardware kaufen"],
+  it: ["GPU da", "Nessun abbonamento", "Nessun hardware da comprare"],
+  uk: ["GPU від", "Без підписки", "Не треба купувати обладнання"],
+  ru: ["GPU от", "Без подписки", "Не нужно покупать железо"],
+  zh: ["GPU 起价", "无需订阅", "无需购买硬件"],
+};
+
 const heading = "text-center text-3xl font-semibold text-balance sm:text-5xl";
 
 export default async function ComfyPage({ locale }: { locale: Locale }) {
@@ -106,6 +116,9 @@ export default async function ComfyPage({ locale }: { locale: Locale }) {
     ["$0.10", heroFacts[locale][1]],
   ];
 
+  const [fromLabel, noSub, noBuy] = nudges[locale];
+  const price = prices.length ? `${fromLabel} $${Math.min(...prices).toFixed(2)}/h` : noSub;
+
   return (
     <main className="flex-1">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(faq)) }} />
@@ -115,9 +128,14 @@ export default async function ComfyPage({ locale }: { locale: Locale }) {
             <h1 className="text-4xl leading-[1.08] font-semibold tracking-tight text-balance sm:text-6xl sm:leading-[1.08]">{t[0]}</h1>
             <p className="text-muted-foreground max-w-xl text-lg">{t[1]}</p>
             <div className="flex flex-wrap gap-4">
-              <a href={rent} target="_blank" rel="noopener" className="bg-foreground text-background hover:bg-foreground/90 inline-flex h-12 items-center rounded-lg px-7 font-semibold">{t[2]}</a>
+              <a href={rent} target="_blank" rel="noopener" className="bg-foreground text-background hover:bg-foreground/90 inline-flex h-12 items-center rounded-lg px-7 font-semibold">{t[2]} →</a>
               <a href="#gpus" className="border-border/15 hover:bg-foreground/5 inline-flex h-12 items-center rounded-lg border px-7 font-semibold">{t[3]}</a>
             </div>
+            <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+              {[...new Set([price, noSub, noBuy])].map((item) => (
+                <li key={item}><span aria-hidden className="text-brand mr-2">✓</span>{item}</li>
+              ))}
+            </ul>
           </div>
           <div className="relative">
             <div aria-hidden className="bg-brand/20 pointer-events-none absolute -inset-6 rounded-full blur-3xl" />
@@ -254,6 +272,7 @@ export default async function ComfyPage({ locale }: { locale: Locale }) {
       </Section>
 
       <FAQ t={faq} />
+      <StickyCta href={rent} label={t[2]} note={price} />
 
       <Section className="text-center md:py-28">
         <h2 className={heading}>{t[31]}</h2>

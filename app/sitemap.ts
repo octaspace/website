@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { comfyPath } from "@/components/site/comfy-copy";
+import { finetuneLocales, finetunePath } from "@/components/site/finetune-copy";
 import { gpuPath } from "@/components/site/gpu-copy";
 import { hostPath } from "@/components/site/host-copy";
 import { gpuData } from "@/components/site/gpu-data";
@@ -31,5 +32,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...localized((locale) => (locale === "en" ? "/ai-inference" : `/${locale}/ai-inference`)),
     ...localized(hostPath),
     ...localized(comfyPath),
+    ...finetuneLocales.map((l) => ({
+      url: absolute(finetunePath(l)),
+      alternates: {
+        languages: {
+          ...Object.fromEntries(finetuneLocales.map((x) => [localeTags[x].lang, absolute(finetunePath(x))])),
+          "x-default": absolute("/ai-fine-tuning"),
+        },
+      },
+    })),
   ];
 }
