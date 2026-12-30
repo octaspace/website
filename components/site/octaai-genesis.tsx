@@ -151,13 +151,13 @@ export function OctaGenesis({ studio, facts, prices }: { studio: string; facts: 
         </p>
       )}
       <h1 className="relative mt-3 text-4xl font-semibold tracking-[-0.045em] text-balance sm:mt-4 sm:text-6xl">
-        <T>AI Inference</T>
+        <T>Chat, create and build with AI.</T>
       </h1>
       <p className="relative mt-1 text-xl font-medium sm:text-2xl">
         <T>Watch your prompt</T> <span className="text-[color-mix(in_oklab,var(--brand)_45%,var(--foreground))]"><T>take shape</T></span>
       </p>
       <p className="text-muted-foreground relative mt-2 max-w-xl text-sm sm:mt-3 sm:text-base">
-        <T>Open models for chat, images, video, music, speech and 3D. No subscription, pay for what you use.</T>
+        <T>Private access to open models for chat, images, video, music, speech and 3D. No subscription, pay for what you use.</T>
       </p>
 
       <div ref={box} className="relative grid w-full flex-1 py-3 sm:py-4">
