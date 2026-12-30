@@ -1,5 +1,6 @@
 "use client";
 
+import T from "@/components/site/host-t";
 import { useState } from "react";
 
 // key, label, start, max, step
@@ -25,15 +26,15 @@ export function HostCalculator() {
       <div className="grid gap-6 p-6 sm:grid-cols-2 sm:p-10">
         {fields.map(([key, label, , max, step]) => (
           <label key={key} className="flex flex-col justify-end gap-2 text-sm">
-            <span className="flex justify-between gap-2"><span className="text-muted-foreground">{label}</span><strong className="tabular-nums">{v[key]}</strong></span>
+            <span className="flex justify-between gap-2"><span className="text-muted-foreground"><T>{label as string}</T></span><strong className="tabular-nums">{v[key]}</strong></span>
             <input type="range" min={0} max={max} step={step} value={v[key]} onChange={(e) => setV({ ...v, [key]: Number(e.target.value) })} className="accent-brand w-full" />
           </label>
         ))}
       </div>
       <output className="bg-brand/10 flex flex-col justify-center gap-4 p-6 tabular-nums sm:p-10">
-        <span className="text-muted-foreground">Your estimated earnings per month, after fees</span>
+        <span className="text-muted-foreground"><T>Your estimated earnings per month, after fees</T></span>
         <span className="text-6xl font-semibold tracking-tight sm:text-7xl">{usd(gross * 0.85)}</span>
-        <p className="text-muted-foreground text-xs">Rental revenue {usd(rental)} plus your AI guess {usd(v.ai)}. An illustration, not a promise: electricity, internet and hardware wear are not included.</p>
+        <p className="text-muted-foreground text-xs"><T>Rental revenue</T> {usd(rental)}, <T>plus your AI guess</T> {usd(v.ai)}. <T>An illustration, not a promise: electricity, internet and hardware wear are not included.</T></p>
       </output>
     </div>
   );

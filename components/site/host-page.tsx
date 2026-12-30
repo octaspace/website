@@ -1,3 +1,5 @@
+import { hostFaq } from "@/components/site/host-faq";
+import T from "@/components/site/host-t";
 import { serviceFacts } from "@/components/site/host-service-facts";
 import HostBar from "@/components/site/host-bar";
 import { AudioLines, Box, Cpu, Globe, HardDrive, Monitor, ShieldCheck, Wallet } from "lucide-react";
@@ -47,26 +49,14 @@ const prices = [
   ["AI inference", "Job prices set by the platform"],
 ];
 
-const faq = {
-  title: "Hosting questions",
-  items: [
-    { question: "Can I earn from several services on one machine?", answer: "Yes. You choose which services each node offers, subject to its hardware and system. They don’t necessarily run at the same time." },
-    { question: "Can I set my own prices?", answer: "Yes, for base hourly, storage and traffic pricing. The platform sets AI job prices." },
-    { question: "Can my GPU earn when nobody rents it?", answer: "Eligible free nodes can receive AI jobs when demand needs them. You can also run your own idle job, such as mining. A node with an idle job gets only image, video and music jobs, at busy times." },
-    { question: "Do I manage customers or install AI models?", answer: "No. OctaSpace handles the marketplace, billing, model delivery and job distribution." },
-    { question: "When do I get paid?", answer: "Weekly in USDC on Base, from 1 USDC. Allow up to 3 days to arrive. Smaller amounts carry over." },
-    { question: "Can I host multiple GPUs?", answer: "Yes. A node can contain several supported GPUs, subject to hardware, software and service requirements." },
-    { question: "Is income guaranteed?", answer: "No. Earnings depend on demand, your prices, hardware, uptime and how often the node is used." },
-  ],
-};
 
 function Rows({ rows }: { rows: string[][] }) {
   return (
     <dl>
       {rows.map(([term, detail]) => (
         <div key={term} className="border-foreground/10 grid gap-1 border-t py-4 sm:grid-cols-[10rem_1fr]">
-          <dt className="font-semibold">{term}</dt>
-          <dd className="text-muted-foreground">{detail}</dd>
+          <dt className="font-semibold"><T>{term}</T></dt>
+          <dd className="text-muted-foreground"><T>{detail}</T></dd>
         </div>
       ))}
     </dl>
@@ -75,7 +65,6 @@ function Rows({ rows }: { rows: string[][] }) {
 
 export default function HostPage({ locale }: { locale: Locale }) {
   const t = hostT(locale);
-  const en = locale === "en";
   const start = siteConfig.console.hostCalculator;
   // Hosting starts with an enrollment key, which the installation guide walks through.
   const install = `${docs}/node-installation`;
@@ -83,7 +72,7 @@ export default function HostPage({ locale }: { locale: Locale }) {
 
   return (
     <main className="flex-1">
-      {en && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(faq)) }} />}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(hostFaq[locale])) }} />
 
       <section className="relative overflow-hidden px-4 py-12 lg:py-20">
         <div className="max-w-container relative mx-auto grid items-center gap-12 lg:grid-cols-2">
@@ -146,58 +135,49 @@ export default function HostPage({ locale }: { locale: Locale }) {
         </div>
       </Section>
 
-      {en && (
       <Section id="calculator">
         <div className="max-w-container mx-auto flex flex-col gap-10">
-          <h2 className={h2}>Estimate your earnings</h2>
+          <h2 className={h2}><T>Estimate your earnings</T></h2>
           <HostCalculator />
         </div>
       </Section>
-      )}
 
-      {en && (<>
       <Section>
         <div className="max-w-container mx-auto flex flex-col gap-12">
           <div className="flex max-w-2xl flex-col gap-4">
-            <h2 className={h2}>Your hardware shouldn’t sit idle</h2>
-            <p className="text-muted-foreground text-lg">Rentals always come first. AI jobs stop the moment a renter arrives.</p>
+            <h2 className={h2}><T>Your hardware shouldn’t sit idle</T></h2>
+            <p className="text-muted-foreground text-lg"><T>Rentals always come first. AI jobs stop the moment a renter arrives.</T></p>
           </div>
           <div className={card}><DayBar /></div>
           <div className="text-muted-foreground grid gap-8 md:grid-cols-2">
-            <p><strong className="text-foreground block text-xl">AI inference</strong>Tick one box. The platform delivers models and sends jobs when demand needs your node. <a href={`${docs}/ai-inference`} className={link}>How it works</a></p>
-            <p><strong className="text-foreground block text-xl">Your own idle jobs</strong>Run mining or a custom container between rentals. <a href="#idle-jobs" className={link}>See how it works</a></p>
+            <p><strong className="text-foreground block text-xl"><T>AI inference</T></strong><T>Tick one box. The platform delivers models and sends jobs when demand needs your node.</T> <a href={`${docs}/ai-inference`} className={link}><T>How it works</T></a></p>
+            <p><strong className="text-foreground block text-xl"><T>Your own idle jobs</T></strong><T>Run mining or a custom container between rentals.</T> <a href="#idle-jobs" className={link}><T>See how it works</T></a></p>
           </div>
         </div>
       </Section>
-
-      </>)}
 
       <Section id="idle-jobs">
         <HostIdleJobs locale={locale} />
       </Section>
-
-      {en && (<>
       <Section>
         <div className="max-w-container mx-auto grid gap-10 lg:grid-cols-2">
           <div className="flex min-w-0 flex-col gap-4">
-            <h2 className={h2}>You’re in control of your prices</h2>
-            <p className="text-muted-foreground text-lg">Each node has its own prices, including an optional minimum rental time of up to 60 minutes.</p>
+            <h2 className={h2}><T>You’re in control of your prices</T></h2>
+            <p className="text-muted-foreground text-lg"><T>Each node has its own prices, including an optional minimum rental time of up to 60 minutes.</T></p>
             <Rows rows={prices} />
           </div>
           <div className={`${card} flex min-w-0 flex-col gap-6`}>
             {[["Base", "$0.50", "per rented hour"], ["Storage", "$0.00", "per GB per hour"], ["Traffic", "$0.0001", "per GB"]].map(([label, value, unit]) => (
               <p key={label} className="border-brand/30 flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b pb-4">
-                <span className="w-20 font-semibold">{label}</span>
+                <span className="w-20 font-semibold"><T>{label}</T></span>
                 <span className="text-brand text-4xl font-semibold tabular-nums sm:text-5xl">{value}</span>
-                <span className="text-muted-foreground text-sm">{unit}</span>
+                <span className="text-muted-foreground text-sm"><T>{unit}</T></span>
               </p>
             ))}
-            <p className="text-muted-foreground text-xs">Example prices, not a recommendation.</p>
+            <p className="text-muted-foreground text-xs"><T>Example prices, not a recommendation.</T></p>
           </div>
         </div>
       </Section>
-
-      </>)}
 
       <Section>
         <div className="max-w-container mx-auto flex flex-col items-start gap-10">
@@ -214,38 +194,34 @@ export default function HostPage({ locale }: { locale: Locale }) {
           <span className="flex flex-wrap justify-center gap-8 self-center"><a href={`${docs}/overview`} className={link}>{t("Read the hosting guide")}</a><a href={`${docs}/node-installation`} className={link}>{t("Installation guide")}</a></span>
         </div>
       </Section>
-
-      {en && (<>
       <Section>
         <div className="max-w-container mx-auto grid gap-10 lg:grid-cols-[1fr_2fr]">
           <div className="flex flex-col items-start gap-4">
             <span className="text-brand flex gap-5" aria-hidden><Monitor className="size-12" strokeWidth={1.25} /><Cpu className="size-12" strokeWidth={1.25} /><HardDrive className="size-12" strokeWidth={1.25} /></span>
-            <h2 className={h2}>Have the hardware? Put it to work</h2>
-            <a href={`${docs}/overview`} className={link}>Full requirements</a>
+            <h2 className={h2}><T>Have the hardware? Put it to work</T></h2>
+            <a href={`${docs}/overview`} className={link}><T>Full requirements</T></a>
           </div>
           <div className={card}><Rows rows={requirements} /></div>
         </div>
       </Section>
-
       <Section>
         <div className="max-w-container mx-auto grid gap-12 lg:grid-cols-2">
           <div className={`${card} flex flex-col items-start gap-4`}>
             <Wallet aria-hidden className="text-brand size-16" strokeWidth={1.25} />
-            <h2 className={h2}>Your earnings, your wallet</h2>
-            <p className="text-muted-foreground text-lg">You earn from rentals and finished AI jobs, paid after fees each week in USDC on Base from 1 USDC. Electricity, internet and hardware costs are yours.</p>
-            <a href={`${docs}/earnings-and-payouts`} className={link}>Earnings and payouts</a>
+            <h2 className={h2}><T>Your earnings, your wallet</T></h2>
+            <p className="text-muted-foreground text-lg"><T>You earn from rentals and finished AI jobs, paid after fees each week in USDC on Base from 1 USDC. Electricity, internet and hardware costs are yours.</T></p>
+            <a href={`${docs}/earnings-and-payouts`} className={link}><T>Earnings and payouts</T></a>
           </div>
           <div className={`${card} flex flex-col items-start gap-4`}>
             <ShieldCheck aria-hidden className="text-brand size-16" strokeWidth={1.25} />
-            <h2 className={h2}>Your hardware. Your rules</h2>
-            <p className="text-muted-foreground text-lg">Choose your services, use maintenance mode and monitor your nodes. Keep nodes on a separate network from your home or office devices, and follow the fraud control rules, or earnings can be held.</p>
-            <a href={`${docs}/node-security`} className={link}>Node security</a>
+            <h2 className={h2}><T>Your hardware. Your rules</T></h2>
+            <p className="text-muted-foreground text-lg"><T>Choose your services, use maintenance mode and monitor your nodes. Keep nodes on a separate network from your home or office devices, and follow the fraud control rules, or earnings can be held.</T></p>
+            <a href={`${docs}/node-security`} className={link}><T>Node security</T></a>
           </div>
         </div>
       </Section>
 
-      <FAQ t={faq} />
-      </>)}
+      <FAQ t={hostFaq[locale]} />
 
       <HostBar locale={locale} href={install} />
 

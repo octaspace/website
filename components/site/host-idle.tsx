@@ -1,5 +1,6 @@
 "use client";
 
+import T from "@/components/site/host-t";
 import { useState } from "react";
 
 import { hostT } from "@/components/site/host-copy";
@@ -38,27 +39,25 @@ export function HostIdleJobs({ locale }: { locale: Locale }) {
         <p className="text-muted-foreground text-sm">{t("A node with an idle job is only called for AI image, video and music jobs, when demand is high.")}</p>
         <a href="https://docs.octa.space/hosting/idle-jobs" target="_blank" rel="noopener" className="underline underline-offset-4">{t("Read the idle jobs guide")}</a>
       </div>
-      {locale === "en" && (
       <figure className="glass-1 border-foreground/10 rounded-2xl border p-6 sm:p-8">
         <div className="bg-foreground/5 mb-6 grid grid-cols-2 gap-1 rounded-xl p-1">
           {(Object.keys(types) as (keyof typeof types)[]).map((name) => (
             <button key={name} type="button" aria-pressed={name === type} onClick={() => setType(name)}
               className="text-muted-foreground aria-pressed:bg-foreground aria-pressed:text-background rounded-lg py-2 text-sm font-semibold">
-              {name}
+              <T>{name}</T>
             </button>
           ))}
         </div>
         <dl className="flex flex-col gap-4">
           {types[type].map(([label, value]) => (
             <div key={label}>
-              <dt className="text-sm font-semibold">{label}</dt>
-              <dd className="border-foreground/15 text-muted-foreground mt-1.5 rounded-lg border px-3 py-2.5 text-sm">{value}</dd>
+              <dt className="text-sm font-semibold"><T>{label}</T></dt>
+              <dd className="border-foreground/15 text-muted-foreground mt-1.5 rounded-lg border px-3 py-2.5 text-sm"><T>{value}</T></dd>
             </div>
           ))}
         </dl>
-        <figcaption className="text-muted-foreground mt-5 text-center text-xs">A simplified view of the console form.</figcaption>
+        <figcaption className="text-muted-foreground mt-5 text-center text-xs"><T>A simplified view of the console form.</T></figcaption>
       </figure>
-      )}
     </div>
   );
 }

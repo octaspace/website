@@ -570,6 +570,576 @@ const copy = {
    "start": "适合入门",
    "available": "可用 {n} 个，{p}/小时起"
   }
+ },
+ "it": {
+  "eyebrow": "Potenza GPU per lo sviluppo IA",
+  "h1": "Fai il fine-tuning di modelli IA su potenti GPU cloud.",
+  "intro": "Adatta modelli open source ai tuoi dati, compiti e applicazioni. Esegui LoRA, QLoRA e altri workflow su GPU on demand. Scegli l’hardware, avvia il tuo ambiente e paga il calcolo che usi.",
+  "explore": "Trova la mia GPU",
+  "apps": "Esplora le applicazioni IA",
+  "why": [
+   "I tuoi modelli. I tuoi dati. Il tuo addestramento.",
+   "I modelli pre-addestrati sono un’ottima base, ma possono non conoscere termini, contenuti o comportamenti richiesti dalla tua applicazione. Il fine-tuning li adatta con i tuoi dati per compiti specialistici.",
+   "Scegli tu modello, dataset, framework e configurazione. OctaSpace fornisce il calcolo."
+  ],
+  "benefits": [
+   [
+    "Adatta modelli esistenti",
+    "Parti da un modello open source invece di costruire tutto da zero."
+   ],
+   [
+    "Scegli l’hardware",
+    "Scegli la GPU in base a modello, metodo e memoria necessaria."
+   ],
+   [
+    "Paghi ciò che usi",
+    "Noleggia GPU quando servono, senza comprare né mantenere hardware."
+   ]
+  ],
+  "methodsTitle": "Scegli il metodo di fine-tuning.",
+  "methodsIntro": "Modelli e obiettivi richiedono risorse diverse. Scegli in base a dataset, dimensione del modello e memoria GPU.",
+  "methods": [
+   [
+    "LoRA",
+    "Adattamento a basso rango",
+    "Addestra leggeri strati adattatori invece di tutti i parametri. Riduce molto le risorse necessarie ed è diffuso per i grandi modelli linguistici."
+   ],
+   [
+    "QLoRA",
+    "LoRA quantizzato",
+    "Unisce quantizzazione e LoRA per ridurre la memoria, rendendo possibile il fine-tuning con meno VRAM."
+   ],
+   [
+    "Completo",
+    "Fine-tuning completo",
+    "Aggiorna tutti i parametri addestrabili. Può richiedere molta più memoria e calcolo."
+   ]
+  ],
+  "weightsKey": "Illustrazione: le celle chiare vengono addestrate, quelle scure restano congelate. Le celle strette indicano pesi quantizzati.",
+  "methodsNote": "I requisiti GPU dipendono da architettura e dimensione del modello, quantizzazione, lunghezza delle sequenze, batch, configurazione e framework. I metodi non sono intercambiabili e non ogni modello entra in ogni GPU.",
+  "gpuTitle": "GPU potenti per il fine-tuning.",
+  "gpuIntro": "Dagli esperimenti efficienti agli addestramenti più impegnativi.",
+  "gpus": [
+   [
+    "RTX PRO 6000",
+    "NVIDIA RTX PRO 6000 Blackwell",
+    "96 GB",
+    "GDDR7 ECC",
+    "GPU professionale con molta memoria per workflow impegnativi e modelli più grandi."
+   ],
+   [
+    "H100",
+    "NVIDIA H100",
+    "80–94 GB",
+    "HBM, secondo la versione",
+    "GPU da data center per IA e calcolo accelerato impegnativi."
+   ],
+   [
+    "RTX 5090",
+    "NVIDIA RTX 5090",
+    "32 GB",
+    "GDDR7",
+    "Adatta a molti lavori LoRA e QLoRA, secondo modello e configurazione."
+   ],
+   [
+    "RTX 4090",
+    "NVIDIA RTX 4090",
+    "24 GB",
+    "GDDR6X",
+    "Per modelli piccoli e medi, fine-tuning efficiente ed esperimenti."
+   ]
+  ],
+  "gpuNote": "Disponibilità e prezzi dipendono dalle macchine offerte da fornitori indipendenti. Con più GPU, la VRAM non si unisce automaticamente.",
+  "toolsTitle": "Usa gli strumenti che conosci.",
+  "toolsIntro": "Costruisci il workflow con framework e ambienti di sviluppo familiari.",
+  "tools": [
+   [
+    "Unsloth Studio",
+    "Un ambiente per un fine-tuning efficiente."
+   ],
+   [
+    "PyTorch JupyterLab",
+    "Notebook Python con strumenti di machine learning accelerati da GPU."
+   ],
+   [
+    "TensorFlow JupyterLab",
+    "Un ambiente familiare per esperimenti e sviluppo di modelli."
+   ],
+   [
+    "Ambienti personalizzati",
+    "Avvia la tua immagine Docker con gli strumenti e le dipendenze necessari."
+   ]
+  ],
+  "toolsLink": "Leggi la documentazione",
+  "stepsTitle": "Dal dataset al modello adattato.",
+  "steps": [
+   [
+    "Scegli la GPU",
+    "In base a modello, VRAM necessaria e metodo."
+   ],
+   [
+    "Avvia l’ambiente",
+    "Usa Unsloth Studio o PyTorch JupyterLab, oppure configura il tuo."
+   ],
+   [
+    "Addestra il modello",
+    "Carica il dataset, imposta i parametri ed esegui il lavoro."
+   ],
+   [
+    "Esporta il modello",
+    "Salva modello o adattatore e usalo nella tua applicazione."
+   ]
+  ],
+  "stepsNote": "I file della sessione sono temporanei. Salva dataset, checkpoint e risultati in un tuo archivio persistente.",
+  "cloudTitle": "Addestra senza comprare GPU.",
+  "cloudIntro": "Addestrare in locale può richiedere hardware costoso, energia, raffreddamento e manutenzione. Il noleggio offre altre configurazioni quando serve più capacità.",
+  "cloud": [
+   "Usa GPU potenti senza acquistarle.",
+   "Scegli tra diverse configurazioni.",
+   "Esegui i tuoi ambienti di addestramento.",
+   "Sperimenta strumenti open source.",
+   "Paga risorse e tempo utilizzati."
+  ],
+  "cloudNote": "OctaSpace è un marketplace di calcolo di fornitori indipendenti. Disponibilità, uptime e prestazioni variano; l’addestramento senza interruzioni non è garantito.",
+  "faq": {
+   "title": "Domande frequenti.",
+   "items": [
+    {
+     "question": "Cos’è il fine-tuning IA?",
+     "answer": "È l’adattamento di un modello pre-addestrato con nuovi dati per migliorarlo su un compito, settore o applicazione."
+    },
+    {
+     "question": "Che differenza c’è tra LoRA e QLoRA?",
+     "answer": "LoRA aggiunge strati adattatori addestrabili e congela quasi tutti i pesi originali. QLoRA aggiunge la quantizzazione per usare meno memoria."
+    },
+    {
+     "question": "Qual è la GPU migliore per il fine-tuning di un LLM?",
+     "answer": "Dipende da dimensione, metodo, quantizzazione e configurazione. Più VRAM consente lavori più impegnativi. OctaSpace offre RTX 4090, RTX 5090, H100 e RTX PRO 6000, secondo disponibilità."
+    },
+    {
+     "question": "Quanta VRAM serve?",
+     "answer": "Non esiste un valore universale. Modelli piccoli con LoRA quantizzato possono stare su GPU consumer; quelli grandi richiedono molto di più. Controlla i requisiti di modello e framework."
+    },
+    {
+     "question": "Posso adattare modelli Llama?",
+     "answer": "Puoi avviare un ambiente supportato e adattare modelli aperti compatibili. Dipende da modello, framework, GPU e configurazione."
+    },
+    {
+     "question": "Posso usare Unsloth su OctaSpace?",
+     "answer": "Unsloth Studio è tra le applicazioni elencate. Controlla nella scheda le configurazioni supportate."
+    },
+    {
+     "question": "Posso usare il mio dataset?",
+     "answer": "Sì, nel tuo ambiente, nei limiti della gestione file e dello storage dell’applicazione."
+    },
+    {
+     "question": "Devo comprare una GPU?",
+     "answer": "No. Noleggi calcolo GPU da fornitori indipendenti."
+    },
+    {
+     "question": "La disponibilità è garantita?",
+     "answer": "No. Le macchine sono gestite in modo indipendente: controlla le offerte prima di iniziare."
+    },
+    {
+     "question": "Quanto costa il fine-tuning?",
+     "answer": "Dipende dal prezzo orario della GPU, dalla durata e da eventuali risorse aggiuntive. Controlla prima i prezzi."
+    }
+   ]
+  },
+  "endTitle": "Il tuo prossimo modello parte dalla GPU giusta.",
+  "endText": "Scegli l’hardware, avvia l’ambiente e adatta i modelli IA alle tue esigenze.",
+  "endApps": "Esplora le applicazioni OctaSpace",
+  "ui": {
+   "metaTitle": "Fine-tuning IA su GPU cloud | OctaSpace",
+   "metaDescription": "Adatta modelli open source su GPU cloud. LoRA e QLoRA con RTX 5090, RTX 4090, H100 e RTX PRO 6000 su OctaSpace.",
+   "from": "Da {p}/h",
+   "payg": "Paghi a consumo",
+   "onGpus": "{from} sulle GPU qui sotto",
+   "noSub": "Nessun abbonamento",
+   "noBuy": "Nessun hardware da comprare",
+   "start": "Un buon punto di partenza",
+   "available": "{n} disponibili, da {p}/h"
+  }
+ },
+ "ru": {
+  "eyebrow": "GPU-мощности для разработки ИИ",
+  "h1": "Дообучайте ИИ-модели на мощных облачных GPU.",
+  "intro": "Адаптируйте открытые модели под свои данные, задачи и приложения. Запускайте LoRA, QLoRA и другие сценарии на GPU по запросу. Выберите оборудование, разверните среду и платите за использованные вычисления.",
+  "explore": "Подобрать мой GPU",
+  "apps": "Посмотреть ИИ-приложения",
+  "why": [
+   "Ваши модели. Ваши данные. Ваше обучение.",
+   "Предобученные модели — сильная основа, но они могут не знать терминов, фактов или поведения, нужных вашему приложению. Дообучение адаптирует модель на ваших данных под специальные задачи.",
+   "Модель, датасет, фреймворк и настройки выбираете вы. OctaSpace даёт вычислительные ресурсы."
+  ],
+  "benefits": [
+   [
+    "Адаптируйте готовые модели",
+    "Начните с открытой модели вместо создания с нуля."
+   ],
+   [
+    "Выбирайте оборудование",
+    "Подберите GPU под модель, метод и объём памяти."
+   ],
+   [
+    "Платите за использованное",
+    "Арендуйте GPU по необходимости, не покупая и не обслуживая оборудование."
+   ]
+  ],
+  "methodsTitle": "Выберите способ дообучения.",
+  "methodsIntro": "Разным моделям и целям нужны разные ресурсы. Выбирайте по датасету, размеру модели и памяти GPU.",
+  "methods": [
+   [
+    "LoRA",
+    "Низкоранговая адаптация",
+    "Обучает лёгкие адаптерные слои вместо всех параметров. Заметно снижает требования к ресурсам и популярна для больших языковых моделей."
+   ],
+   [
+    "QLoRA",
+    "Квантованный LoRA",
+    "Сочетает квантование с LoRA и экономит память, позволяя дообучать на GPU с меньшим объёмом VRAM."
+   ],
+   [
+    "Полное",
+    "Полное дообучение",
+    "Обновляет все обучаемые параметры. Может требовать значительно больше памяти и вычислений."
+   ]
+  ],
+  "weightsKey": "Иллюстрация: яркие ячейки обучаются, тёмные заморожены. Узкие ячейки обозначают квантованные веса.",
+  "methodsNote": "Требования к GPU зависят от архитектуры и размера модели, квантования, длины последовательности, размера батча, настроек и фреймворка. Методы не взаимозаменяемы, и не каждая модель помещается на любой GPU.",
+  "gpuTitle": "Мощные GPU для дообучения.",
+  "gpuIntro": "От экономных экспериментов до требовательных задач обучения.",
+  "gpus": [
+   [
+    "RTX PRO 6000",
+    "NVIDIA RTX PRO 6000 Blackwell",
+    "96 GB",
+    "GDDR7 ECC",
+    "Профессиональный GPU с большой памятью для требовательных задач и крупных моделей."
+   ],
+   [
+    "H100",
+    "NVIDIA H100",
+    "80–94 GB",
+    "HBM, зависит от версии",
+    "GPU для дата-центров под требовательные ИИ-задачи и ускоренные вычисления."
+   ],
+   [
+    "RTX 5090",
+    "NVIDIA RTX 5090",
+    "32 GB",
+    "GDDR7",
+    "Подходит для многих задач LoRA и QLoRA в зависимости от модели и настроек."
+   ],
+   [
+    "RTX 4090",
+    "NVIDIA RTX 4090",
+    "24 GB",
+    "GDDR6X",
+    "Для малых и средних моделей, экономного дообучения и экспериментов."
+   ]
+  ],
+  "gpuNote": "Наличие и цены зависят от машин независимых поставщиков. Память нескольких GPU не объединяется автоматически.",
+  "toolsTitle": "Используйте знакомые инструменты.",
+  "toolsIntro": "Стройте процесс на привычных фреймворках и средах разработки.",
+  "tools": [
+   [
+    "Unsloth Studio",
+    "Среда для эффективного дообучения моделей."
+   ],
+   [
+    "PyTorch JupyterLab",
+    "Ноутбуки Python с инструментами машинного обучения на GPU."
+   ],
+   [
+    "TensorFlow JupyterLab",
+    "Знакомая среда для экспериментов и разработки моделей."
+   ],
+   [
+    "Свои окружения",
+    "Разверните собственный Docker-образ с нужными инструментами и зависимостями."
+   ]
+  ],
+  "toolsLink": "Читать документацию",
+  "stepsTitle": "От датасета к дообученной модели.",
+  "steps": [
+   [
+    "Выберите GPU",
+    "Под модель, потребность в VRAM и метод."
+   ],
+   [
+    "Разверните среду",
+    "Запустите Unsloth Studio или PyTorch JupyterLab либо настройте свою."
+   ],
+   [
+    "Обучите модель",
+    "Загрузите датасет, задайте параметры и запустите задачу."
+   ],
+   [
+    "Экспортируйте модель",
+    "Сохраните модель или адаптер и используйте в своём приложении."
+   ]
+  ],
+  "stepsNote": "Файлы сессии временные. Сохраняйте датасеты, чекпоинты и результаты в собственном постоянном хранилище.",
+  "cloudTitle": "Обучайте без покупки своих GPU.",
+  "cloudIntro": "Локальное обучение может требовать дорогого оборудования, электричества, охлаждения и обслуживания. Аренда даёт другие конфигурации, когда нужно больше мощности.",
+  "cloud": [
+   "Мощные GPU без покупки.",
+   "Выбор разных конфигураций.",
+   "Собственные среды обучения.",
+   "Эксперименты с открытыми инструментами.",
+   "Оплата за использованные ресурсы и время."
+  ],
+  "cloudNote": "OctaSpace — маркетплейс вычислений от независимых поставщиков. Доступность, аптайм и производительность различаются; обучение без перерывов не гарантируется.",
+  "faq": {
+   "title": "Частые вопросы.",
+   "items": [
+    {
+     "question": "Что такое дообучение ИИ?",
+     "answer": "Это адаптация предобученной модели на дополнительных данных, чтобы она лучше справлялась с конкретной задачей или областью."
+    },
+    {
+     "question": "Чем отличаются LoRA и QLoRA?",
+     "answer": "LoRA добавляет обучаемые адаптерные слои и замораживает большинство весов. QLoRA добавляет квантование, чтобы расходовать меньше памяти."
+    },
+    {
+     "question": "Какой GPU лучше для дообучения LLM?",
+     "answer": "Зависит от размера модели, метода, квантования и настроек. Больше VRAM позволяет более тяжёлые задачи. OctaSpace предлагает RTX 4090, RTX 5090, H100 и RTX PRO 6000 при наличии на рынке."
+    },
+    {
+     "question": "Сколько нужно VRAM?",
+     "answer": "Единой цифры нет. Небольшие модели с квантованным LoRA помещаются на потребительских GPU, крупным нужно намного больше. Проверьте требования модели и фреймворка."
+    },
+    {
+     "question": "Можно ли дообучать модели Llama?",
+     "answer": "Вы можете развернуть поддерживаемую среду и дообучать совместимые открытые модели. Это зависит от модели, фреймворка, GPU и настроек."
+    },
+    {
+     "question": "Можно ли использовать Unsloth на OctaSpace?",
+     "answer": "Unsloth Studio есть в списке приложений. Проверьте поддерживаемые конфигурации в его карточке."
+    },
+    {
+     "question": "Можно ли использовать свой датасет?",
+     "answer": "Да, в вашей среде, с учётом работы приложения с файлами и хранилищем."
+    },
+    {
+     "question": "Нужно ли покупать GPU?",
+     "answer": "Нет. Вы арендуете вычисления у независимых поставщиков."
+    },
+    {
+     "question": "Гарантировано ли наличие GPU?",
+     "answer": "Нет. Машины управляются независимо, поэтому проверьте предложения перед запуском."
+    },
+    {
+     "question": "Сколько стоит дообучение?",
+     "answer": "Зависит от почасовой цены GPU, длительности и дополнительных ресурсов. Сначала проверьте цены."
+    }
+   ]
+  },
+  "endTitle": "Следующая модель начинается с правильного GPU.",
+  "endText": "Выберите оборудование, разверните среду и адаптируйте модели под свои задачи.",
+  "endApps": "Посмотреть приложения OctaSpace",
+  "ui": {
+   "metaTitle": "Дообучение ИИ на облачных GPU | OctaSpace",
+   "metaDescription": "Дообучайте открытые ИИ-модели на облачных GPU. LoRA и QLoRA на RTX 5090, RTX 4090, H100 и RTX PRO 6000 в OctaSpace.",
+   "from": "От {p}/ч",
+   "payg": "Оплата по факту",
+   "onGpus": "{from} за GPU ниже",
+   "noSub": "Без подписки",
+   "noBuy": "Не нужно покупать железо",
+   "start": "Хорошо для старта",
+   "available": "Доступно: {n}, от {p}/ч"
+  }
+ },
+ "uk": {
+  "eyebrow": "GPU-потужності для розробки ШІ",
+  "h1": "Донавчайте ШІ-моделі на потужних хмарних GPU.",
+  "intro": "Адаптуйте відкриті моделі під власні дані, завдання й застосунки. Запускайте LoRA, QLoRA та інші сценарії на GPU за потреби. Оберіть обладнання, розгорніть середовище та платіть за використані обчислення.",
+  "explore": "Підібрати мій GPU",
+  "apps": "Переглянути ШІ-застосунки",
+  "why": [
+   "Ваші моделі. Ваші дані. Ваше навчання.",
+   "Попередньо навчені моделі — сильна основа, але вони можуть не знати термінів, фактів чи поведінки, потрібних вашому застосунку. Донавчання адаптує модель на ваших даних під спеціальні завдання.",
+   "Модель, датасет, фреймворк і налаштування обираєте ви. OctaSpace надає обчислювальні ресурси."
+  ],
+  "benefits": [
+   [
+    "Адаптуйте готові моделі",
+    "Почніть з відкритої моделі замість створення з нуля."
+   ],
+   [
+    "Обирайте обладнання",
+    "Підберіть GPU під модель, метод і обсяг пам’яті."
+   ],
+   [
+    "Платіть за використане",
+    "Орендуйте GPU за потреби, не купуючи й не обслуговуючи обладнання."
+   ]
+  ],
+  "methodsTitle": "Оберіть спосіб донавчання.",
+  "methodsIntro": "Різним моделям і цілям потрібні різні ресурси. Обирайте за датасетом, розміром моделі та пам’яттю GPU.",
+  "methods": [
+   [
+    "LoRA",
+    "Низькорангова адаптація",
+    "Навчає легкі адаптерні шари замість усіх параметрів. Помітно знижує потребу в ресурсах і популярна для великих мовних моделей."
+   ],
+   [
+    "QLoRA",
+    "Квантований LoRA",
+    "Поєднує квантування з LoRA та заощаджує пам’ять, даючи змогу донавчати на GPU з меншим обсягом VRAM."
+   ],
+   [
+    "Повне",
+    "Повне донавчання",
+    "Оновлює всі навчувані параметри. Може потребувати значно більше пам’яті та обчислень."
+   ]
+  ],
+  "weightsKey": "Ілюстрація: яскраві комірки навчаються, темні заморожені. Вузькі комірки позначають квантовані ваги.",
+  "methodsNote": "Вимоги до GPU залежать від архітектури та розміру моделі, квантування, довжини послідовності, розміру батча, налаштувань і фреймворку. Методи не взаємозамінні, і не кожна модель вміщується на будь-який GPU.",
+  "gpuTitle": "Потужні GPU для донавчання.",
+  "gpuIntro": "Від ощадливих експериментів до вимогливих завдань навчання.",
+  "gpus": [
+   [
+    "RTX PRO 6000",
+    "NVIDIA RTX PRO 6000 Blackwell",
+    "96 GB",
+    "GDDR7 ECC",
+    "Професійний GPU з великою пам’яттю для вимогливих завдань і великих моделей."
+   ],
+   [
+    "H100",
+    "NVIDIA H100",
+    "80–94 GB",
+    "HBM, залежно від версії",
+    "GPU для дата-центрів під вимогливі ШІ-завдання та прискорені обчислення."
+   ],
+   [
+    "RTX 5090",
+    "NVIDIA RTX 5090",
+    "32 GB",
+    "GDDR7",
+    "Підходить для багатьох завдань LoRA і QLoRA залежно від моделі та налаштувань."
+   ],
+   [
+    "RTX 4090",
+    "NVIDIA RTX 4090",
+    "24 GB",
+    "GDDR6X",
+    "Для малих і середніх моделей, ощадливого донавчання та експериментів."
+   ]
+  ],
+  "gpuNote": "Наявність і ціни залежать від машин незалежних постачальників. Пам’ять кількох GPU не об’єднується автоматично.",
+  "toolsTitle": "Використовуйте знайомі інструменти.",
+  "toolsIntro": "Будуйте процес на звичних фреймворках і середовищах розробки.",
+  "tools": [
+   [
+    "Unsloth Studio",
+    "Середовище для ефективного донавчання моделей."
+   ],
+   [
+    "PyTorch JupyterLab",
+    "Ноутбуки Python з інструментами машинного навчання на GPU."
+   ],
+   [
+    "TensorFlow JupyterLab",
+    "Знайоме середовище для експериментів і розробки моделей."
+   ],
+   [
+    "Власні середовища",
+    "Розгорніть власний Docker-образ із потрібними інструментами та залежностями."
+   ]
+  ],
+  "toolsLink": "Читати документацію",
+  "stepsTitle": "Від датасету до донавченої моделі.",
+  "steps": [
+   [
+    "Оберіть GPU",
+    "Під модель, потребу у VRAM і метод."
+   ],
+   [
+    "Розгорніть середовище",
+    "Запустіть Unsloth Studio чи PyTorch JupyterLab або налаштуйте власне."
+   ],
+   [
+    "Навчіть модель",
+    "Завантажте датасет, задайте параметри та запустіть завдання."
+   ],
+   [
+    "Експортуйте модель",
+    "Збережіть модель чи адаптер і використовуйте у своєму застосунку."
+   ]
+  ],
+  "stepsNote": "Файли сесії тимчасові. Зберігайте датасети, чекпоінти та результати у власному постійному сховищі.",
+  "cloudTitle": "Навчайте без купівлі власних GPU.",
+  "cloudIntro": "Локальне навчання може потребувати дорогого обладнання, електрики, охолодження та обслуговування. Оренда дає інші конфігурації, коли потрібно більше потужності.",
+  "cloud": [
+   "Потужні GPU без купівлі.",
+   "Вибір різних конфігурацій.",
+   "Власні середовища навчання.",
+   "Експерименти з відкритими інструментами.",
+   "Оплата за використані ресурси та час."
+  ],
+  "cloudNote": "OctaSpace — маркетплейс обчислень від незалежних постачальників. Доступність, аптайм і продуктивність різняться; навчання без перерв не гарантується.",
+  "faq": {
+   "title": "Поширені запитання.",
+   "items": [
+    {
+     "question": "Що таке донавчання ШІ?",
+     "answer": "Це адаптація попередньо навченої моделі на додаткових даних, щоб вона краще виконувала конкретне завдання."
+    },
+    {
+     "question": "Чим відрізняються LoRA і QLoRA?",
+     "answer": "LoRA додає навчувані адаптерні шари та заморожує більшість ваг. QLoRA додає квантування, щоб витрачати менше пам’яті."
+    },
+    {
+     "question": "Який GPU найкращий для донавчання LLM?",
+     "answer": "Залежить від розміру моделі, методу, квантування та налаштувань. Більше VRAM дає змогу виконувати важчі завдання. OctaSpace пропонує RTX 4090, RTX 5090, H100 і RTX PRO 6000 за наявності на ринку."
+    },
+    {
+     "question": "Скільки потрібно VRAM?",
+     "answer": "Єдиної цифри немає. Невеликі моделі з квантованим LoRA вміщуються на споживчих GPU, великим потрібно набагато більше. Перевірте вимоги моделі та фреймворку."
+    },
+    {
+     "question": "Чи можна донавчати моделі Llama?",
+     "answer": "Ви можете розгорнути підтримуване середовище та донавчати сумісні відкриті моделі. Це залежить від моделі, фреймворку, GPU та налаштувань."
+    },
+    {
+     "question": "Чи можна використовувати Unsloth на OctaSpace?",
+     "answer": "Unsloth Studio є у списку застосунків. Перевірте підтримувані конфігурації в його картці."
+    },
+    {
+     "question": "Чи можна використати власний датасет?",
+     "answer": "Так, у вашому середовищі, з урахуванням роботи застосунку з файлами та сховищем."
+    },
+    {
+     "question": "Чи треба купувати GPU?",
+     "answer": "Ні. Ви орендуєте обчислення в незалежних постачальників."
+    },
+    {
+     "question": "Чи гарантована наявність GPU?",
+     "answer": "Ні. Машинами керують незалежно, тож перевірте пропозиції перед запуском."
+    },
+    {
+     "question": "Скільки коштує донавчання?",
+     "answer": "Залежить від погодинної ціни GPU, тривалості та додаткових ресурсів. Спершу перевірте ціни."
+    }
+   ]
+  },
+  "endTitle": "Наступна модель починається з правильного GPU.",
+  "endText": "Оберіть обладнання, розгорніть середовище та адаптуйте моделі під свої завдання.",
+  "endApps": "Переглянути застосунки OctaSpace",
+  "ui": {
+   "metaTitle": "Донавчання ШІ на хмарних GPU | OctaSpace",
+   "metaDescription": "Донавчайте відкриті ШІ-моделі на хмарних GPU. LoRA і QLoRA на RTX 5090, RTX 4090, H100 та RTX PRO 6000 в OctaSpace.",
+   "from": "Від {p}/год",
+   "payg": "Оплата за фактом",
+   "onGpus": "{from} за GPU нижче",
+   "noSub": "Без підписки",
+   "noBuy": "Не треба купувати обладнання",
+   "start": "Добре для старту",
+   "available": "Доступно: {n}, від {p}/год"
+  }
  }
 };
 
