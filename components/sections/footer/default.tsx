@@ -37,6 +37,7 @@ export default function Footer({
         { text: t.compute, href: consoleLinks.compute },
         { text: miningCopy[locale].nav, href: miningPath(locale) },
         { text: "OctaAI", href: locale === "en" ? "/ai-inference" : `/${locale}/ai-inference` },
+        { text: "Persistent Storage", href: locale === "en" ? "/persistent-storage" : `/${locale}/persistent-storage` },
         { text: t.vpn, href: consoleLinks.vpn },
         { text: t.render, href: consoleLinks.render },
       ],

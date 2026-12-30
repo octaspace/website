@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 
+import { storagePath } from "@/components/site/storage-copy";
 import { comfyPath } from "@/components/site/comfy-copy";
 import { finetuneLocales, finetunePath } from "@/components/site/finetune-copy";
 import { gpuPath } from "@/components/site/gpu-copy";
@@ -32,6 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...localized((locale) => (locale === "en" ? "/ai-inference" : `/${locale}/ai-inference`)),
     ...localized(hostPath),
     ...localized(comfyPath),
+    ...localized(storagePath),
     ...finetuneLocales.map((l) => ({
       url: absolute(finetunePath(l)),
       alternates: {

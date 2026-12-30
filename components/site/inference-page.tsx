@@ -1,3 +1,5 @@
+import type { Locale } from "@/lib/i18n";
+import { storageCopy, storagePath } from "@/components/site/storage-copy";
 import { tr } from "@/components/site/octaai-i18n";
 import { cache } from "react";
 import { ArrowUpRight, BookOpen } from "lucide-react";
@@ -191,6 +193,7 @@ export default async function InferencePage({ locale = "en" }: { locale?: string
       {chat && (
         <Section id="agents">
           <AgentSnippets base={apiBase} model={chat.id} href={studio} />
+          <p className="mt-8 text-center"><a href={storagePath(locale as Locale)} className="underline underline-offset-4">{storageCopy[locale as Locale].at(-1)}</a></p>
         </Section>
       )}
 

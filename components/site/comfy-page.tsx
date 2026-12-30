@@ -1,3 +1,4 @@
+import FinetuneVolumes from "@/components/site/finetune-volumes";
 import ComfyExamples from "@/components/site/comfy-examples";
 import { refine } from "@/components/site/comfy-refine";
 import { ArrowLeftRight, Globe, Image as ImageIcon, type LucideIcon, Maximize2, SlidersHorizontal, Video, Wallet } from "lucide-react";
@@ -6,7 +7,6 @@ import { ArrowUpRight, BookOpen } from "lucide-react";
 import { comfyCopy } from "@/components/site/comfy-copy";
 import type { Locale } from "@/lib/i18n";
 import { comfyMore } from "@/components/site/comfy-more";
-import { gpuPath } from "@/components/site/gpu-copy";
 import StickyCta from "@/components/site/sticky-cta";
 import FAQ, { faqJsonLd } from "@/components/sections/faq/default";
 import ComfyPicker from "@/components/site/comfy-picker";
@@ -176,6 +176,8 @@ export default async function ComfyPage({ locale }: { locale: Locale }) {
         </div>
       </Section>
 
+      <FinetuneVolumes locale={locale} topic="comfy" />
+
       <Section id="gpus" className="scroll-mt-16 md:py-28">
         <div className="max-w-container mx-auto flex flex-col gap-10">
           <h2 className={heading}>{t[8]}</h2>
@@ -258,16 +260,6 @@ export default async function ComfyPage({ locale }: { locale: Locale }) {
               </tbody>
             </table>
           </div>
-          <h2 className={`${heading} mt-12`}>{m[32]}</h2>
-          <ul className="flex flex-wrap justify-center gap-3">
-            {[["rtx-4090", "RTX 4090"], ["rtx-5090", "RTX 5090"], ["rtx-pro-6000", "RTX PRO 6000"], ["h100", "H100"]].map(([slug, name]) => (
-              <li key={slug}>
-                <a href={gpuPath(locale, slug)} className="glass-1 border-brand/40 hover:border-brand block rounded-full border px-6 py-3 font-medium">
-                  {m[33].replace("{n}", name)}
-                </a>
-              </li>
-            ))}
-          </ul>
         </div>
       </Section>
 
