@@ -3,6 +3,7 @@ import { Menu } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { type Dictionary, type Locale, localePath } from "@/lib/i18n";
 import { miningCopy, miningPath } from "@/components/site/mining-copy";
+import { hostPath } from "@/components/site/host-copy";
 import { linkTarget } from "@/lib/utils";
 
 import OctaLogo from "../../logos/octa";
@@ -30,7 +31,7 @@ export default function Navbar({
   // and tablet menu lists them after Get Started.
   const links = [
     { text: t.gpuPrices, href: siteConfig.console.pulse },
-    { text: t.earn, href: siteConfig.console.hostCalculator },
+    { text: t.earn, href: hostPath(locale) },
     { text: miningCopy[locale].nav, href: miningPath(locale) },
     { text: "AI Inference", href: `${localePath(locale).replace(/\/$/, "")}/ai-inference` },
     { text: t.render, href: siteConfig.console.render },
@@ -51,16 +52,16 @@ export default function Navbar({
     >
       <div className="max-w-container mx-auto">
         <NavbarComponent>
-          <NavbarLeft>
+          <NavbarLeft className="shrink-0">
             <a
               href={home}
-              className="flex items-center gap-2 text-xl font-bold"
+              className="flex shrink-0 items-center gap-2 text-lg font-bold sm:text-xl"
             >
               <OctaLogo className="h-8 w-auto" />
               {name}
             </a>
           </NavbarLeft>
-          <NavbarRight>
+          <NavbarRight className="gap-1 sm:gap-4">
             <div className="hidden items-center gap-6 text-sm lg:flex">
               {links.map((link) => (
                 <a
@@ -74,7 +75,7 @@ export default function Navbar({
               ))}
             </div>
             <LanguageSwitcher current={locale} label={languageLabel} />
-            <Button variant="outline" asChild>
+            <Button variant="outline" className="max-[359px]:hidden max-sm:px-2.5 max-sm:text-[13px]" asChild>
               <a
                 href={siteConfig.console.compute}
                 {...linkTarget(siteConfig.console.compute)}

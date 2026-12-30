@@ -18,7 +18,7 @@ const primary = "bg-foreground text-background hover:bg-foreground/85 inline-fle
 const link = "underline underline-offset-4";
 
 const services = [
-  { Icon: Cpu, name: "Compute", text: "Renters run AI, training, notebooks, game servers and more in Docker containers.", paid: "Rental hours, storage and traffic" },
+  { Icon: Cpu, name: "Compute", text: "Renters run AI, training, notebooks, game servers and more in Docker containers.", paid: "Hours, storage and traffic" },
   { Icon: Globe, name: "VPN", text: "Users route internet traffic through your connection.", paid: "Every GB of traffic" },
   { Icon: Box, name: "Rendering", text: "OctaRender customers render Blender frames on your machine.", paid: "Hours of rendering" },
   { Icon: AudioLines, name: "AI inference", text: "Between rentals, the platform runs chat, image, video, music and speech jobs when demand calls for more capacity.", paid: "Each finished job" },
@@ -75,7 +75,9 @@ export default function HostPage({ locale }: { locale: Locale }) {
   const t = hostT(locale);
   const en = locale === "en";
   const start = siteConfig.console.hostCalculator;
-  const cta = <a href={start} {...linkTarget(start)} className={primary}>{t("Start hosting")}</a>;
+  // Hosting starts with an enrollment key, which the installation guide walks through.
+  const install = `${docs}/node-installation`;
+  const cta = <a href={install} {...linkTarget(install)} className={primary}>{t("Start hosting")}</a>;
 
   return (
     <main className="flex-1">
@@ -85,10 +87,12 @@ export default function HostPage({ locale }: { locale: Locale }) {
         <div aria-hidden className="absolute inset-0 [background:radial-gradient(55%_45%_at_50%_55%,color-mix(in_oklab,var(--brand)_18%,transparent),transparent)]" />
         <div className="relative flex flex-col items-center gap-4">
           <p className="border-brand/30 flex items-center gap-2 rounded-full border px-4 py-1.5 text-sm"><span className="bg-brand size-2 rounded-full" />{t("OctaSpace Hosting Network")}</p>
-          <h1 className="text-4xl font-semibold tracking-[-0.045em] text-balance sm:text-6xl lg:text-7xl">{en ? <>Turn your hardware into an <span className="text-[color-mix(in_oklab,var(--brand)_45%,var(--foreground))]">earning machine</span></> : t("Turn your hardware into an earning machine")}</h1>
+          <h1 className="text-4xl font-semibold tracking-[-0.045em] text-balance sm:text-6xl lg:text-7xl">{t("Earn Money with Your GPU")}</h1>
+          <p className="text-brand text-xl font-medium text-balance sm:text-2xl">{t("Turn your hardware into an earning machine")}</p>
           <p className="text-muted-foreground max-w-2xl text-lg text-balance">{t("Connect your GPU or CPU machine to OctaSpace and earn by providing compute, VPN, rendering and AI inference services. Set your own rental prices and choose which services to offer.")}</p>
           <div className="flex flex-wrap justify-center gap-3">
             {cta}
+            <a href={start} {...linkTarget(start)} className="border-brand/40 hover:bg-brand/10 inline-flex h-12 items-center rounded-lg border px-7 font-medium">{t("Estimate your earnings")}</a>
             <a href={`${docs}/overview`} {...linkTarget(docs)} className="border-foreground/20 hover:bg-foreground/5 inline-flex h-12 items-center rounded-lg border px-7 font-semibold">{t("Read the hosting guide")}</a>
           </div>
         </div>
@@ -151,14 +155,14 @@ export default function HostPage({ locale }: { locale: Locale }) {
       {en && (<>
       <Section>
         <div className="max-w-container mx-auto grid gap-10 lg:grid-cols-2">
-          <div className="flex flex-col gap-4">
+          <div className="flex min-w-0 flex-col gap-4">
             <h2 className={h2}>You’re in control of your prices</h2>
             <p className="text-muted-foreground text-lg">Each node has its own prices, including an optional minimum rental time of up to 60 minutes. The platform keeps 15%.</p>
             <Rows rows={prices} />
           </div>
-          <div className={`${card} flex flex-col gap-6`}>
+          <div className={`${card} flex min-w-0 flex-col gap-6`}>
             {[["Base", "$0.50", "per rented hour"], ["Storage", "$0.00", "per GB per hour"], ["Traffic", "$0.0001", "per GB"]].map(([label, value, unit]) => (
-              <p key={label} className="border-brand/30 flex items-baseline gap-4 border-b pb-4">
+              <p key={label} className="border-brand/30 flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b pb-4">
                 <span className="w-20 font-semibold">{label}</span>
                 <span className="text-brand text-4xl font-semibold tabular-nums sm:text-5xl">{value}</span>
                 <span className="text-muted-foreground text-sm">{unit}</span>

@@ -31,6 +31,7 @@ import FeatureIllustrationBottom from "@/components/sections/feature/illustratio
 import FeatureStickyLeft from "@/components/sections/feature/sticky-left";
 import FeatureStickyRight from "@/components/sections/feature/sticky-right";
 import Hero from "@/components/sections/hero/layers";
+import { hostPath } from "@/components/site/host-copy";
 import HostSection from "@/components/sections/host/default";
 import Items from "@/components/sections/items/default-brand";
 import {
@@ -318,6 +319,11 @@ export default async function HomePage({ locale }: { locale: Locale }) {
         </div>
         <div data-placement="host" className="contents">
           <HostSection t={t.host} />
+        <p className="px-4 pb-8 text-center">
+          <a href={hostPath(locale)} className="text-brand font-medium underline underline-offset-4">
+            {{ en: "How to earn with your GPU on OctaSpace", de: "So verdienst du mit deiner GPU auf OctaSpace", it: "Come guadagnare con la tua GPU su OctaSpace", uk: "Як заробляти на своїй GPU в OctaSpace", ru: "Как зарабатывать на своей GPU в OctaSpace", zh: "如何在 OctaSpace 用 GPU 赚钱" }[locale]}
+          </a>
+        </p>
         </div>
         <FeatureStickyRight
           title={t.render.title}

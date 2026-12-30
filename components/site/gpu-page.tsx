@@ -1,3 +1,4 @@
+import { localFaq } from "@/components/site/gpu-extra";
 import FAQ, { faqJsonLd } from "@/components/sections/faq/default";
 import GpuOffers, { GpuAvailability, GpuHeadline, GpuRentButton } from "@/components/site/gpu-offers";
 import MiningGpuModel from "@/components/site/mining-gpu-model";
@@ -30,20 +31,31 @@ export type GpuInfo = {
 
 const heading = "text-center text-3xl font-semibold text-balance sm:text-5xl";
 
+// On phones there is no room for columns: each row becomes a block, with the
+// column name above its value. A value shared by every column is shown once.
 function Table({ head, rows }: { head: string[]; rows: string[][] }) {
+  const columns = head.length - 1;
   return (
-    <div className="glass-1 border-border/10 overflow-x-auto rounded-2xl border">
-      <table className="w-full min-w-[32rem] text-left text-sm">
-        <thead className="bg-brand/10">
+    <div className="glass-1 border-border/10 overflow-hidden rounded-2xl border sm:overflow-x-auto">
+      <table className="block w-full text-left text-sm sm:table">
+        <thead className="bg-brand/10 max-sm:hidden">
           <tr>{head.map((c) => <th key={c} scope="col" className="p-4 font-semibold">{c}</th>)}</tr>
         </thead>
-        <tbody>
-          {rows.map(([label, ...values]) => (
-            <tr key={label} className="border-border/10 border-t">
-              <th scope="row" className="p-4 font-medium">{label}</th>
-              {values.map((v, i) => <td key={i} className="text-muted-foreground p-4 tabular-nums">{v}</td>)}
-            </tr>
-          ))}
+        <tbody className="block sm:table-row-group">
+          {rows.map(([label, ...values]) => {
+            const same = values.length > 1 && values.every((v) => v === values[0]);
+            return (
+              <tr key={label} className={`border-border/10 grid gap-x-3 gap-y-3 border-t p-4 first:border-t-0 sm:table-row sm:p-0 sm:first:border-t ${columns === 3 ? "grid-cols-3" : "grid-cols-2"}`}>
+                <th scope="row" className="col-span-full block font-semibold sm:table-cell sm:p-4 sm:font-medium">{label}</th>
+                {values.map((v, i) => (
+                  <td key={i} className={`text-muted-foreground block min-w-0 break-words tabular-nums sm:table-cell sm:p-4 ${same ? (i ? "max-sm:hidden" : "col-span-full") : ""}`}>
+                    {!same && <span className="text-brand block text-xs font-medium sm:hidden">{head[i + 1]}</span>}
+                    {v}
+                  </td>
+                ))}
+              </tr>
+            );
+          })}
         </tbody>
       </table>
     </div>
@@ -59,9 +71,11 @@ export default async function GpuPage({ gpu, locale }: { gpu: GpuInfo; locale: L
   const { gpus } = await getOctaNetworkSnapshot();
   const rent = siteConfig.console.compute;
 
+  const faq = en ? gpu.faq : localFaq[locale]?.(gpu.name);
+
   return (
     <main className="flex-1">
-      {en && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(gpu.faq)) }} />}
+      {faq && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(faq)) }} />}
 
       <Section className="relative overflow-hidden pt-10 md:pt-16">
         <Glow variant="top" className="opacity-40" />
@@ -166,21 +180,7 @@ export default async function GpuPage({ gpu, locale }: { gpu: GpuInfo; locale: L
       <Section className="md:py-10">
         <div className="mx-auto flex max-w-5xl flex-col gap-6">
           <h2 className={heading}>{t("{name} specifications", { name })}</h2>
-          <div className="border-border/10 overflow-x-auto rounded-2xl border">
-            <table className="w-full min-w-[36rem] text-left text-sm">
-              <thead className="bg-brand/10">
-                <tr>{["", ...gpu.columns].map((c) => <th key={c} scope="col" className="p-4 font-semibold">{c}</th>)}</tr>
-              </thead>
-              <tbody>
-                {gpu.specs.map(([label, ...values]) => (
-                  <tr key={label} className="border-border/10 border-t">
-                    <th scope="row" className="p-4 font-medium">{t(label)}</th>
-                    {values.map((v, i) => <td key={i} className="text-muted-foreground p-4">{upTo(v)}</td>)}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <Table head={["", ...gpu.columns]} rows={gpu.specs.map(([label, ...values]) => [t(label), ...values.map(upTo)])} />
           <p className="text-muted-foreground text-center text-sm">{t("Source: NVIDIA published specifications.")}</p>
         </div>
       </Section>
@@ -212,7 +212,7 @@ export default async function GpuPage({ gpu, locale }: { gpu: GpuInfo; locale: L
         </div>
       </Section>
 
-      {en && <FAQ t={gpu.faq} />}
+      {faq && <FAQ t={faq} />}
 
       <section className="px-4 py-16">
         <div className="max-w-container glass-1 border-border/10 mx-auto flex flex-col items-center gap-6 rounded-3xl border px-6 py-16 text-center">

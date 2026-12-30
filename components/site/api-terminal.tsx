@@ -74,7 +74,7 @@ export function ApiTerminal({ base }: { base: string }) {
           <span className="ml-auto"><CopyButton text={code} /></span>
         </div>
         {/* All examples share one cell, so the box fits the longest: no scrollbar, no jumping. */}
-        <div className="text-foreground/80 grid p-5 text-left font-mono text-xs leading-relaxed sm:text-[13px]">
+        <div className="text-foreground/80 grid p-3 text-left font-mono text-[11px] leading-relaxed sm:p-5 sm:text-[13px]">
           {Object.entries(all).map(([name, text]) => (
             <pre key={name} aria-hidden={name !== tab} className={`col-start-1 row-start-1 min-w-0 break-words whitespace-pre-wrap ${name === tab ? "" : "invisible"}`}>
               <code translate="no">

@@ -1,5 +1,6 @@
 "use client";
 
+import { heading } from "@/components/site/gpu-extra";
 import { useEffect, useState } from "react";
 
 import { gpuT } from "@/components/site/gpu-copy";
@@ -54,17 +55,20 @@ export function GpuHeadline({ initial, match, name, className, locale }: { initi
   const t = gpuT(locale);
   const low = lowest(useGpus(initial, match));
   return (
+    <div>
     <h1 className={className}>
-      <span className="block text-2xl tracking-normal sm:text-3xl">{t("Rent NVIDIA")}</span>
-      <span className="block text-[clamp(2.5rem,11vw,4.75rem)] leading-none whitespace-nowrap lg:text-6xl xl:text-[4.75rem]">{name}</span>
+      <span className="block text-2xl tracking-normal sm:text-3xl">{heading[locale][0]}</span>{" "}
+      <span className="block text-[clamp(2.5rem,11vw,4.75rem)] leading-none whitespace-nowrap lg:text-6xl xl:text-[4.75rem]">{name}</span>{" "}
+      <span className="block text-2xl tracking-normal sm:text-3xl">{heading[locale][1]}</span>
+    </h1>
       {low !== null && (
-        <span className="text-muted-foreground mt-5 flex items-baseline gap-3 text-xl font-medium tracking-normal">
+        <p className="text-muted-foreground mt-5 flex items-baseline gap-3 text-xl font-medium">
           {t("from")}
           <span className="text-brand text-6xl font-semibold tracking-tight tabular-nums sm:text-7xl">${low.toFixed(2)}</span>
           {t("per hour")}
-        </span>
+        </p>
       )}
-    </h1>
+    </div>
   );
 }
 

@@ -88,7 +88,7 @@ export default function LanguageSwitcher({
         aria-expanded={open}
         aria-haspopup="true"
         onClick={toggle}
-        className="text-muted-foreground hover:text-foreground flex h-9 items-center gap-1.5 rounded-md px-2 text-sm font-medium transition-colors"
+        className="text-muted-foreground hover:text-foreground flex h-9 items-center gap-1 rounded-md px-1 text-sm sm:gap-1.5 sm:px-2 font-medium transition-colors"
       >
         <Flag locale={current} />
         <span className="hidden uppercase sm:inline">{current}</span>

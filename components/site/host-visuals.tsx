@@ -36,7 +36,7 @@ export function DayBar() {
         {day.map(([label, hours, colour], i) => (
           <div key={i} className="flex min-w-0 flex-col gap-2" style={{ flex: hours }}>
             <span className={`flex-1 rounded-lg ${colour}`} />
-            <span className="truncate text-xs font-semibold sm:text-sm">{label}</span>
+            <span className="h-7 text-[11px] leading-tight font-semibold sm:h-auto sm:text-sm">{label}</span>
           </div>
         ))}
       </div>

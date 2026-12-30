@@ -19,15 +19,24 @@ export function gpuT(locale: Locale) {
 
 export const gpuPath = (locale: Locale, slug: string) => `${locale === "en" ? "" : `/${locale}`}/gpu/${slug}`;
 
+const meta: Record<Locale, { title: string; description: string }> = {
+  en: { title: "Rent NVIDIA {name} GPUs", description: "Rent NVIDIA {name} GPUs with {mem} GB of memory, billed by the minute. See current prices and availability on OctaSpace." },
+  de: { title: "NVIDIA {name} GPUs mieten", description: "NVIDIA {name} GPUs mit {mem} GB Speicher minutengenau mieten. Aktuelle Preise und Verfügbarkeit auf OctaSpace." },
+  it: { title: "Noleggia GPU NVIDIA {name}", description: "Noleggia GPU NVIDIA {name} con {mem} GB di memoria, al minuto. Prezzi e disponibilità attuali su OctaSpace." },
+  uk: { title: "Оренда GPU NVIDIA {name}", description: "Орендуйте GPU NVIDIA {name} з {mem} ГБ пам’яті похвилинно. Актуальні ціни та доступність на OctaSpace." },
+  ru: { title: "Аренда GPU NVIDIA {name}", description: "Арендуйте GPU NVIDIA {name} с {mem} ГБ памяти поминутно. Актуальные цены и доступность на OctaSpace." },
+  zh: { title: "租用 NVIDIA {name} GPU", description: "按分钟租用配备 {mem} GB 显存的 NVIDIA {name} GPU，在 OctaSpace 查看当前价格与可用数量。" },
+};
+
 export function gpuMetadata(locale: Locale, slug: string, name: string, memory: number): Metadata {
-  const t = gpuT(locale);
-  const title = `${t("Rent {name}: price per hour", { name })} | OctaSpace`;
-  const description = t("{name} with {mem} GB of memory, rented from independent providers and billed by the minute.", { name, mem: memory });
+  const fill = (text: string) => text.replace("{name}", name).replace("{mem}", String(memory));
+  const title = `${fill(meta[locale].title)} | OctaSpace`;
+  const description = fill(meta[locale].description);
   const url = `https://octa.space${gpuPath(locale, slug)}`;
   return {
     title,
     description,
-    alternates: { canonical: url, languages: Object.fromEntries(locales.map((l) => [localeTags[l].lang, `https://octa.space${gpuPath(l, slug)}`])) },
+    alternates: { canonical: url, languages: { ...Object.fromEntries(locales.map((l) => [localeTags[l].lang, `https://octa.space${gpuPath(l, slug)}`])), "x-default": `https://octa.space${gpuPath("en", slug)}` } },
     icons: { icon: "/favicon.svg", apple: "/apple-touch-icon.png" },
     openGraph: { title, description, url, type: "website" },
   };

@@ -78,21 +78,21 @@ export function AgentSnippets({ base, model, href }: { base: string; model: stri
         </Button>
       </div>
       <div className="border-border/10 bg-muted/40 min-w-0 overflow-hidden rounded-2xl border">
-        <div className="border-border/10 flex gap-1 overflow-x-auto border-b p-2">
+        <div className="border-border/10 flex flex-wrap gap-1 border-b p-2">
           {Object.keys(all).map((name) => (
             <button
               key={name}
               type="button"
               aria-pressed={name === tab}
               onClick={() => setTab(name)}
-              className="text-muted-foreground aria-pressed:bg-foreground/10 aria-pressed:text-foreground rounded-md px-3 py-1.5 text-sm font-medium whitespace-nowrap"
+              className="text-muted-foreground aria-pressed:bg-foreground/10 aria-pressed:text-foreground rounded-md px-2 py-1.5 text-xs font-medium whitespace-nowrap sm:px-3 sm:text-sm"
             >
               {name}
             </button>
           ))}
         </div>
         {/* All examples share one cell, so the box fits the longest: no scrollbar, no jumping. */}
-        <div className="grid p-5 text-left text-[13px] leading-relaxed">
+        <div className="grid p-3 text-left text-[11px] leading-relaxed sm:p-5 sm:text-[13px]">
           {Object.entries(all).map(([name, text]) => (
             <pre key={name} aria-hidden={name !== tab} className={`col-start-1 row-start-1 min-w-0 break-words whitespace-pre-wrap ${name === tab ? "" : "invisible"}`}>
               <code>{paint(text)}</code>

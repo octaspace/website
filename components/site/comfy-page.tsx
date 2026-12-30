@@ -109,7 +109,7 @@ export default async function ComfyPage({ locale }: { locale: Locale }) {
   return (
     <main className="flex-1">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(faq)) }} />
-      <Section className="border-border/10 border-b md:py-24">
+      <Section className="border-border/10 overflow-hidden border-b md:py-24">
         <div className="max-w-container mx-auto grid items-center gap-12 lg:grid-cols-[1fr_1.2fr]">
           <div className="flex flex-col items-start gap-6">
             <h1 className="text-4xl leading-[1.08] font-semibold tracking-tight text-balance sm:text-6xl sm:leading-[1.08]">{t[0]}</h1>
@@ -217,17 +217,24 @@ export default async function ComfyPage({ locale }: { locale: Locale }) {
       <Section className="md:py-28">
         <div className="mx-auto flex max-w-4xl flex-col gap-10">
           <h2 className={heading}>{m[17]}</h2>
-          <div className="border-border/10 overflow-x-auto rounded-2xl border">
-            <table className="w-full min-w-[32rem] text-left text-sm">
-              <thead className="bg-brand/10">
+          <div className="border-border/10 overflow-hidden rounded-2xl border">
+            {/* On phones each row becomes a block, with the column name above its value. */}
+            <table className="block w-full text-left text-sm sm:table">
+              <thead className="bg-brand/10 max-sm:hidden">
                 <tr><td className="p-4" /><th scope="col" className="p-4">{m[18]}</th><th scope="col" className="p-4">{m[19]}</th></tr>
               </thead>
-              <tbody>
+              <tbody className="block sm:table-row-group">
                 {[20, 23, 26, 29].map((i) => (
-                  <tr key={i} className="border-border/10 border-t">
-                    <th scope="row" className="p-4 font-medium">{m[i]}</th>
-                    <td className="p-4">{m[i + 1]}</td>
-                    <td className="text-muted-foreground p-4">{m[i + 2]}</td>
+                  <tr key={i} className="border-border/10 block border-t p-4 first:border-t-0 sm:table-row sm:p-0 sm:first:border-t">
+                    <th scope="row" className="block text-base font-semibold sm:table-cell sm:p-4 sm:text-sm sm:font-medium">{m[i]}</th>
+                    <td className="block pt-3 sm:table-cell sm:p-4">
+                      <span className="text-brand block text-xs font-medium sm:hidden">{m[18]}</span>
+                      {m[i + 1]}
+                    </td>
+                    <td className="text-muted-foreground block pt-3 sm:table-cell sm:p-4">
+                      <span className="text-foreground block text-xs font-medium sm:hidden">{m[19]}</span>
+                      {m[i + 2]}
+                    </td>
                   </tr>
                 ))}
               </tbody>

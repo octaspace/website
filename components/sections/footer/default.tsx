@@ -2,6 +2,7 @@ import { CookieSettingsButton } from "@/components/analytics/consent";
 import { miningCopy, miningPath } from "@/components/site/mining-copy";
 import { siteConfig } from "@/config/site";
 import { type Dictionary, type Locale, localePath } from "@/lib/i18n";
+import { hostPath } from "@/components/site/host-copy";
 import { linkTarget } from "@/lib/utils";
 
 import OctaLogo from "../../logos/octa";
@@ -44,7 +45,7 @@ export default function Footer({
       title: explore[locale],
       links: [
         { text: t.gpuPrices, href: consoleLinks.pulse },
-        { text: t.earn, href: consoleLinks.hostCalculator },
+        { text: t.earn, href: hostPath(locale) },
         { text: t.agents, href: links.agents },
       ],
     },

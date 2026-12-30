@@ -140,7 +140,7 @@ export function OctaGenesis({ studio, facts, prices }: { studio: string; facts: 
   }, []);
 
   return (
-    <section className="relative flex h-[calc(100svh-4rem)] min-h-[40rem] flex-col items-center overflow-hidden px-4 pt-8 pb-6 text-center">
+    <section className="relative flex min-h-[max(34rem,calc(100svh-4.25rem))] sm:min-h-[max(40rem,calc(100svh-4rem))] flex-col items-center overflow-hidden px-4 pt-3 pb-4 text-center sm:pt-8 sm:pb-6">
       <div aria-hidden className="absolute inset-0 [background:radial-gradient(55%_45%_at_50%_52%,color-mix(in_oklab,var(--brand)_20%,transparent),transparent)]" />
       <canvas ref={canvas} aria-hidden className="pointer-events-none absolute inset-0 size-full" />
 
@@ -150,19 +150,23 @@ export function OctaGenesis({ studio, facts, prices }: { studio: string; facts: 
           {facts}
         </p>
       )}
-      <h1 className="relative mt-4 text-4xl font-semibold tracking-[-0.045em] text-balance sm:text-6xl lg:text-7xl">
-        <T>Watch your prompt</T> <span className="text-[color-mix(in_oklab,var(--brand)_45%,var(--foreground))]"><T>take shape</T></span>
+      <h1 className="relative mt-3 text-4xl font-semibold tracking-[-0.045em] text-balance sm:mt-4 sm:text-6xl">
+        <T>AI Inference</T>
       </h1>
-      <p className="text-muted-foreground relative mt-3 max-w-xl">
+      <p className="relative mt-1 text-xl font-medium sm:text-2xl">
+        <T>Watch your prompt</T> <span className="text-[color-mix(in_oklab,var(--brand)_45%,var(--foreground))]"><T>take shape</T></span>
+      </p>
+      <p className="text-muted-foreground relative mt-2 max-w-xl text-sm sm:mt-3 sm:text-base">
         <T>Open models for chat, images, video, music, speech and 3D. No subscription, pay for what you use.</T>
       </p>
 
-      <div ref={box} className="relative min-h-0 w-full flex-1">
-        {(shown === "llm" || shown === "stt") && (
-          <div className="animate-appear absolute inset-0 flex items-center justify-center overflow-hidden">
-            {shown === "llm" ? <ChatDemo /> : <SpeechDemo />}
+      <div ref={box} className="relative grid w-full flex-1 py-3 sm:py-4">
+        {/* Both text demos stay in one cell, so the stage is always as tall as the taller one. */}
+        {([["llm", ChatDemo], ["stt", SpeechDemo]] as const).map(([id, Demo]) => (
+          <div key={id} aria-hidden={shown !== id} className={`col-start-1 row-start-1 flex min-w-0 items-center justify-center ${shown === id ? "animate-appear" : "invisible"}`}>
+            <Demo play={shown === id} />
           </div>
-        )}
+        ))}
         <div ref={frameRef} className={`absolute left-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center overflow-hidden transition-all duration-1000 ${shown === "image" ? "[&>*]:scale-[1.45]" : ""} ${["video", "image", "3d"].includes(shown) ? "filter-none scale-100 opacity-100" : "pointer-events-none scale-95 opacity-0 blur-2xl"}`}>
           {["video", "image", "3d"].includes(shown) && (
             <div className={`size-full ${shown === "video" ? "[clip-path:inset(3px)] [mask-composite:intersect] [mask-repeat:no-repeat] [mask-image:linear-gradient(90deg,transparent_3px,black_10%,black_90%,transparent_calc(100%-3px)),linear-gradient(transparent_3px,black_12%,black_88%,transparent_calc(100%-3px))] [&_*]:rounded-none" : "flex items-center justify-center"}`}>
@@ -172,13 +176,13 @@ export function OctaGenesis({ studio, facts, prices }: { studio: string; facts: 
         </div>
       </div>
 
-      <a href={studio} className="border-foreground/15 bg-background/70 relative flex w-full max-w-3xl items-center gap-3 rounded-2xl border py-2 pr-2 pl-5 text-left shadow-2xl backdrop-blur-xl">
+      <a href={studio} className="border-foreground/15 bg-background/70 relative flex w-full max-w-3xl items-center gap-3 rounded-2xl border py-2 pr-2 pl-4 text-left sm:pl-5 shadow-2xl backdrop-blur-xl">
         <span className="min-w-0 flex-1">
           <span className="text-muted-foreground block text-xs font-semibold"><T>{mode.label}</T> · {prices[mode.id]}</span>
-          <span className="block truncate">{mode.prompt.slice(0, typed)}<span className="bg-brand ml-0.5 inline-block h-4 w-0.5 align-middle motion-safe:animate-pulse" /></span>
+          <span className="block truncate text-sm sm:text-base">{mode.prompt.slice(0, typed)}<span className="bg-brand ml-0.5 inline-block h-4 w-0.5 align-middle motion-safe:animate-pulse" /></span>
         </span>
-        <span className="bg-foreground text-background hover:bg-foreground/85 flex h-11 items-center gap-2 rounded-xl px-4 text-sm font-semibold whitespace-nowrap transition-colors">
-          <T>Try in AI Studio</T> <ArrowUp aria-hidden className="size-4" />
+        <span className="bg-foreground text-background hover:bg-foreground/85 flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl px-3.5 text-sm sm:px-4 font-semibold whitespace-nowrap transition-colors">
+          <span className="max-sm:sr-only"><T>Try in AI Studio</T></span> <ArrowUp aria-hidden className="size-4" />
         </span>
       </a>
       <div role="group" aria-label="Output type" className="relative mt-3 flex flex-wrap justify-center gap-2">
