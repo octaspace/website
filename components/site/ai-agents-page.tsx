@@ -60,42 +60,6 @@ Budget: at most $0.60 an hour and $1 in total, 30 minutes.
 Show me the machine and its price before you rent it.
 Run nvidia-smi over SSH, show me the output,
 then stop the machine and tell me what it cost.` },
-  { name: "With curl", file: "rent-gpu.sh", code: `#!/usr/bin/env bash
-# Needs curl 7.76+, jq, an OctaSpace balance, OCTA_API_KEY,
-# and your SSH public key added in Account → Credentials.
-set -euo pipefail
-: "\${OCTA_API_KEY:?export OCTA_API_KEY first}"
-api=https://api.octa.space
-call() { curl -sS --fail-with-body -H "Authorization: Bearer $OCTA_API_KEY" "$@"; }
-
-# 1. Cheapest RTX 4090 up to $0.60/h (amounts are millionths of a dollar)
-node=$(call "$api/services/compute" | jq -r '
-  [.[] | select((tostring | test("RTX 4090(?! Laptop)")) and .base_price <= 600000)]
-  | sort_by(.base_price) | .[0].node_number // empty')
-[ -n "$node" ] || { echo "No matching machine right now"; exit 1; }
-
-# 2. Rent it. OctaSpace stops it after 30 minutes or $1, whichever is first
-uuid=$(call "$api/services/compute" -H "Content-Type: application/json" \\
-  -d "{\\"node_number\\":\\"$node\\",\\"image\\":\\"ubuntu:24.04\\",\\"disk_size\\":20,
-       \\"ssh\\":true,\\"max_minutes\\":30,\\"max_cost\\":1000000}" | jq -r .uuid)
-trap 'call -X POST "$api/services/$uuid/stop" >/dev/null && echo "Stopped $uuid"' EXIT
-echo "Rented node $node, session $uuid"
-
-# 3. Wait until it is ready (up to 10 minutes)
-for _ in $(seq 120); do
-  info=$(call "$api/services/$uuid/info")
-  [ "$(jq -r .status <<<"$info")" = ready ] && break
-  sleep 5
-done
-[ "$(jq -r .status <<<"$info")" = ready ] || { echo "Not ready in time"; exit 1; }
-
-# 4. Run a command on the GPU over SSH
-read -r host port user < <(jq -r '(.ssh.direct // .ssh.proxy) | "\\(.host) \\(.port) \\(.user)"' <<<"$info")
-for _ in 1 2 3 4 5 6; do
-  ssh -n -p "$port" -o StrictHostKeyChecking=accept-new "$user@$host" nvidia-smi && exit 0
-  sleep 10
-done
-echo "SSH did not connect"; exit 1` },
 ];
 const devExamples = [
   { name: "curl", file: "terminal", code: `# Your balance, in millionths of a dollar
@@ -366,7 +330,8 @@ export default function AiAgentsPage({ locale }: { locale: Locale }) {
 
       <FAQ t={t.faq} />
 
-      <Section>
+      {/* One block, as on the mining page: the text, then the horizon rising under it. */}
+      <section className="relative overflow-hidden px-4 pt-20 [background:radial-gradient(60%_60%_at_50%_100%,color-mix(in_oklab,var(--brand)_20%,transparent),transparent)] sm:pt-28">
         <div className="mx-auto flex max-w-2xl flex-col items-center gap-5 text-center">
           <h2 className={h2}>{t.closing.title}</h2>
           <p className={lead}>{t.closing.text}</p>
@@ -375,10 +340,11 @@ export default function AiAgentsPage({ locale }: { locale: Locale }) {
             <a href={docs.developers} {...external} className={secondary}>{t.closing.secondary}</a>
           </div>
         </div>
-      </Section>
-      <div aria-hidden className="max-w-container mx-auto max-h-60 overflow-hidden px-4 [mask-image:linear-gradient(#000_40%,transparent)]">
-        <RisingLargeIllustration />
-      </div>
+        {/* The padding leaves room for the arc's own light above it. */}
+        <div aria-hidden className="max-w-container -mx-4 h-72 px-4 pt-20 sm:mx-auto [mask-image:linear-gradient(#000_55%,transparent)] [&_[data-slot=glow]]:hidden">
+          <RisingLargeIllustration />
+        </div>
+      </section>
       <StickyCta href={docs.connect} label="Connect your agent" note="Every rental has price, time and cost limits" />
     </main>
   );

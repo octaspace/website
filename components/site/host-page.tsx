@@ -1,3 +1,5 @@
+import { serviceFacts } from "@/components/site/host-service-facts";
+import HostBar from "@/components/site/host-bar";
 import { AudioLines, Box, Cpu, Globe, HardDrive, Monitor, ShieldCheck, Wallet } from "lucide-react";
 
 import FAQ, { faqJsonLd } from "@/components/sections/faq/default";
@@ -83,20 +85,22 @@ export default function HostPage({ locale }: { locale: Locale }) {
     <main className="flex-1">
       {en && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(faq)) }} />}
 
-      <section className="relative flex flex-col items-center gap-8 overflow-hidden px-4 pt-10 pb-4 text-center">
+      <section className="relative overflow-hidden px-4 py-12 lg:py-20">
+        <div className="max-w-container relative mx-auto grid items-center gap-12 lg:grid-cols-2">
         <div aria-hidden className="absolute inset-0 [background:radial-gradient(55%_45%_at_50%_55%,color-mix(in_oklab,var(--brand)_18%,transparent),transparent)]" />
-        <div className="relative flex flex-col items-center gap-4">
-          <p className="border-brand/30 flex items-center gap-2 rounded-full border px-4 py-1.5 text-sm"><span className="bg-brand size-2 rounded-full" />{t("OctaSpace Hosting Network")}</p>
-          <h1 className="text-4xl font-semibold tracking-[-0.045em] text-balance sm:text-6xl lg:text-7xl">{t("Earn Money with Your GPU")}</h1>
+        <div className="relative flex min-w-0 flex-col items-start gap-6">
+          <p className="text-brand text-sm font-semibold tracking-widest uppercase">{t("OctaSpace Hosting Network")}</p>
+          <h1 className="text-4xl font-semibold tracking-[-0.045em] text-balance leading-[1.08] sm:text-6xl">{t("Earn Money with Your GPU")}</h1>
           <p className="text-brand text-xl font-medium text-balance sm:text-2xl">{t("Turn your hardware into an earning machine")}</p>
-          <p className="text-muted-foreground max-w-2xl text-lg text-balance">{t("Connect your GPU or CPU machine to OctaSpace and earn by providing compute, VPN, rendering and AI inference services. Set your own rental prices and choose which services to offer.")}</p>
-          <div className="flex flex-wrap justify-center gap-3">
+          <p className="text-muted-foreground max-w-2xl text-lg text-pretty">{t("Connect your GPU or CPU machine to OctaSpace and earn by providing compute, VPN, rendering and AI inference services. Set your own rental prices and choose which services to offer.")}</p>
+          <div className="flex flex-wrap gap-3">
             {cta}
             <a href={start} {...linkTarget(start)} className="border-brand/40 hover:bg-brand/10 inline-flex h-12 items-center rounded-lg border px-7 font-medium">{t("Estimate your earnings")}</a>
             <a href={`${docs}/overview`} {...linkTarget(docs)} className="border-foreground/20 hover:bg-foreground/5 inline-flex h-12 items-center rounded-lg border px-7 font-semibold">{t("Read the hosting guide")}</a>
           </div>
         </div>
-        <div className="relative w-full"><HostHero locale={locale} /></div>
+        <div className="relative w-full min-w-0"><HostHero locale={locale} /></div>
+        </div>
       </section>
 
       <Section className="py-4 md:py-6">
@@ -109,32 +113,52 @@ export default function HostPage({ locale }: { locale: Locale }) {
 
       <Section id="services">
         <div className="max-w-container mx-auto flex flex-col gap-10">
-          <div className="flex flex-col items-center gap-4 text-center">
+          <div className="flex flex-col gap-4">
             <h2 className={h2}>{t("More than GPU rentals. One machine, multiple revenue streams.")}</h2>
             <p className="text-muted-foreground max-w-2xl text-lg text-balance">{t("Offer one service or all four: you choose per node, so if you don’t want VPN, leave it off.")}</p>
           </div>
-          <ul className="grid gap-5 md:grid-cols-2">
-            {services.map(({ Icon, name, text, paid }) => (
-              <li key={name} className="group glass-1 border-foreground/10 hover:border-brand/50 flex flex-col overflow-hidden rounded-2xl border transition-colors">
-                <div className="relative flex h-52 items-center justify-center">
-                  <div aria-hidden className="absolute inset-0 opacity-50 transition-opacity duration-700 group-hover:opacity-100 [background:radial-gradient(60%_70%_at_50%_50%,color-mix(in_oklab,var(--brand)_22%,transparent),transparent)]" />
-                  <div className="relative w-full px-6"><ServiceArt name={name} /></div>
-                </div>
-                <div className="flex flex-1 flex-col gap-2 p-6 pt-2">
-                  <h3 className="flex items-center gap-2 text-xl font-semibold tracking-tight"><Icon aria-hidden className="text-brand size-5" />{t(name)}<span className="border-foreground/20 text-muted-foreground ml-auto rounded-full border px-2.5 py-0.5 text-xs">{t("Optional")}</span></h3>
-                  <p className="text-muted-foreground text-sm">{t(text)}</p>
-                  <p className="mt-auto pt-2 text-sm font-semibold">{t("Paid for")} {t(paid[0].toLowerCase() + paid.slice(1))}</p>
-                </div>
-              </li>
-            ))}
+          <ul className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+            {services.map(({ Icon, name, text, paid }) => {
+              const facts = serviceFacts[locale];
+              const [when, need] = facts.rows[name];
+              return (
+                <li key={name} className="group border-foreground/10 bg-foreground/[0.02] hover:border-brand/60 flex flex-col overflow-hidden rounded-2xl border transition duration-300 hover:-translate-y-1 motion-reduce:transform-none">
+                  <div className="relative flex h-40 items-center justify-center">
+                    <div aria-hidden className="absolute inset-0 opacity-50 transition-opacity duration-700 group-hover:opacity-100 [background:radial-gradient(60%_70%_at_50%_50%,color-mix(in_oklab,var(--brand)_22%,transparent),transparent)]" />
+                    <div className="relative w-full px-5"><ServiceArt name={name} /></div>
+                  </div>
+                  <div className="flex flex-1 flex-col gap-3 p-5 pt-1">
+                    <h3 className="flex items-center gap-2 text-xl font-semibold tracking-tight"><Icon aria-hidden className="text-brand size-5" />{t(name)}</h3>
+                    <p className="text-muted-foreground text-sm">{t(text)}</p>
+                    <dl className="mt-auto flex flex-col text-sm">
+                      {[[facts.paid, t(paid[0].toLowerCase() + paid.slice(1))], [facts.when, when], [facts.need, need]].map(([label, value], n) => (
+                        <div key={label} className="border-foreground/10 border-t py-3">
+                          <dt className="text-muted-foreground text-xs tracking-wider uppercase">{label}</dt>
+                          <dd className={n === 0 ? "text-brand mt-1 text-base font-semibold first-letter:uppercase" : "mt-1"}>{value}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                </li>
+              );
+            })}
           </ul>
         </div>
       </Section>
 
+      {en && (
+      <Section id="calculator">
+        <div className="max-w-container mx-auto flex flex-col gap-10">
+          <h2 className={h2}>Estimate your earnings</h2>
+          <HostCalculator />
+        </div>
+      </Section>
+      )}
+
       {en && (<>
       <Section>
         <div className="max-w-container mx-auto flex flex-col gap-12">
-          <div className="mx-auto flex max-w-2xl flex-col gap-4 text-center">
+          <div className="flex max-w-2xl flex-col gap-4">
             <h2 className={h2}>Your hardware shouldn’t sit idle</h2>
             <p className="text-muted-foreground text-lg">Rentals always come first. AI jobs stop the moment a renter arrives.</p>
           </div>
@@ -173,25 +197,17 @@ export default function HostPage({ locale }: { locale: Locale }) {
         </div>
       </Section>
 
-      <Section id="calculator">
-        <div className="max-w-container mx-auto flex flex-col gap-10">
-          <h2 className={`${h2} text-center`}>Estimate your earnings</h2>
-          <HostCalculator />
-        </div>
-      </Section>
-
       </>)}
 
       <Section>
         <div className="max-w-container mx-auto flex flex-col items-start gap-10">
           <h2 className={h2}>{t("Start hosting in a few steps")}</h2>
-          <ol className="relative grid w-full gap-10 md:grid-cols-5 md:gap-6">
-            <span aria-hidden className="from-brand/10 via-brand to-brand/10 absolute top-7 right-[10%] left-[10%] hidden h-0.5 bg-linear-to-r md:block" />
+          <ol className="border-foreground/10 bg-foreground/[0.02] w-full rounded-2xl border px-5 sm:px-8">
             {steps.map(([title, text], i) => (
-              <li key={title} className="relative flex flex-col items-center gap-3 text-center">
-                <span className="border-brand bg-background flex size-14 items-center justify-center rounded-full border-2 text-xl font-semibold shadow-[0_0_28px_color-mix(in_oklab,var(--brand)_45%,transparent)]">{i + 1}</span>
+              <li key={title} className="border-foreground/10 grid grid-cols-[2.5rem_1fr] items-baseline gap-x-4 gap-y-1 border-b py-5 last:border-b-0 md:grid-cols-[2.5rem_16rem_1fr]">
+                <span className="text-brand font-mono text-sm">0{i + 1}</span>
                 <h3 className="font-semibold">{t(title)}</h3>
-                <p className="text-muted-foreground text-sm">{t(text)}</p>
+                <p className="text-muted-foreground col-start-2 text-sm md:col-start-auto">{t(text)}</p>
               </li>
             ))}
           </ol>
@@ -230,6 +246,8 @@ export default function HostPage({ locale }: { locale: Locale }) {
 
       <FAQ t={faq} />
       </>)}
+
+      <HostBar locale={locale} href={install} />
 
       <Section>
         <div className="max-w-container border-foreground/10 relative mx-auto flex flex-col items-center gap-6 overflow-hidden rounded-3xl border px-6 py-20 text-center">
