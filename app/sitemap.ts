@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 
+import { aiAgentsLocales, aiAgentsPath } from "@/components/site/ai-agents-copy";
 import { storagePath } from "@/components/site/storage-copy";
 import { comfyPath } from "@/components/site/comfy-copy";
 import { finetuneLocales, finetunePath } from "@/components/site/finetune-copy";
@@ -40,6 +41,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
         languages: {
           ...Object.fromEntries(finetuneLocales.map((x) => [localeTags[x].lang, absolute(finetunePath(x))])),
           "x-default": absolute("/ai-fine-tuning"),
+        },
+      },
+    })),
+    ...aiAgentsLocales.map((l) => ({
+      url: absolute(aiAgentsPath(l)),
+      alternates: {
+        languages: {
+          ...Object.fromEntries(aiAgentsLocales.map((x) => [localeTags[x].lang, absolute(aiAgentsPath(x))])),
+          "x-default": absolute("/ai-agents"),
         },
       },
     })),

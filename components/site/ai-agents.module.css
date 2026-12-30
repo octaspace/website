@@ -1,0 +1,22 @@
+/* Cyan accent for this page only; the rest of the site keeps its brand. */
+.page {
+  --brand: oklch(0.8 0.125 215);
+  --brand-foreground: oklch(0.72 0.14 245);
+}
+
+/* A packet travelling along the hero's connector. */
+.wire { position: relative; overflow: hidden; }
+.wire::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: -40%;
+  height: 40%;
+  background: linear-gradient(transparent, var(--brand), transparent);
+  animation: travel 2.4s linear infinite;
+}
+@keyframes travel { to { top: 100%; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .wire::after { display: none; }
+}
