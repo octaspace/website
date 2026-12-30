@@ -245,7 +245,7 @@ const de: Dictionary = {
   host: {
     title: "Mit deiner GPU verdienen",
     description:
-      "Vermiete deine ungenutzten GPUs an Menschen, die sie brauchen. Du legst die Preise fest, Mieter zahlen pro Stunde, und du behältst 85 % dessen, was sie zahlen.",
+      "Vermiete deine ungenutzten GPUs an Menschen, die sie brauchen. Du legst die Preise fest, Mieter zahlen pro Stunde, und du wirst nach Abzug der Gebühren bezahlt.",
     steps: [
       {
         title: "Installation mit einem Befehl",
@@ -260,13 +260,13 @@ const de: Dictionary = {
       {
         title: "Für jede Vermietung bezahlt werden",
         description:
-          "Mieter zahlen für jede Stunde einer Session. Die Plattform behält 15 % Gebühr, die übrigen 85 % gehören dir.",
+          "Mieter zahlen für jede Stunde einer Session. Deine Einnahmen werden dir nach Abzug der Gebühren ausgezahlt.",
       },
     ],
     earningsTitle: "Was eine vermietete GPU einbringt",
     perDay: "${amount} pro Tag",
     earningsNote:
-      "Pro Miettag, zum Medianpreis, den Mieter in den letzten 30 Tagen gezahlt haben, nach 15 % Plattformgebühr und vor Stromkosten. Dein Einkommen hängt davon ab, wie oft deine GPU vermietet wird.",
+      "Pro Miettag, zum Medianpreis, den Mieter in den letzten 30 Tagen gezahlt haben, nach Gebühren und vor Stromkosten. Dein Einkommen hängt davon ab, wie oft deine GPU vermietet wird.",
     calculator: "Einnahmen berechnen",
     guide: "Installationsanleitung",
   },
@@ -323,7 +323,7 @@ const de: Dictionary = {
       {
         question: "Wie biete ich meine eigenen GPUs an?",
         answer:
-          "Erstelle in der Console einen Enrollment-Key (Hosting → Add a node) und starte den einzeiligen Installer auf deiner Maschine. Ein Compute-Node sollte 8 CPU-Kerne, 32 GB RAM, 500 GB freien Speicher und eine NVIDIA-GPU der RTX-30-Serie oder neuer haben. Du legst die Preise fest und behältst 85 % dessen, was Mieter zahlen.",
+          "Erstelle in der Console einen Enrollment-Key (Hosting → Add a node) und starte den einzeiligen Installer auf deiner Maschine. Ein Compute-Node sollte 8 CPU-Kerne, 32 GB RAM, 500 GB freien Speicher und eine NVIDIA-GPU der RTX-30-Serie oder neuer haben. Du legst die Preise fest und wirst nach Abzug der Gebühren bezahlt.",
       },
     ],
   },

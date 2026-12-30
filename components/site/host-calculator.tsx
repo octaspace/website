@@ -10,7 +10,7 @@ const fields = [
   ["gbPrice", "Storage price per GB per hour ($)", 0, 0.001, 0.00001],
   ["traffic", "Traffic used (GB)", 100, 5000, 10],
   ["trafficPrice", "Traffic price per GB ($)", 0.0001, 0.01, 0.0001],
-  ["ai", "Your guess for AI jobs, before fee ($)", 0, 500, 5],
+  ["ai", "Your guess for AI jobs ($)", 0, 500, 5],
 ] as const;
 
 const usd = (n: number) => `$${n.toFixed(2)}`;
@@ -31,10 +31,8 @@ export function HostCalculator() {
         ))}
       </div>
       <output className="bg-brand/10 flex flex-col justify-center gap-4 p-6 tabular-nums sm:p-10">
-        <span className="text-muted-foreground">Your estimated share per month</span>
+        <span className="text-muted-foreground">Your estimated earnings per month, after fees</span>
         <span className="text-6xl font-semibold tracking-tight sm:text-7xl">{usd(gross * 0.85)}</span>
-        <span className="flex h-3 gap-1" aria-hidden><span className="bg-brand rounded-full" style={{ flex: 85 }} /><span className="bg-foreground/20 rounded-full" style={{ flex: 15 }} /></span>
-        <span className="flex justify-between text-sm"><span>You 85%</span><span className="text-muted-foreground">Platform {usd(gross * 0.15)}</span></span>
         <p className="text-muted-foreground text-xs">Rental revenue {usd(rental)} plus your AI guess {usd(v.ai)}. An illustration, not a promise: electricity, internet and hardware wear are not included.</p>
       </output>
     </div>

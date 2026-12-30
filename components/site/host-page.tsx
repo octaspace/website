@@ -157,7 +157,7 @@ export default function HostPage({ locale }: { locale: Locale }) {
         <div className="max-w-container mx-auto grid gap-10 lg:grid-cols-2">
           <div className="flex min-w-0 flex-col gap-4">
             <h2 className={h2}>You’re in control of your prices</h2>
-            <p className="text-muted-foreground text-lg">Each node has its own prices, including an optional minimum rental time of up to 60 minutes. The platform keeps 15%.</p>
+            <p className="text-muted-foreground text-lg">Each node has its own prices, including an optional minimum rental time of up to 60 minutes.</p>
             <Rows rows={prices} />
           </div>
           <div className={`${card} flex min-w-0 flex-col gap-6`}>
@@ -175,7 +175,7 @@ export default function HostPage({ locale }: { locale: Locale }) {
 
       <Section id="calculator">
         <div className="max-w-container mx-auto flex flex-col gap-10">
-          <h2 className={`${h2} text-center`}>Work out your share</h2>
+          <h2 className={`${h2} text-center`}>Estimate your earnings</h2>
           <HostCalculator />
         </div>
       </Section>
@@ -216,7 +216,7 @@ export default function HostPage({ locale }: { locale: Locale }) {
           <div className={`${card} flex flex-col items-start gap-4`}>
             <Wallet aria-hidden className="text-brand size-16" strokeWidth={1.25} />
             <h2 className={h2}>Your earnings, your wallet</h2>
-            <p className="text-muted-foreground text-lg">You get 85% of rentals and finished AI jobs, paid weekly in USDC on Base from 1 USDC. Electricity, internet and hardware costs are yours.</p>
+            <p className="text-muted-foreground text-lg">You earn from rentals and finished AI jobs, paid after fees each week in USDC on Base from 1 USDC. Electricity, internet and hardware costs are yours.</p>
             <a href={`${docs}/earnings-and-payouts`} className={link}>Earnings and payouts</a>
           </div>
           <div className={`${card} flex flex-col items-start gap-4`}>

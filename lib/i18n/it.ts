@@ -245,7 +245,7 @@ const it: Dictionary = {
   host: {
     title: "Guadagna con la tua GPU",
     description:
-      "Noleggia le tue GPU inattive a chi ne ha bisogno. Tu fissi i prezzi, chi noleggia paga a ore e tu tieni l'85% di quanto paga.",
+      "Noleggia le tue GPU inattive a chi ne ha bisogno. Tu fissi i prezzi, chi noleggia paga a ore e tu vieni pagato al netto delle commissioni.",
     steps: [
       {
         title: "Installa con un comando",
@@ -260,13 +260,13 @@ const it: Dictionary = {
       {
         title: "Vieni pagato per ogni noleggio",
         description:
-          "Chi noleggia paga ogni ora di sessione. La piattaforma trattiene una commissione del 15%, il restante 85% è tuo.",
+          "Chi noleggia paga ogni ora di sessione. I guadagni ti vengono pagati al netto delle commissioni.",
       },
     ],
     earningsTitle: "Quanto guadagna una GPU noleggiata",
     perDay: "${amount} al giorno",
     earningsNote:
-      "Per giorno di noleggio, al prezzo mediano pagato negli ultimi 30 giorni, al netto della commissione del 15% e prima dell'elettricità. Il tuo guadagno dipende da quanto spesso la tua GPU viene noleggiata.",
+      "Per giorno di noleggio, al prezzo mediano pagato negli ultimi 30 giorni, al netto delle commissioni e prima dell'elettricità. Il tuo guadagno dipende da quanto spesso la tua GPU viene noleggiata.",
     calculator: "Stima i tuoi guadagni",
     guide: "Guida all'installazione",
   },
@@ -323,7 +323,7 @@ const it: Dictionary = {
       {
         question: "Come offro le mie GPU?",
         answer:
-          "Crea una chiave di registrazione nella console (Hosting → Add a node) ed esegui l'installer con un solo comando sulla tua macchina. Un nodo di calcolo dovrebbe avere 8 core CPU, 32 GB di RAM, 500 GB di spazio libero e una GPU NVIDIA serie RTX 30 o più recente. Tu fissi i prezzi e tieni l'85% di quanto pagano i clienti.",
+          "Crea una chiave di registrazione nella console (Hosting → Add a node) ed esegui l'installer con un solo comando sulla tua macchina. Un nodo di calcolo dovrebbe avere 8 core CPU, 32 GB di RAM, 500 GB di spazio libero e una GPU NVIDIA serie RTX 30 o più recente. Tu fissi i prezzi e vieni pagato al netto delle commissioni.",
       },
     ],
   },

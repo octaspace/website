@@ -65,7 +65,7 @@ export function buildLlmsTxt(
     "",
     "- Create an enrollment key in the console (Hosting → Add a node) and run the one-line installer. Ubuntu 22.04 to 26.04, HiveOS and WSL are supported",
     "- Recommended for a compute node: 8 CPU cores, 32 GB RAM, 500 GB free disk, an NVIDIA RTX 30 series GPU or newer",
-    "- The host sets the prices. The platform keeps a 15% fee, the host gets 85% of what renters pay",
+    "- The host sets the prices. Hosts are paid after fees",
     `- Earnings calculator: ${siteConfig.console.hostCalculator}`,
     `- [Node installation](${docs}/hosting/node-installation.md)`,
     `- [Verification and benchmarks](${docs}/hosting/verification-and-benchmarks.md)`,
