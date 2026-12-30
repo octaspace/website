@@ -3,6 +3,8 @@
 import T from "@/components/site/host-t";
 import { useState } from "react";
 
+import styles from "@/components/site/ai-agents.module.css";
+
 // key, label, start, max, step
 const fields = [
   ["price", "Base price per hour ($)", 0.5, 5, 0.05],
@@ -22,12 +24,12 @@ export function HostCalculator() {
   const gross = rental + v.ai;
 
   return (
-    <div className="glass-1 border-foreground/10 grid overflow-hidden rounded-3xl border lg:grid-cols-[1.3fr_1fr]">
+    <div className={`${styles.console} glass-1 border-border/10 grid overflow-hidden rounded-2xl border lg:grid-cols-[1.3fr_1fr]`}>
       <div className="grid gap-6 p-6 sm:grid-cols-2 sm:p-10">
         {fields.map(([key, label, , max, step]) => (
           <label key={key} className="flex flex-col justify-end gap-2 text-sm">
             <span className="flex justify-between gap-2"><span className="text-muted-foreground"><T>{label as string}</T></span><strong className="tabular-nums">{v[key]}</strong></span>
-            <input type="range" min={0} max={max} step={step} value={v[key]} onChange={(e) => setV({ ...v, [key]: Number(e.target.value) })} className="accent-brand w-full" />
+            <input type="range" min={0} max={max} step={step} value={v[key]} onChange={(e) => setV({ ...v, [key]: Number(e.target.value) })} className={`${styles.range} w-full`} style={{ "--fill": `${(v[key] / max) * 100}%` } as React.CSSProperties} />
           </label>
         ))}
       </div>

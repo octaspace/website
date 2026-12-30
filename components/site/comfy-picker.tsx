@@ -1,5 +1,6 @@
 "use client";
 
+import { useTr } from "@/components/site/ai-t";
 import { useEffect, useState } from "react";
 
 import { getOctaNetworkSnapshot, type GpuStat } from "@/lib/octa-network";
@@ -22,6 +23,7 @@ const tiers = [
 const rate = (n: number) => `$${n.toFixed(3).replace(/0$/, "")}`;
 
 export default function ComfyPicker({ initial, href, t, extra }: { initial: GpuStat[]; href: string; t: string[]; extra: { tiers: string[]; note: string; storage: string } }) {
+  const label = useTr();
   const [gpus, setGpus] = useState(initial);
   const [tier, setTier] = useState(2);
   const [hours, setHours] = useState(20);
@@ -39,7 +41,7 @@ export default function ComfyPicker({ initial, href, t, extra }: { initial: GpuS
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="grid gap-3 sm:grid-cols-4" role="group" aria-label="GPU memory">
+      <div className="grid gap-3 sm:grid-cols-4" role="group" aria-label={label("GPU memory")}>
         {tiers.map((tier_, i) => (
           <button key={tier_.gb} type="button" aria-pressed={i === tier} onClick={() => setTier(i)}
             className={`rounded-2xl border p-5 text-left transition ${i === tier ? "border-brand bg-brand/10 shadow-[0_0_40px_-10px_var(--brand)]" : "border-border/10 glass-1"}`}>

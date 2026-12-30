@@ -1,6 +1,6 @@
 "use client";
 
-import T from "@/components/site/ai-t";
+import T, { useTr } from "@/components/site/ai-t";
 import { ArrowUp, AudioLines, Box, ImageIcon, MessageSquare, Music, Video } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
@@ -45,6 +45,7 @@ function shape(id: string, i: number, t: number): Point {
 }
 
 export function OctaGenesis({ studio, facts, prices }: { studio: string; facts: string; prices: Record<string, string> }) {
+  const tr = useTr();
   const [active, setActive] = useState(0);
   const [auto, setAuto] = useState(true);
   const [typed, setTyped] = useState(0);
@@ -179,13 +180,13 @@ export function OctaGenesis({ studio, facts, prices }: { studio: string; facts: 
       <a href={studio} className="border-foreground/15 bg-background/70 relative flex w-full max-w-3xl items-center gap-3 rounded-2xl border py-2 pr-2 pl-4 text-left sm:pl-5 shadow-2xl backdrop-blur-xl">
         <span className="min-w-0 flex-1">
           <span className="text-muted-foreground block text-xs font-semibold"><T>{mode.label}</T> · {prices[mode.id]}</span>
-          <span className="block truncate text-sm sm:text-base">{mode.prompt.slice(0, typed)}<span className="bg-brand ml-0.5 inline-block h-4 w-0.5 align-middle motion-safe:animate-pulse" /></span>
+          <span className="block truncate text-sm sm:text-base">{tr(mode.prompt).slice(0, typed)}<span className="bg-brand ml-0.5 inline-block h-4 w-0.5 align-middle motion-safe:animate-pulse" /></span>
         </span>
         <span className="bg-foreground text-background hover:bg-foreground/85 flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl px-3.5 text-sm sm:px-4 font-semibold whitespace-nowrap transition-colors">
           <span className="max-sm:sr-only"><T>Try in AI Studio</T></span> <ArrowUp aria-hidden className="size-4" />
         </span>
       </a>
-      <div role="group" aria-label="Output type" className="relative mt-3 flex flex-wrap justify-center gap-2">
+      <div role="group" aria-label={tr("Output type")} className="relative mt-3 flex flex-wrap justify-center gap-2">
         {modes.map(({ id, label, icon: Icon }, i) => (
           <button key={id} type="button" aria-pressed={i === active} onClick={() => { setActive(i); setAuto(false); }}
             className={`flex items-center gap-2 rounded-full border px-4 py-1.5 text-sm font-semibold ${i === active ? "border-foreground bg-foreground text-background" : "border-border/15 bg-background/60 text-muted-foreground"}`}>

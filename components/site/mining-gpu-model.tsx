@@ -1,5 +1,6 @@
 "use client";
 
+import { useTr } from "@/components/site/ai-t";
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
@@ -22,6 +23,7 @@ export default function MiningGpuModel({
   /** Above 1 draws the model larger inside the same box. */
   zoom?: number;
 }) {
+  const label = useTr();
   const hostRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -316,7 +318,7 @@ export default function MiningGpuModel({
       ref={hostRef}
       className="text-brand h-full w-full"
       role="img"
-      aria-label="Animated 3D graphics card with rotating fans"
+      aria-label={label("Animated 3D graphics card with rotating fans")}
     />
   );
 }

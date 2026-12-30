@@ -1,3 +1,4 @@
+import { gpuUses } from "@/components/site/gpu-uses";
 import { localFaq } from "@/components/site/gpu-extra";
 import FAQ, { faqJsonLd } from "@/components/sections/faq/default";
 import GpuOffers, { GpuAvailability, GpuHeadline, GpuRentButton } from "@/components/site/gpu-offers";
@@ -65,6 +66,7 @@ function Table({ head, rows }: { head: string[]; rows: string[][] }) {
 export default async function GpuPage({ gpu, locale }: { gpu: GpuInfo; locale: Locale }) {
   const t = gpuT(locale);
   const en = locale === "en";
+  const use = en ? gpu : gpuUses[locale]?.[gpu.name];
   const name = gpu.name;
   const upTo = (v: string) => v.replace("Up to", t("Up to")).replace("By the minute", t("By the minute"));
   const statLabel = (l: string) => (en ? l : t(l.includes("bandwidth") ? "memory bandwidth" : l.includes("memory") ? "memory" : l));
@@ -161,12 +163,12 @@ export default async function GpuPage({ gpu, locale }: { gpu: GpuInfo; locale: L
         </div>
       </Section>
 
-      {en && (
+      {use && (
       <Section className="md:py-10">
         <div className="max-w-container mx-auto flex flex-col gap-8">
-          <h2 className={heading}>{gpu.usesTitle}</h2>
+          <h2 className={heading}>{use.usesTitle}</h2>
           <div className="grid gap-4 md:grid-cols-3">
-            {gpu.uses.map(([title, text]) => (
+            {use.uses.map(([title, text]) => (
               <div key={title} className="glass-1 border-border/10 hover:border-brand/50 rounded-2xl border p-6 transition duration-300 [box-shadow:inset_0_-32px_64px_-40px_var(--brand)] motion-safe:hover:-translate-y-1">
                 <h3 className="text-xl font-semibold">{title}</h3>
                 <p className="text-muted-foreground mt-2 text-sm">{text}</p>
@@ -180,7 +182,7 @@ export default async function GpuPage({ gpu, locale }: { gpu: GpuInfo; locale: L
       <Section className="md:py-10">
         <div className="mx-auto flex max-w-5xl flex-col gap-6">
           <h2 className={heading}>{t("{name} specifications", { name })}</h2>
-          <Table head={["", ...gpu.columns]} rows={gpu.specs.map(([label, ...values]) => [t(label), ...values.map(upTo)])} />
+          <Table head={["", ...gpu.columns]} rows={gpu.specs.map(([label, ...values]) => [t(label === "Memory bandwidth" ? "Bandwidth" : label), ...values.map(upTo)])} />
           <p className="text-muted-foreground text-center text-sm">{t("Source: NVIDIA published specifications.")}</p>
         </div>
       </Section>

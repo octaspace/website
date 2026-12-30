@@ -3,6 +3,7 @@ import { Bot, Braces, Clapperboard, Cpu, FileJson, Globe, KeyRound, Package, Ser
 import FAQ, { faqJsonLd } from "@/components/sections/faq/default";
 import RisingLargeIllustration from "@/components/illustrations/rising-large";
 import { CodeTabs, GuideButton } from "@/components/site/ai-agents-code";
+import { tr } from "@/components/site/octaai-i18n";
 import { AgentDemo } from "@/components/site/ai-agents-demo";
 import { WorkflowInspector } from "@/components/site/ai-agents-inspector";
 import { LimitSimulator } from "@/components/site/ai-agents-limits";
@@ -345,7 +346,7 @@ export default function AiAgentsPage({ locale }: { locale: Locale }) {
           <RisingLargeIllustration />
         </div>
       </section>
-      <StickyCta href={docs.connect} label="Connect your agent" note="Every rental has price, time and cost limits" />
+      <StickyCta href={docs.connect} label={tr(locale, "Connect your agent")} note={tr(locale, "Every rental has price, time and cost limits")} />
     </main>
   );
 }

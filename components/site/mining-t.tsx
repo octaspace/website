@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 
 const labels: Record<string, Record<string, string>> = {
  "de": {
+  "Marketplace": "Marktplatz",
   "By the minute": "Minutengenau",
   "No cut": "Kein Abzug",
   "algorithms in the bundled miners": "Algorithmen in den enthaltenen Minern",
@@ -36,6 +37,7 @@ const labels: Record<string, Record<string, string>> = {
   "Your wallet": "Deine Wallet"
  },
  "it": {
+  "Marketplace": "Marketplace",
   "By the minute": "Al minuto",
   "No cut": "Zero quote",
   "algorithms in the bundled miners": "algoritmi nei miner inclusi",
@@ -68,6 +70,7 @@ const labels: Record<string, Record<string, string>> = {
   "Your wallet": "Il tuo wallet"
  },
  "uk": {
+  "Marketplace": "Маркетплейс",
   "By the minute": "Щохвилини",
   "No cut": "Без частки",
   "algorithms in the bundled miners": "алгоритмів у вбудованих майнерах",
@@ -100,6 +103,7 @@ const labels: Record<string, Record<string, string>> = {
   "Your wallet": "Ваш гаманець"
  },
  "ru": {
+  "Marketplace": "Маркетплейс",
   "By the minute": "Поминутно",
   "No cut": "Без доли",
   "algorithms in the bundled miners": "алгоритмов во встроенных майнерах",
@@ -132,6 +136,7 @@ const labels: Record<string, Record<string, string>> = {
   "Your wallet": "Ваш кошелёк"
  },
  "zh": {
+  "Marketplace": "市场",
   "By the minute": "按分钟",
   "No cut": "零抽成",
   "algorithms in the bundled miners": "种内置矿工支持的算法",

@@ -1,3 +1,4 @@
+import { tr } from "@/components/site/octaai-i18n";
 import { consoleMining } from "@/components/site/mining-links";
 import { ArrowUpRight, BookOpen, Cpu } from "lucide-react";
 
@@ -73,7 +74,7 @@ const pageLd = {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "OctaSpace", item: "https://octa.space/" },
-        { "@type": "ListItem", position: 2, name: "GPU mining", item: url },
+        { "@type": "ListItem", position: 2, name: miningCopy.en.nav, item: url },
       ],
     },
   ],
@@ -207,7 +208,7 @@ export default async function MiningPage({ locale }: { locale: Locale }) {
           <iframe
             className="border-border/15 aspect-video w-full rounded-2xl border"
             src="https://www.youtube-nocookie.com/embed/3T6hv4JVMDs"
-            title="Mine crypto without buying a GPU: OctaSpace tutorial"
+            title={tr(locale, "Mine crypto without buying a GPU: OctaSpace tutorial")}
             loading="lazy"
             allow="encrypted-media; picture-in-picture; fullscreen"
           />

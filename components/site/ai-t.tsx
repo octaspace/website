@@ -311,3 +311,9 @@ export default function T({ children }: { children: string }) {
   const locale = usePathname().split("/")[1];
   return <>{words[locale]?.[children] ?? tr(locale, children)}</>;
 }
+
+// For places that need a plain string, such as aria labels and typed text.
+export function useTr() {
+  const locale = usePathname().split("/")[1] ?? "";
+  return (english: string) => words[locale]?.[english] ?? tr(locale, english);
+}

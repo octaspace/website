@@ -1,3 +1,6 @@
+"use client";
+
+import { useTr } from "@/components/site/ai-t";
 import T from "@/components/site/mining-t";
 import { Coins, Cpu, Microchip, Wallet } from "lucide-react";
 import type { CSSProperties } from "react";
@@ -25,10 +28,11 @@ const delay = (s: number) => ({ animationDelay: `${s}s` }) as CSSProperties;
 
 // The card floats over a projector base, wired to everything it works with.
 export default function MiningHeroIllustration() {
+  const label = useTr();
   return (
     <div
       role="img"
-      aria-label="A rented graphics card connected to your CPU, pool and wallet"
+      aria-label={label("A rented graphics card connected to your CPU, pool and wallet")}
       className="relative mx-auto aspect-square w-full max-w-[36rem]"
     >
       <Glow variant="center" className="opacity-40" />

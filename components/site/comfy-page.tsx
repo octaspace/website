@@ -1,3 +1,4 @@
+import { tr } from "@/components/site/octaai-i18n";
 import FinetuneVolumes from "@/components/site/finetune-volumes";
 import ComfyExamples from "@/components/site/comfy-examples";
 import { refine } from "@/components/site/comfy-refine";
@@ -224,7 +225,7 @@ export default async function ComfyPage({ locale }: { locale: Locale }) {
           <iframe
             className="border-brand/30 aspect-video w-full rounded-2xl border [box-shadow:0_30px_100px_-30px_var(--brand)]"
             src="https://www.youtube-nocookie.com/embed/tvmYmwtwLeA"
-            title="OctaSpace ComfyUI video tutorial"
+            title={tr(locale, "OctaSpace ComfyUI video tutorial")}
             loading="lazy"
             allow="encrypted-media; picture-in-picture; fullscreen"
           />

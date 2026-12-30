@@ -1,6 +1,6 @@
 "use client";
 
-import T from "@/components/site/ai-t";
+import T, { useTr } from "@/components/site/ai-t";
 import { useEffect, useRef } from "react";
 
 const kinds: Record<string, { label: string; prompt: string; color: string }> = {
@@ -18,9 +18,12 @@ const SLOTS = 3;
 // The same path a request takes on the live dashboard: model, hub queue, node, and back.
 // Sample traffic only; the nodes are not real.
 export default function OctaRouter({ requests }: { requests: { kind: string; model: string }[] }) {
+  const label = useTr();
   const items = requests.filter((r) => kinds[r.kind]);
   const canvas = useRef<HTMLCanvasElement>(null);
   const api = useRef<(kind: string, count: number) => void>(() => {});
+  const tr = useTr();
+  const queueLabel = tr("Octa queue");
   const list = items.map((r) => `${r.kind}:${r.model.split("/").pop()}`).join("|");
 
   useEffect(() => {
@@ -113,7 +116,7 @@ export default function OctaRouter({ requests }: { requests: { kind: string; mod
       c.shadowColor = "#e100e1"; c.shadowBlur = 18 + Math.min(queued.length, 30);
       box(qx - hw, hy - 58, hw * 2, 116, 18, "#16061c", "#e100e1");
       c.shadowBlur = 0;
-      text("Octa queue", qx, hy - 39, small ? 11 : 13, 1, 600, "center");
+      text(queueLabel, qx, hy - 39, small ? 11 : 13, 1, 600, "center");
       const per = small ? 6 : 10;
       for (let k = 0; k < per * 5; k++) {
         const job = queued[k];
@@ -127,7 +130,7 @@ export default function OctaRouter({ requests }: { requests: { kind: string; mod
         c.shadowColor = color; c.shadowBlur = lit * 34;
         box(12, y - 30, left - 12, 60, 12, "#100a16", color);
         c.shadowBlur = 0;
-        text(label, 22, y - (small ? 8 : 16), 14);
+        text(tr(label), 22, y - (small ? 8 : 16), 14);
         if (!small) text(name.length > 24 ? `${name.slice(0, 23)}…` : name, 22, y + 1, 11, 0.55, 500);
         // What comes back: lines of text, pixels, frames or a waveform.
         for (let k = 0; k < (small ? 6 : 16); k++) {
@@ -194,11 +197,12 @@ export default function OctaRouter({ requests }: { requests: { kind: string; mod
     ids.forEach((kind, i) => add(kind, i * 0.3));
     if (!still) frame = requestAnimationFrame(loop);
     return () => { cancelAnimationFrame(frame); watch.disconnect(); resize.disconnect(); };
-  }, [list]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the translation only changes with the page.
+  }, [list, queueLabel]);
 
   return (
     <div className="relative w-full text-white">
-      <canvas ref={canvas} role="img" aria-label="Requests go from a model to the Octa queue, a node running that model picks them up, and answers come back." className="mx-auto block h-[23.5rem] w-full max-w-4xl" />
+      <canvas ref={canvas} role="img" aria-label={label("Requests go from a model to the Octa queue, a node running that model picks them up, and answers come back.")} className="mx-auto block h-[23.5rem] w-full max-w-4xl" />
       <div className="relative flex flex-wrap justify-center gap-2 pt-3 pb-3">
         {items.map(({ kind, model }) => (
           <button key={kind} type="button" onClick={() => api.current(kind, 4)} title={kinds[kind].prompt} className="rounded-full border px-4 py-1.5 text-sm font-semibold transition-transform hover:scale-105" style={{ borderColor: kinds[kind].color, boxShadow: `0 0 24px -8px ${kinds[kind].color}` }}>

@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
 
+import { de } from "@/components/site/ai-agents-copy-de";
+import { it } from "@/components/site/ai-agents-copy-it";
+import { uk } from "@/components/site/ai-agents-copy-uk";
+import { ru } from "@/components/site/ai-agents-copy-ru";
+import { zh } from "@/components/site/ai-agents-copy-zh";
 import { siteConfig } from "@/config/site";
 import { type Locale, localeTags } from "@/lib/i18n";
 
@@ -224,9 +229,16 @@ const en = {
 
 export type AiAgentsCopy = typeof en;
 
-const copy: Partial<Record<Locale, AiAgentsCopy>> = { en };
+const copy: Partial<Record<Locale, AiAgentsCopy>> = {
+  en,
+  de: { ...de, developers: { ...de.developers, items: de.developers.items.map((item, i) => ({ ...item, href: en.developers.items[i].href })) } },
+  it: { ...it, developers: { ...it.developers, items: it.developers.items.map((item, i) => ({ ...item, href: en.developers.items[i].href })) } },
+  uk: { ...uk, developers: { ...uk.developers, items: uk.developers.items.map((item, i) => ({ ...item, href: en.developers.items[i].href })) } },
+  ru: { ...ru, developers: { ...ru.developers, items: ru.developers.items.map((item, i) => ({ ...item, href: en.developers.items[i].href })) } },
+  zh: { ...zh, developers: { ...zh.developers, items: zh.developers.items.map((item, i) => ({ ...item, href: en.developers.items[i].href })) } },
+};
 
-export const aiAgentsLocales: Locale[] = ["en"];
+export const aiAgentsLocales: Locale[] = ["en", "de", "it", "uk", "ru", "zh"];
 export const aiAgentsCopy = (locale: Locale) => copy[locale] ?? en;
 export const aiAgentsPath = (locale: Locale) => `${locale === "en" ? "" : `/${locale}`}/ai-agents`;
 

@@ -4,6 +4,14 @@ import { usePathname } from "next/navigation";
 
 const words: Record<string, Record<string, string>> = {
  "de": {
+  "Systems": "Systeme",
+  "Ubuntu 22.04, 24.04 or 26.04 (x86_64), HiveOS, or Windows 10/11 for compute and rendering": "Ubuntu 22.04, 24.04 oder 26.04 (x86_64), HiveOS oder Windows 10/11 für Compute und Rendering",
+  "Recommended: 8 CPU cores, 32 GB RAM, 500 GB disk, NVIDIA RTX 30 series or newer, or an AMD GPU": "Empfohlen: 8 CPU-Kerne, 32 GB RAM, 500 GB Speicher, NVIDIA RTX 30 oder neuer, oder eine AMD-GPU",
+  "RAM of at least VRAM \u00d7 GPUs \u00d7 2, and about 8 CPU cores per GPU": "RAM mindestens VRAM × GPUs × 2 und etwa 8 CPU-Kerne pro GPU",
+  "1 CPU core, 1 GB RAM, 10 GB disk and a static public IPv4 address": "1 CPU-Kern, 1 GB RAM, 10 GB Speicher und eine statische öffentliche IPv4-Adresse",
+  "Every GPU in the node must be supported: broadly RTX 30 series and newer, plus selected workstation and data center cards": "Jede GPU im Node muss unterstützt werden: in der Regel ab RTX 30, dazu ausgewählte Workstation- und Rechenzentrumskarten",
+  "Disk": "Speicherplatz",
+  "Plan for about 250 GB free on the root partition": "Plane etwa 250 GB freien Platz auf der Root-Partition ein",
   "You’re in control of your prices": "Du bestimmst deine Preise",
   "Each node has its own prices, including an optional minimum rental time of up to 60 minutes.": "Jeder Node hat eigene Preise, mit optionaler Mindestmietdauer von bis zu 60 Minuten.",
   "Compute": "Compute",
@@ -68,6 +76,14 @@ const words: Record<string, Record<string, string>> = {
   "An illustration, not a promise: electricity, internet and hardware wear are not included.": "Eine Illustration, kein Versprechen: Strom, Internet und Verschleiß sind nicht enthalten."
  },
  "it": {
+  "Systems": "Sistemi",
+  "Ubuntu 22.04, 24.04 or 26.04 (x86_64), HiveOS, or Windows 10/11 for compute and rendering": "Ubuntu 22.04, 24.04 o 26.04 (x86_64), HiveOS, oppure Windows 10/11 per calcolo e rendering",
+  "Recommended: 8 CPU cores, 32 GB RAM, 500 GB disk, NVIDIA RTX 30 series or newer, or an AMD GPU": "Consigliati: 8 core CPU, 32 GB di RAM, 500 GB di disco, NVIDIA RTX serie 30 o successiva, oppure una GPU AMD",
+  "RAM of at least VRAM \u00d7 GPUs \u00d7 2, and about 8 CPU cores per GPU": "RAM almeno pari a VRAM × GPU × 2 e circa 8 core CPU per GPU",
+  "1 CPU core, 1 GB RAM, 10 GB disk and a static public IPv4 address": "1 core CPU, 1 GB di RAM, 10 GB di disco e un indirizzo IPv4 pubblico statico",
+  "Every GPU in the node must be supported: broadly RTX 30 series and newer, plus selected workstation and data center cards": "Ogni GPU del nodo deve essere supportata: in genere dalla serie RTX 30 in poi, più alcune schede workstation e da data center",
+  "Disk": "Disco",
+  "Plan for about 250 GB free on the root partition": "Prevedi circa 250 GB liberi sulla partizione root",
   "You’re in control of your prices": "Decidi tu i prezzi",
   "Each node has its own prices, including an optional minimum rental time of up to 60 minutes.": "Ogni nodo ha i suoi prezzi, con un noleggio minimo facoltativo fino a 60 minuti.",
   "Compute": "Calcolo",
@@ -132,6 +148,14 @@ const words: Record<string, Record<string, string>> = {
   "An illustration, not a promise: electricity, internet and hardware wear are not included.": "Un esempio, non una promessa: elettricità, internet e usura non sono inclusi."
  },
  "uk": {
+  "Systems": "Системи",
+  "Ubuntu 22.04, 24.04 or 26.04 (x86_64), HiveOS, or Windows 10/11 for compute and rendering": "Ubuntu 22.04, 24.04 або 26.04 (x86_64), HiveOS чи Windows 10/11 для обчислень і рендерингу",
+  "Recommended: 8 CPU cores, 32 GB RAM, 500 GB disk, NVIDIA RTX 30 series or newer, or an AMD GPU": "Рекомендовано: 8 ядер CPU, 32 ГБ RAM, 500 ГБ диска, NVIDIA RTX 30 або новіша, чи GPU AMD",
+  "RAM of at least VRAM \u00d7 GPUs \u00d7 2, and about 8 CPU cores per GPU": "RAM щонайменше VRAM × кількість GPU × 2 і приблизно 8 ядер CPU на GPU",
+  "1 CPU core, 1 GB RAM, 10 GB disk and a static public IPv4 address": "1 ядро CPU, 1 ГБ RAM, 10 ГБ диска та статична публічна IPv4-адреса",
+  "Every GPU in the node must be supported: broadly RTX 30 series and newer, plus selected workstation and data center cards": "Кожен GPU у вузлі має підтримуватися: загалом RTX 30 і новіші, а також окремі карти для робочих станцій і дата-центрів",
+  "Disk": "Диск",
+  "Plan for about 250 GB free on the root partition": "Передбачте близько 250 ГБ вільного місця на кореневому розділі",
   "You’re in control of your prices": "Ви керуєте своїми цінами",
   "Each node has its own prices, including an optional minimum rental time of up to 60 minutes.": "Кожен вузол має власні ціни, зокрема необов’язковий мінімальний час оренди до 60 хвилин.",
   "Compute": "Обчислення",
@@ -196,6 +220,14 @@ const words: Record<string, Record<string, string>> = {
   "An illustration, not a promise: electricity, internet and hardware wear are not included.": "Це приклад, а не обіцянка: електрика, інтернет і знос не враховані."
  },
  "ru": {
+  "Systems": "Системы",
+  "Ubuntu 22.04, 24.04 or 26.04 (x86_64), HiveOS, or Windows 10/11 for compute and rendering": "Ubuntu 22.04, 24.04 или 26.04 (x86_64), HiveOS либо Windows 10/11 для вычислений и рендеринга",
+  "Recommended: 8 CPU cores, 32 GB RAM, 500 GB disk, NVIDIA RTX 30 series or newer, or an AMD GPU": "Рекомендуется: 8 ядер CPU, 32 ГБ RAM, 500 ГБ диска, NVIDIA RTX 30 или новее, либо GPU AMD",
+  "RAM of at least VRAM \u00d7 GPUs \u00d7 2, and about 8 CPU cores per GPU": "RAM не меньше VRAM × число GPU × 2 и около 8 ядер CPU на GPU",
+  "1 CPU core, 1 GB RAM, 10 GB disk and a static public IPv4 address": "1 ядро CPU, 1 ГБ RAM, 10 ГБ диска и статический публичный IPv4-адрес",
+  "Every GPU in the node must be supported: broadly RTX 30 series and newer, plus selected workstation and data center cards": "Каждый GPU в узле должен поддерживаться: в основном RTX 30 и новее, а также отдельные карты для рабочих станций и дата-центров",
+  "Disk": "Диск",
+  "Plan for about 250 GB free on the root partition": "Запланируйте около 250 ГБ свободного места на корневом разделе",
   "You’re in control of your prices": "Вы управляете своими ценами",
   "Each node has its own prices, including an optional minimum rental time of up to 60 minutes.": "У каждого узла свои цены, включая необязательный минимальный срок аренды до 60 минут.",
   "Compute": "Вычисления",
@@ -260,6 +292,14 @@ const words: Record<string, Record<string, string>> = {
   "An illustration, not a promise: electricity, internet and hardware wear are not included.": "Это пример, а не обещание: электричество, интернет и износ не учтены."
  },
  "zh": {
+  "Systems": "系统",
+  "Ubuntu 22.04, 24.04 or 26.04 (x86_64), HiveOS, or Windows 10/11 for compute and rendering": "Ubuntu 22.04、24.04 或 26.04（x86_64）、HiveOS，或用于计算和渲染的 Windows 10/11",
+  "Recommended: 8 CPU cores, 32 GB RAM, 500 GB disk, NVIDIA RTX 30 series or newer, or an AMD GPU": "推荐：8 核 CPU、32 GB 内存、500 GB 磁盘、NVIDIA RTX 30 系列或更新，或 AMD GPU",
+  "RAM of at least VRAM \u00d7 GPUs \u00d7 2, and about 8 CPU cores per GPU": "内存至少为显存 × GPU 数量 × 2，每块 GPU 约 8 个 CPU 核心",
+  "1 CPU core, 1 GB RAM, 10 GB disk and a static public IPv4 address": "1 个 CPU 核心、1 GB 内存、10 GB 磁盘和一个静态公网 IPv4 地址",
+  "Every GPU in the node must be supported: broadly RTX 30 series and newer, plus selected workstation and data center cards": "节点中的每块 GPU 都必须受支持：大致为 RTX 30 系列及更新型号，以及部分工作站和数据中心显卡",
+  "Disk": "磁盘",
+  "Plan for about 250 GB free on the root partition": "请在根分区预留约 250 GB 可用空间",
   "You’re in control of your prices": "价格由您掌控",
   "Each node has its own prices, including an optional minimum rental time of up to 60 minutes.": "每个节点可单独定价，并可设置最长 60 分钟的最短租用时间。",
   "Compute": "算力",

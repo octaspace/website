@@ -1,5 +1,6 @@
 "use client";
 
+import T from "@/components/site/ai-t";
 import { useState } from "react";
 
 export function CopyButton({ text }: { text: string }) {
@@ -10,7 +11,7 @@ export function CopyButton({ text }: { text: string }) {
       className="text-muted-foreground hover:text-foreground text-sm underline"
       onClick={() => navigator.clipboard.writeText(text).then(() => setDone(true), () => setDone(false))}
     >
-      {done ? "Copied" : "Copy"}
+      <T>{done ? "Copied" : "Copy"}</T>
     </button>
   );
 }

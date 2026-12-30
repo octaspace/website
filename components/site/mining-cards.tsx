@@ -42,7 +42,7 @@ export function MarketplaceArt() {
       <Row className="mx-6 opacity-40"><Microchip className="size-4" /><T>GPU node</T></Row>
       <Row className="relative mx-3 -mt-2 opacity-70"><Cpu className="size-4" /><T>CPU node</T></Row>
       <Row className={cn("relative -mt-2", fx.float)}>
-        <Microchip className="text-brand size-4" />GPU node<span className={cn(dot, "ml-auto")} />
+        <Microchip className="text-brand size-4" /><T>GPU node</T><span className={cn(dot, "ml-auto")} />
       </Row>
     </div>
   );
@@ -184,7 +184,7 @@ function OpenArt() {
   return (
     <div className={cn(solid, "relative w-48")}>
       <div className={cn(glass, "rounded-xl p-2 text-xs")}>
-        <p className="text-muted-foreground px-3 py-1.5">Marketplace</p>
+        <p className="text-muted-foreground px-3 py-1.5"><T>Marketplace</T></p>
         {["Compute", "Mining", "Render"].map((name) => (
           <p key={name} className={cn("rounded-lg border border-transparent px-3 py-1.5 font-medium", name === "Mining" && "border-brand/40 bg-brand/15")}><T>{name}</T></p>
         ))}

@@ -22,6 +22,7 @@ const socials = [
   { label: "Instagram", href: links.instagram, icon: SocialIcons.instagram },
 ];
 
+const storageLabel: Record<Locale, string> = { en: "Persistent Storage", de: "Persistenter Speicher", it: "Archiviazione persistente", uk: "Постійне сховище", ru: "Постоянное хранилище", zh: "持久存储" };
 const explore: Record<Locale, string> = { en: "Explore", de: "Entdecken", it: "Esplora", uk: "Огляд", ru: "Обзор", zh: "探索" };
 
 export default function Footer({
@@ -38,7 +39,7 @@ export default function Footer({
         { text: t.compute, href: consoleLinks.compute },
         { text: miningCopy[locale].nav, href: miningPath(locale) },
         { text: "OctaAI", href: locale === "en" ? "/ai-inference" : `/${locale}/ai-inference` },
-        { text: "Persistent Storage", href: locale === "en" ? "/persistent-storage" : `/${locale}/persistent-storage` },
+        { text: storageLabel[locale], href: locale === "en" ? "/persistent-storage" : `/${locale}/persistent-storage` },
         { text: t.vpn, href: consoleLinks.vpn },
         { text: t.render, href: consoleLinks.render },
       ],

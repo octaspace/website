@@ -1,5 +1,6 @@
 "use client";
 
+import T from "@/components/site/ai-t";
 import { useState } from "react";
 
 import { paint } from "@/components/site/code-paint";
@@ -69,12 +70,12 @@ export function AgentSnippets({ base, model, href }: { base: string; model: stri
   return (
     <div className="max-w-container mx-auto grid items-center gap-10 lg:grid-cols-[1fr_1.6fr]">
       <div className="flex flex-col items-start gap-5">
-        <h2 className="text-3xl font-semibold text-balance sm:text-5xl">Built for agents</h2>
+        <h2 className="text-3xl font-semibold text-balance sm:text-5xl"><T>Built for agents</T></h2>
         <p className="text-muted-foreground text-lg">
-          Octa’s API is OpenAI compatible. Point your agent framework at our base URL, add your key and pick a model.
+          <T>Octa’s API is OpenAI compatible. Point your agent framework at our base URL, add your key and pick a model.</T>
         </p>
         <Button size="lg" asChild>
-          <a href={href} target="_blank" rel="noopener">Open AI Studio</a>
+          <a href={href} target="_blank" rel="noopener"><T>Open AI Studio</T></a>
         </Button>
       </div>
       <div className="border-border/10 bg-muted/40 min-w-0 overflow-hidden rounded-2xl border">

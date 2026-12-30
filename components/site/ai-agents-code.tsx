@@ -3,6 +3,7 @@
 import { ArrowUpRight, BookOpen } from "lucide-react";
 import { useState } from "react";
 
+import T from "@/components/site/ai-t";
 import { paint } from "@/components/site/code-paint";
 import { CopyButton } from "@/components/site/copy-button";
 
@@ -14,7 +15,7 @@ export function CodeTabs({ tabs }: { tabs: { name: string; file: string; code: s
       <div className="border-border/10 flex flex-wrap items-center gap-1 border-b p-2">
         {tabs.map(({ name }, i) => (
           <button key={name} type="button" aria-pressed={i === active} onClick={() => setActive(i)} className="text-muted-foreground aria-pressed:bg-brand/15 aria-pressed:text-brand rounded-md px-3 py-1.5 text-sm font-medium">
-            {name}
+            <T>{name}</T>
           </button>
         ))}
         <span className="text-muted-foreground ml-auto px-2 font-mono text-xs">{tab.file}</span>
@@ -38,7 +39,7 @@ export function GuideButton({ href, title }: { href: string; title: string }) {
       </span>
       <span className="min-w-0 flex-1 text-left font-semibold">{title}</span>
       <span className="bg-foreground text-background flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold">
-        Open the guide
+        <T>Open the guide</T>
         <ArrowUpRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
       </span>
     </a>

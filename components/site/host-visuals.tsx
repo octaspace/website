@@ -1,3 +1,5 @@
+import T from "@/components/site/ai-t";
+
 const tile = "h-44 w-full text-brand";
 
 export function ServiceArt({ name }: { name: string }) {
@@ -36,11 +38,11 @@ export function DayBar() {
         {day.map(([label, hours, colour], i) => (
           <div key={i} className="flex min-w-0 flex-col gap-2" style={{ flex: hours }}>
             <span className={`flex-1 rounded-lg ${colour}`} />
-            <span className="h-7 text-[11px] leading-tight font-semibold sm:h-auto sm:text-sm">{label}</span>
+            <span className="h-7 text-[11px] leading-tight font-semibold sm:h-auto sm:text-sm"><T>{label}</T></span>
           </div>
         ))}
       </div>
-      <figcaption className="text-muted-foreground text-xs">An illustrative day. Real demand varies, and AI jobs are not guaranteed.</figcaption>
+      <figcaption className="text-muted-foreground text-xs"><T>An illustrative day. Real demand varies, and AI jobs are not guaranteed.</T></figcaption>
     </figure>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTr } from "@/components/site/ai-t";
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
@@ -7,6 +8,7 @@ import { MeshoptDecoder } from "meshoptimizer";
 
 // An animated mesh that starts as wireframe and then has its texture painted on, feet first.
 export default function OctaTrex() {
+  const label = useTr();
   const host = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -144,5 +146,5 @@ export default function OctaTrex() {
     };
   }, []);
 
-  return <div ref={host} role="img" aria-label="A T-rex 3D mesh being textured" className="size-full" />;
+  return <div ref={host} role="img" aria-label={label("A T-rex 3D mesh being textured")} className="size-full" />;
 }

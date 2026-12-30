@@ -1,3 +1,4 @@
+import T from "@/components/site/ai-t";
 import { AudioLines, ImageIcon, KeyRound, MessageSquare, Music, Video } from "lucide-react";
 
 import OctaLogo from "@/components/logos/octa";
@@ -30,7 +31,7 @@ export function ApiFlow() {
       <div className="bg-background relative rounded-full">
         <p className={`${glass} flex items-center gap-2 rounded-full px-4 py-2 text-sm`}>
           <KeyRound className="text-brand size-4" />
-          Your key
+          <T>Your key</T>
         </p>
       </div>
       <svg viewBox="0 0 2 40" preserveAspectRatio="none" className="h-10 w-0.5 overflow-visible" fill="none">
@@ -40,7 +41,7 @@ export function ApiFlow() {
         <div className={`${glass} flex items-center gap-3 rounded-2xl px-5 py-4`}>
           <OctaLogo className="h-8 w-auto" />
           <p className="text-left">
-            <span className="block text-sm font-semibold">One endpoint</span>
+            <span className="block text-sm font-semibold"><T>One endpoint</T></span>
             <span className="text-muted-foreground block font-mono text-xs">inference.octa.space/v1</span>
           </p>
         </div>
@@ -59,7 +60,7 @@ export function ApiFlow() {
                 <Icon className="size-5" strokeWidth={1.5} />
               </span>
             </span>
-            {name}
+            <T>{name}</T>
           </li>
         ))}
       </ul>

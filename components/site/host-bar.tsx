@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
-
+import StickyCta from "@/components/site/sticky-cta";
 import type { Locale } from "@/lib/i18n";
 
 const copy: Record<Locale, [string, string]> = {
@@ -13,25 +12,8 @@ const copy: Record<Locale, [string, string]> = {
   zh: ["您的 GPU 可以提供给租户", "开始托管"],
 };
 
-/* Keeps the main action in reach once the hero has scrolled away. */
+// Same bar as /ai-agents, so it looks alike and hides before the footer.
 export default function HostBar({ locale, href }: { locale: Locale; href: string }) {
-  const [show, setShow] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setShow(window.scrollY > window.innerHeight);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  if (!show) return null;
-  const [line, action] = copy[locale];
-  return (
-    <div className="border-foreground/10 bg-background/90 fixed inset-x-0 bottom-0 z-40 border-t px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur">
-      <div className="max-w-container mx-auto flex items-center justify-center gap-6 sm:justify-between">
-        <p className="font-medium max-sm:hidden">{line}</p>
-        <a href={href} target="_blank" rel="noopener" className="bg-foreground text-background inline-flex min-h-12 items-center rounded-lg px-6 font-semibold">{action}</a>
-      </div>
-    </div>
-  );
+  const [note, label] = copy[locale];
+  return <StickyCta href={href} label={label} note={note} />;
 }
