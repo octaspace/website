@@ -3,6 +3,7 @@ import FAQ, { faqJsonLd } from "@/components/sections/faq/default";
 import { finetuneCopy } from "@/components/site/finetune-copy";
 import type { Locale } from "@/lib/i18n";
 import { GpuRentButton } from "@/components/site/gpu-offers";
+import FinetuneVolumes from "@/components/site/finetune-volumes";
 import { Memory, Pipeline, Weights } from "@/components/site/finetune-art";
 import { Button } from "@/components/ui/button";
 import { Section } from "@/components/ui/section";
@@ -64,6 +65,8 @@ export default async function FineTunePage({ locale }: { locale: Locale }) {
           {grid(t.benefits, "lg:grid-cols-3")}
         </div>
       </Section>
+
+      <FinetuneVolumes locale={locale} />
 
       <Section id="gpus">
         <div className={wrap}>
