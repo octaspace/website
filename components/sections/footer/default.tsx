@@ -1,4 +1,5 @@
 import { CookieSettingsButton } from "@/components/analytics/consent";
+import { aiAgentsLocales, aiAgentsPath } from "@/components/site/ai-agents-copy";
 import { miningCopy, miningPath } from "@/components/site/mining-copy";
 import { siteConfig } from "@/config/site";
 import { type Dictionary, type Locale, localePath } from "@/lib/i18n";
@@ -47,7 +48,7 @@ export default function Footer({
       links: [
         { text: t.gpuPrices, href: consoleLinks.pulse },
         { text: t.earn, href: hostPath(locale) },
-        { text: t.agents, href: links.agents },
+        { text: t.agents, href: aiAgentsPath(aiAgentsLocales.includes(locale) ? locale : "en") },
       ],
     },
     {

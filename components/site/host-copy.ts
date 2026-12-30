@@ -17,10 +17,17 @@ export const hostT = (locale: Locale) => (key: string) => copy[locale]?.[keys.in
 
 export const hostPath = (locale: Locale) => `${locale === "en" ? "" : `/${locale}`}/host-gpu`;
 
+// Search results cut descriptions at about 160 characters. English and German
+// need a shorter line than the one shown on the page.
+const metaDescription: Partial<Record<Locale, string>> = {
+  en: "Earn with your GPU or CPU on OctaSpace. Offer compute, VPN, rendering and AI inference from one machine. You choose the services and set your prices.",
+  de: "Verdienen Sie mit GPU oder CPU: Compute, VPN, Rendering und KI-Inferenz auf einem Rechner. Sie wählen die Dienste und legen Ihre Preise fest.",
+};
+
 export function hostMetadata(locale: Locale): Metadata {
   const t = hostT(locale);
   const title = t("Earn Money with Your GPU – Become an OctaSpace Host");
-  const description = t(keys[2]);
+  const description = metaDescription[locale] ?? t(keys[2]);
   const url = `https://octa.space${hostPath(locale)}`;
   return {
     title,

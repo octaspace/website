@@ -1,22 +1,45 @@
-/* Cyan accent for this page only; the rest of the site keeps its brand. */
-.page {
-  --brand: oklch(0.8 0.125 215);
-  --brand-foreground: oklch(0.72 0.14 245);
-}
-
-/* A packet travelling along the hero's connector. */
-.wire { position: relative; overflow: hidden; }
-.wire::after {
+/* Light travelling along the top edge of the live run. */
+.console { position: relative; }
+.console::before {
   content: "";
   position: absolute;
-  inset-inline: 0;
-  top: -40%;
-  height: 40%;
-  background: linear-gradient(transparent, var(--brand), transparent);
-  animation: travel 2.4s linear infinite;
+  top: 0;
+  left: -30%;
+  width: 30%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--brand), transparent);
+  animation: sweep 5s linear infinite;
 }
-@keyframes travel { to { top: 100%; } }
+@keyframes sweep { to { left: 100%; } }
+
+/* The rented machine breathes while the job runs. */
+.live { animation: live 1.6s ease-in-out infinite; }
+@keyframes live { 50% { opacity: 0.35; } }
+
+.enter { animation: enter 0.35s ease-out; }
+@keyframes enter { from { opacity: 0; transform: translateY(6px); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .wire::after { display: none; }
+  .console::before { display: none; }
+  .live, .enter { animation: none; }
 }
+
+/* Sliders drawn in the page's own style; --fill is how far the thumb is. */
+.range { appearance: none; background: transparent; }
+.range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--brand) var(--fill), rgb(255 255 255 / 0.12) var(--fill));
+}
+.range::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: #fff;
+  border: 4px solid var(--brand);
+}
+.range::-moz-range-track { height: 6px; border-radius: 99px; background: rgb(255 255 255 / 0.12); }
+.range::-moz-range-progress { height: 6px; border-radius: 99px; background: var(--brand); }
+.range::-moz-range-thumb { width: 10px; height: 10px; border-radius: 50%; background: #fff; border: 4px solid var(--brand); }

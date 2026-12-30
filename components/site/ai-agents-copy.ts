@@ -33,186 +33,83 @@ const en = {
   hero: {
     eyebrow: "AI Agent Infrastructure",
     title: "Give AI Agents Access to Real GPU Infrastructure",
-    text: "AI agents shouldn’t be limited to writing code. With OctaSpace’s official Model Context Protocol (MCP) server and developer APIs, they can find GPUs, rent machines, run workloads, track costs and shut everything down.",
+    text: "Your coding agent can find a GPU, rent it, run the job over SSH, watch the cost and shut it down, through OctaSpace’s official MCP server and developer APIs.",
     primary: "Explore the MCP Integration",
     secondary: "Read Developer Documentation",
-    visualLabel: "Illustration: an AI agent sends a request through the OctaSpace MCP server and rents one of several independent GPU machines.",
-    agent: "Your AI agent",
-    request: "Find a GPU with 24 GB and keep it under $1",
-    server: "OctaSpace MCP server",
-    rented: "Rented",
-    available: "Available",
+    note: "Works with Claude Code, Codex, Cursor and opencode. Your first prompt can cost nothing: ask for your balance and the cheapest RTX 4090s.",
   },
-
-  designed: {
-    title: "GPU Infrastructure, Designed for AI Agents",
-    text: "Everything an agent needs to go from a plain-language request to a running workload and a clean shutdown — exposed as tools it can call.",
-    tableHead: ["Capability", "OctaSpace"],
-    supported: "Supported",
-    capabilities: [
-      "Discover available GPUs",
-      "Filter by price, VRAM and location",
-      "Compare available machines",
-      "Provision GPU machines",
-      "Execute workloads over SSH",
-      "Monitor sessions and costs",
-      "Read workload logs",
-      "Extend rentals",
-      "Terminate machines",
+  demo: {
+    label: "Sample run of an AI agent renting a GPU",
+    badge: "Illustration with sample prices",
+    pause: "Pause",
+    play: "Play",
+    prompt: "Transcribe ./recordings with Whisper on a GPU with 16 GB or more. Spend at most $0.60 an hour and $1 in total.",
+    phases: ["Search", "Rent", "Run", "Stop"],
+    calls: [
+      ["search_machines", "1 machine fits the memory and price"],
+      ["rent_machine", "RTX 4090 · max $1.00 · max 60 min"],
+      ["ssh", "Installs Whisper, copies transcripts back"],
+      ["stop_session", "Done. 25 minutes, $0.21"],
     ],
-    compareTitle: "Two ways to get a job done on a GPU",
-    traditional: {
-      name: "Traditional workflow",
-      note: "You do every step by hand.",
-      steps: [
-        "Find a machine",
-        "Configure it manually",
-        "Connect",
-        "Run workload",
-        "Monitor",
-        "Shut down",
-      ],
-    },
-    agentDriven: {
-      name: "Agent-driven workflow",
-      note: "You describe the task; the agent does the rest.",
-      steps: [
-        "Describe the task",
-        "Agent finds infrastructure",
-        "Provisions",
-        "Executes",
-        "Monitors",
-        "Cleans up",
-      ],
-    },
-  },
-
-  walkthrough: {
-    title: "A Real End-to-End Example",
-    text: "One agent run, start to finish. The agent searches for an RTX 4090 within a budget, compares offers, rents the best match, connects over SSH, copies a workload, runs it, checks the logs and cost, then terminates the rental.",
-    promptLabel: "Example prompt",
-    prompt:
-      "Rent an RTX 4090 under $0.50/hour, run train.py from ./workload, and stop the machine when it finishes. Keep the total under $2.",
-    stepsLabel: "Agent run, in order",
-    steps: [
-      {
-        name: "Search for an RTX 4090 within budget",
-        tool: "search_machines",
-        output: '3 matches · RTX 4090 · 24 GB · ≤ $0.50/h',
-      },
-      {
-        name: "Compare available machines",
-        tool: "search_machines",
-        output: 'Best: 24 GB · $0.46/h · uptime 99.9% · DE',
-      },
-      {
-        name: "Rent the selected machine",
-        tool: "rent_machine",
-        output: 'session 8f2c · max_price_per_hour 0.50 · max_cost 2.00',
-      },
-      {
-        name: "Connect over SSH",
-        tool: "get_session + ssh",
-        output: 'ssh root@203.0.113.10 -p 22022',
-        ssh: true,
-      },
-      {
-        name: "Transfer the workload",
-        tool: "scp / rsync",
-        output: 'uploaded ./workload/train.py (14 KB)',
-        ssh: true,
-      },
-      {
-        name: "Execute it",
-        tool: "ssh",
-        output: 'python train.py → epoch 1/3 … epoch 3/3 done',
-        ssh: true,
-      },
-      {
-        name: "Check logs and costs",
-        tool: "get_logs, list_sessions",
-        output: 'loss 0.04 · session cost $0.31 · 41 min',
-      },
-      {
-        name: "Terminate the rental",
-        tool: "stop_session",
-        output: 'session 8f2c stopped · disk deleted',
-      },
+    market: "Marketplace",
+    // name, memory, price per hour, note after the search ("" = match)
+    machines: [
+      ["RTX 3080", "10 GB", "$0.18", "Too little memory"],
+      ["RTX 4090", "24 GB", "$0.47", ""],
+      ["RTX 5090", "32 GB", "$0.72", "Over budget"],
+      ["RTX PRO 6000", "96 GB", "$1.40", "Over budget"],
     ],
-    note: "Tool names are the server’s real tools. Outputs are illustrative; your agent follows your instructions and the limits you set.",
-    cta: "See the first-task guide",
+    states: { match: "Match", rented: "Rented", running: "Running", stopped: "Released" },
+    time: "Time",
+    cost: "Cost",
   },
-
   mcp: {
-    title: "From Natural Language to Running GPU Workloads",
-    text: "OctaSpace runs an official MCP server that lets compatible AI coding agents work with its GPU marketplace. You describe the job. The agent calls the tools, then does the work on the machine over SSH.",
-    toolLane: "MCP tools",
-    shellLane: "Your agent’s shell, over SSH",
-    flowLabel: "Agent workflow, in order",
-    start: "AI Agent",
+    title: "The Full GPU Lifecycle, Through MCP",
+    text: "From a sentence to a running workload to a clean shutdown. Your agent manages the machine with OctaSpace’s MCP tools and does the work on it from its own shell over SSH.",
+    toolLane: "MCP tool",
+    shellLane: "Agent’s shell, over SSH",
+    sends: "Agent sends",
+    returns: "Comes back",
+    sample: "Sample values in plain words, not the raw protocol.",
+    stepsLabel: "Agent workflow, in order",
     steps: [
-      { name: "Discover GPU", how: "search_machines", ssh: false, text: "Search and filter by GPU model, VRAM, price, country and uptime." },
-      { name: "Compare Offers", how: "search_machines", ssh: false, text: "The agent weighs the machines and prices the search returns." },
-      { name: "Rent Machine", how: "rent_machine", ssh: false, text: "Starts a container on the machine you picked, with time and cost limits." },
-      { name: "Connect via SSH", how: "get_session + ssh", ssh: true, text: "The session gives the SSH address. Your agent connects with your key." },
-      { name: "Execute Workload", how: "ssh, scp, rsync", ssh: true, text: "Run commands, install dependencies and copy files both ways." },
-      { name: "Monitor Costs", how: "list_sessions, get_logs", ssh: false, text: "Check running sessions, their cost and their logs." },
-      { name: "Terminate Session", how: "stop_session", ssh: false, text: "Stops the machine and deletes its disk. Copy results back first." },
+      { name: "Discover available GPUs", tool: "search_machines", ssh: false, text: "Search and filter the marketplace by GPU model, VRAM, price, country and uptime.", send: ["GPU: RTX 4090", "Memory: 16 GB or more", "Price: up to $0.60 an hour"], back: ["Matching machines", "Price, country and uptime for each"] },
+      { name: "Compare prices and locations", tool: "search_machines", ssh: false, text: "The agent weighs the offers against your task and can show you its pick before spending anything.", send: ["Your task and budget"], back: ["RTX 4090 · 24 GB · $0.47 an hour", "“Shall I rent this one?”"] },
+      { name: "Rent machines", tool: "rent_machine", ssh: false, text: "Starts a container on the chosen machine. Every rental carries its limits.", send: ["max_price_per_hour: $0.60", "max_minutes: 60", "max_cost: $1.00"], back: ["A new session, starting up"] },
+      { name: "Execute workloads through SSH", tool: "get_session + ssh", ssh: true, text: "The session reports where to connect. The agent signs in with your SSH key, copies files over, installs what it needs, runs the job and brings the results back.", send: ["Your recordings", "Install and run Whisper"], back: ["SSH host, port and user", "Transcripts in ./transcripts"] },
+      { name: "Monitor sessions and costs", tool: "list_sessions", ssh: false, text: "See which sessions are running and what each has cost so far.", send: ["Show my running sessions"], back: ["1 running", "Cost so far: $0.18"] },
+      { name: "Read logs", tool: "get_logs", ssh: false, text: "Check what the session reported when something looks slow or stuck.", send: ["Logs for this session"], back: ["Session log output"] },
+      { name: "Extend rentals", tool: "extend_session", ssh: false, text: "Move the time limit when a job needs longer. It does not raise the cost limit.", send: ["30 more minutes"], back: ["A new time limit"] },
+      { name: "Terminate rentals", tool: "stop_session", ssh: false, text: "Stops the machine and deletes its disk, so results are copied back first.", send: ["Stop this session"], back: ["Stopped after 25 minutes", "Cost: $0.21"] },
     ],
-    also: "Also available: extend_session to add time, get_balance, list_deposits and top_up.",
+    edges: [
+      { name: "Limits the agent cannot forget", text: "OctaSpace enforces the time and cost limits on every MCP rental, even if the agent quits or your laptop sleeps." },
+      { name: "An agent that can top up", text: "With its own x402 wallet, an agent can add $5 to $100 to your balance in USDC on Base." },
+      { name: "A real machine over SSH", text: "Use your own tools, libraries and scripts in the container, not a fixed set of job types." },
+    ],
+    also: "The server also offers get_balance, list_deposits and top_up.",
     overview: "Read the MCP overview",
-    connect: "Follow the connection guide",
   },
-
   clients: {
     title: "Connect Your Coding Agent",
-    text: "One server address for every client. Create an API key in the console, add your public SSH key, then add the server to your agent.",
-    endpointLabel: "MCP server (Streamable HTTP)",
-    authLabel: "Authentication header",
-    configLabel: "Minimal configuration",
-    items: [
-      { name: "Claude Code", text: "Add it with claude mcp add, or share it with your team in a project .mcp.json file." },
-      { name: "Codex", text: "Add an mcp_servers entry to ~/.codex/config.toml." },
-      { name: "Cursor", text: "Add the server to ~/.cursor/mcp.json." },
-      { name: "opencode", text: "Add it to opencode.json as a remote server." },
+    text: "Three steps, one server address for every client.",
+    steps: [
+      { name: "Create an API key", text: "In the console under Account → Credentials. Export it as OCTA_API_KEY." },
+      { name: "Add your SSH key", text: "Add your public key on the same page, so your agent can work on the machine." },
+      { name: "Add the server", text: "Pick your client below and copy its setup." },
     ],
-    configs: {
-      "Claude Code": `claude mcp add octa \\
-  --transport http \\
-  --header "Authorization: Bearer $OCTA_API_KEY" \\
-  https://api.octa.space/mcp`,
-      Codex: `[mcp_servers.octa]
-url = "https://api.octa.space/mcp"
-
-[mcp_servers.octa.http_headers]
-Authorization = "Bearer $OCTA_API_KEY"`,
-      Cursor: `{
-  "mcpServers": {
-    "octa": {
-      "url": "https://api.octa.space/mcp",
-      "headers": {
-        "Authorization": "Bearer $OCTA_API_KEY"
-      }
-    }
-  }
-}`,
-      opencode: `{
-  "$schema": "https://opencode.ai/config.json",
-  "mcp": {
-    "octa": {
-      "type": "remote",
-      "url": "https://api.octa.space/mcp",
-      "headers": {
-        "Authorization": "Bearer $OCTA_API_KEY"
-      }
-    }
-  }
-}`,
-    },
+    cursorNote: "Cursor also needs",
+    opencodeNote: "The opencode tab is for version 2. In version 1, remove the servers level.",
     other: "Other MCP clients work if they support Streamable HTTP with custom headers. Without SSH access, an agent can still search, rent, read logs and stop machines, but cannot work on them. Browser-only OAuth apps are not supported.",
     cta: "Get the exact setup for your client",
   },
-
+  walkthrough: {
+    title: "Get a Working GPU Session Now",
+    text: "Paste the prompt into a connected agent, or save the script and run it with bash. Both rent a real RTX 4090, run nvidia-smi on it and stop it.",
+    warning: "This spends real balance, up to $1. Some machines have a minimum rental of up to 60 minutes, charged even if you stop sooner.",
+    cta: "Follow the first-task guide",
+    api: "Prefer code? API quick start",
+  },
   workflows: {
     title: "Let Your Agent Manage the Infrastructure",
     text: "These are workflows you can build with the tools above. Your agent follows your instructions and permissions. OctaSpace does not run these steps on its own.",
@@ -225,7 +122,22 @@ Authorization = "Bearer $OCTA_API_KEY"`,
     ],
     more: "See more example prompts",
   },
-
+  limits: {
+    heading: "Try the limits",
+    price: "Machine and disk price",
+    maxPrice: "Maximum hourly price",
+    minutes: "Maximum duration",
+    cost: "Maximum session cost",
+    perHour: "/h",
+    min: "min",
+    refused: "Rental refused",
+    refusedText: "This machine costs more than your hourly limit, so nothing is rented and nothing is spent.",
+    stops: "The machine stops after",
+    byTime: "Your time limit is reached first.",
+    byCost: "Your cost limit is reached first.",
+    spend: "Spend at that point, about",
+    note: "An estimate. Traffic also counts toward the cost limit and can add to the final charge. Some machines have a minimum rental.",
+  },
   safety: {
     title: "Give Agents Power Without Giving Up Control",
     text: "Set limits before you let an agent provision anything on its own. Every rental through the MCP server carries them, and OctaSpace enforces them even if your laptop sleeps.",
@@ -261,32 +173,32 @@ Authorization = "Bearer $OCTA_API_KEY"`,
   },
 
   platform: {
-    title: "One Infrastructure Ecosystem. Multiple Services.",
-    text: "OctaSpace is more than a GPU rental marketplace. The MCP server covers compute. The other services are used through the REST API, SDKs or the console.",
-    head: ["Service", "What it does", "MCP server", "Other ways in"],
-    yes: "Yes",
-    no: "No",
-    rows: [
-      ["Compute", "Rent GPU machines and execute workloads.", true, "REST API, SDKs, CLI, console"],
-      ["Rendering", "Distributed rendering through OctaRender.", false, "REST API, SDKs, console"],
-      ["VPN", "Network access from other locations through OctaVPN.", false, "REST API, JavaScript SDK, console"],
-      ["Hosting", "GPU owners offer their machines and set their services and prices.", false, "Console. API, SDKs and CLI cover node status, prices and availability."],
-    ] as [string, string, boolean, string][],
+    title: "One API. Multiple Infrastructure Services.",
+    text: "OctaSpace is more than GPU rental. One account and one API key open compute, rendering, VPN and hosting.",
+    hub: "One API key",
+    mcpAndApi: "MCP + REST API",
+    apiOnly: "REST API",
+    ways: "Also through",
+    services: [
+      { name: "Compute", text: "Discover, rent and manage GPU machines.", can: ["Search rentable machines", "Start one or many sessions", "Read logs and stop"], ways: "SDKs, CLI, console" },
+      { name: "Rendering", text: "Access distributed rendering through OctaRender.", can: ["List render nodes", "Start one or many render sessions", "Billed by the hour"], ways: "SDKs, console" },
+      { name: "VPN", text: "Access the network from other locations through OctaVPN.", can: ["List VPN nodes and protocols", "Start a session and get its config", "Billed by traffic"], ways: "JavaScript SDK, console" },
+      { name: "Hosting", text: "Manage the machines you host on OctaSpace.", can: ["List and inspect your nodes", "Change prices", "Take nodes off rent or offer them again"], ways: "SDKs, CLI, console" },
+    ],
+    note: "The MCP server covers compute today. Rendering, VPN and hosting are reached through the REST API and the other routes shown, not through MCP.",
   },
-
   developers: {
     title: "Built for Developers and Automation",
     text: "Prefer code to conversation? Call the platform directly.",
     items: [
-      { name: "REST API", text: "JSON over HTTPS at api.octa.space, authenticated with a bearer API key.", href: aiAgentsDocs.api },
-      { name: "OpenAPI", text: "A published schema and interactive explorer. Generate a client for other languages.", href: aiAgentsDocs.openapi },
+      { name: "REST API", text: "JSON over HTTPS at api.octa.space, with a bearer API key.", href: aiAgentsDocs.api },
+      { name: "OpenAPI", text: "Published schema and explorer. Generate a client in other languages.", href: aiAgentsDocs.openapi },
       { name: "Official SDKs", text: "Go and JavaScript/TypeScript.", href: aiAgentsDocs.sdks },
-      { name: "CLI", text: "The octa command line tool rents machines, manages sessions and hosted nodes.", href: aiAgentsDocs.cli },
+      { name: "CLI", text: "Rent machines and manage sessions and nodes with octa.", href: aiAgentsDocs.cli },
       { name: "MCP server", text: "The agent interface described on this page.", href: aiAgentsDocs.overview },
     ],
     cta: "Open the developer docs",
   },
-
   faq: {
     title: "AI agent questions",
     items: [
