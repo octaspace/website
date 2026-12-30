@@ -1,5 +1,6 @@
 "use client";
 
+import { convertCopy } from "@/components/site/mining-convert-copy";
 import { useEffect, useState } from "react";
 
 import { miningTools } from "@/components/site/mining-copy-tools";
@@ -117,9 +118,9 @@ export default function MiningCalculator({ initial, locale }: { initial: GpuStat
         <a
           href={consoleMining}
           {...linkTarget(consoleMining)}
-          className="underline underline-offset-4"
+          className="bg-foreground text-background hover:bg-foreground/85 mt-2 inline-flex h-12 items-center justify-center rounded-lg px-7 font-semibold transition-colors"
         >
-          {t.nodes}
+          {gpu ? `${convertCopy[locale].rent.replace("{g}", n > 1 ? `${n}× ${gpu.label}` : gpu.label)} →` : t.nodes}
         </a>
       </div>
     </div>

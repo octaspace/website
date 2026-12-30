@@ -1,3 +1,4 @@
+import { convertCopy } from "@/components/site/mining-convert-copy";
 import { consoleMining } from "@/components/site/mining-links";
 import { miningTools } from "@/components/site/mining-copy-tools";
 import type { Locale } from "@/lib/i18n";
@@ -60,7 +61,7 @@ export default function MiningMarket({ stats, gpus, locale }: { stats: NetworkSt
                     </span>
                     <span className="text-muted-foreground w-20 text-xs tabular-nums">{t.free.replace("{n}", String(g.available)).replace("{m}", String(g.total))}</span>
                   </span>
-                  <span className="text-muted-foreground text-right text-sm tabular-nums">{t.from.replace("{n}", `$${g.price!.toFixed(2)}`)}</span>
+                  <span className="text-muted-foreground text-right text-sm tabular-nums">{t.from.replace("{n}", `$${g.price!.toFixed(2)}`)}<span className="text-brand block text-xs font-semibold">{convertCopy[locale].row} →</span></span>
                 </a>
               </li>
             ))}

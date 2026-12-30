@@ -2,6 +2,8 @@ import { consoleMining } from "@/components/site/mining-links";
 import { ArrowUpRight, BookOpen, Cpu } from "lucide-react";
 
 import { AudienceArt, CostArt, EarnArt, GpuCpuArt, MarketplaceArt, MultiGpuArt, NotCloudArt, PowerArt, SingleGpuArt, stepArt, VignetteCard } from "@/components/site/mining-cards";
+import { MiningSticky } from "@/components/site/mining-convert";
+import MiningPicker from "@/components/site/mining-picker";
 import MiningFacts from "@/components/site/mining-facts";
 import { miningSections } from "@/components/site/mining-copy-sections";
 import { miningFaq } from "@/components/site/mining-copy-faq";
@@ -111,14 +113,8 @@ export default async function MiningPage({ locale }: { locale: Locale }) {
             <p className="text-muted-foreground max-w-xl text-lg">
               {copy.subtitle}
             </p>
-            <div className="flex flex-wrap gap-4">
-              <Button variant="glow" size="lg" asChild>
-                <a href={rent} {...linkTarget(rent)}>{copy.cta}</a>
-              </Button>
-              <Button variant="outline" size="lg" asChild>
-                <a href="#how">{copy.how}</a>
-              </Button>
-            </div>
+            <MiningPicker initial={gpus} locale={locale} href={rent} />
+            <a href="#how" className="text-muted-foreground hover:text-foreground text-sm underline underline-offset-4">{copy.how}</a>
           </div>
           {art.hero ? (
             <ArtSlot src={art.hero} alt="Mining on OctaSpace" icon={Cpu} className="aspect-[4/3]" />
@@ -128,6 +124,8 @@ export default async function MiningPage({ locale }: { locale: Locale }) {
         </div>
         <MiningFacts />
       </Section>
+
+      <MiningSticky initial={gpus} locale={locale} href={rent} label={copy.cta} />
 
       <Cards
         title={cards[0]}

@@ -25,7 +25,8 @@ export function Pipeline() {
           </rect>
         ))}
       </svg>
-      <div className="absolute inset-y-[12%] left-[28%] w-[44%]"><MiningGpuModel /></div>
+      {/* The card is about twice as wide as tall, so zoom out to fit this narrow slot. */}
+      <div className="absolute inset-y-[12%] left-[24%] w-[52%]"><MiningGpuModel zoom={0.72} /></div>
     </div>
   );
 }
