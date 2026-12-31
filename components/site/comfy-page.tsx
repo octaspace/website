@@ -224,7 +224,7 @@ export default async function ComfyPage({ locale }: { locale: Locale }) {
           <h2 className={heading}>{t[29]}</h2>
           <iframe
             className="border-brand/30 aspect-video w-full rounded-2xl border [box-shadow:0_30px_100px_-30px_var(--brand)]"
-            src="https://www.youtube-nocookie.com/embed/tvmYmwtwLeA"
+            src="https://www.youtube-nocookie.com/embed/tvmYmwtwLeA?enablejsapi=1"
             title={tr(locale, "OctaSpace ComfyUI video tutorial")}
             loading="lazy"
             allow="encrypted-media; picture-in-picture; fullscreen"

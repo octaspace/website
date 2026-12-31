@@ -207,7 +207,7 @@ export default async function MiningPage({ locale }: { locale: Locale }) {
           <h2 className={heading}>{t[13]}</h2>
           <iframe
             className="border-border/15 aspect-video w-full rounded-2xl border"
-            src="https://www.youtube-nocookie.com/embed/3T6hv4JVMDs"
+            src="https://www.youtube-nocookie.com/embed/3T6hv4JVMDs?enablejsapi=1"
             title={tr(locale, "Mine crypto without buying a GPU: OctaSpace tutorial")}
             loading="lazy"
             allow="encrypted-media; picture-in-picture; fullscreen"

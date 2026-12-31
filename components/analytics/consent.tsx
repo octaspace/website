@@ -17,6 +17,8 @@ import type { Dictionary } from "@/lib/i18n";
 
 const GA_ID = "G-CQJXWVFMH5";
 const STORAGE_KEY = "octa-cookie-consent";
+// Microsoft Clarity project ID (heatmaps and session recordings). Empty keeps it off.
+const CLARITY_ID = "";
 // Raise when the banner's text changes what is asked: older answers are
 // then asked again.
 const CONSENT_VERSION = 1;
@@ -123,8 +125,22 @@ async function needsConsent(): Promise<boolean> {
   }
 }
 
+// Same rule as Google Analytics: this only runs where loadAnalytics() does.
+function loadClarity() {
+  const w = gtagWindow();
+  if (!CLARITY_ID || w.clarity) return;
+  const clarity = (...args: unknown[]) => ((clarity as { q?: unknown[] }).q ??= []).push(args);
+  w.clarity = clarity;
+  clarity("consentv2", { ad_Storage: "denied", analytics_Storage: "granted" });
+  const script = document.createElement("script");
+  script.async = true;
+  script.src = `https://www.clarity.ms/tag/${CLARITY_ID}`;
+  document.head.appendChild(script);
+}
+
 function loadAnalytics() {
   const w = gtagWindow();
+  loadClarity();
   w[`ga-disable-${GA_ID}`] = false;
   if (w.octaGaLoaded) return;
   w.octaGaLoaded = true;
@@ -147,6 +163,7 @@ function loadAnalytics() {
 // After a Reject that follows an Accept: stop sending and drop GA's cookies.
 function stopAnalytics() {
   gtagWindow()[`ga-disable-${GA_ID}`] = true;
+  (gtagWindow().clarity as ((...args: unknown[]) => void) | undefined)?.("consent", false);
   const host = window.location.hostname;
   const domains = [host, `.${host.replace(/^www\./, "")}`];
   document.cookie
@@ -161,6 +178,49 @@ function stopAnalytics() {
     });
 }
 
+// Our other products and the docs: AI Studio, the installation guide and so on.
+function trackProductClick(w: GtagWindow, link: HTMLAnchorElement, url: URL) {
+  if (!url.hostname.endsWith(".octa.space")) return;
+  w.gtag!("event", url.hostname.startsWith("docs.") ? "docs_click" : "product_click", {
+    placement:
+      link.closest<HTMLElement>("[data-placement]")?.dataset.placement ??
+      link.closest<HTMLElement>("section[id]")?.id ??
+      "other",
+    link_url: link.href.split(/[?#]/)[0],
+  });
+}
+
+// One event per page when someone tries a calculator. No values are sent.
+function trackCalculators() {
+  const used = new Set<string>();
+  const onChange = (event: Event) => {
+    const w = gtagWindow();
+    if (!w.octaGaLoaded || w[`ga-disable-${GA_ID}`] || !w.gtag) return;
+    if (!(event.target as Element | null)?.closest?.("#calculator")) return;
+    const page = window.location.pathname;
+    if (used.has(page)) return;
+    used.add(page);
+    w.gtag("event", "calculator_use");
+  };
+  document.addEventListener("change", onChange, true);
+  return () => document.removeEventListener("change", onChange, true);
+}
+
+// Which questions people open, to show what the pages leave unclear.
+function trackQuestions() {
+  const onToggle = (event: Event) => {
+    const w = gtagWindow();
+    if (!w.octaGaLoaded || w[`ga-disable-${GA_ID}`] || !w.gtag) return;
+    const item = event.target;
+    if (!(item instanceof HTMLDetailsElement) || !item.open) return;
+    const question = item.querySelector("summary")?.textContent?.trim().slice(0, 100);
+    w.gtag("event", "faq_open", { question });
+  };
+  // "toggle" does not bubble, so listen in the capture phase.
+  document.addEventListener("toggle", onToggle, true);
+  return () => document.removeEventListener("toggle", onToggle, true);
+}
+
 // Which link to the console was used, by its place on the page (the nearest
 // `data-placement`). An event, not UTM: UTM on a link from octa.space would
 // turn the console's `internal_landing` channel into `referral`.
@@ -172,10 +232,14 @@ function trackConsoleClicks() {
     const link = (event.target as Element | null)?.closest?.("a[href]");
     if (!(link instanceof HTMLAnchorElement)) return;
     const url = new URL(link.href);
-    if (url.host !== consoleHost) return;
+    if (url.host !== consoleHost) {
+      trackProductClick(w, link, url);
+      return;
+    }
     const origin = new URLSearchParams(url.hash.slice(1)).get("octa_origin");
     const placement =
       link.closest<HTMLElement>("[data-placement]")?.dataset.placement ??
+      link.closest<HTMLElement>("section[id]")?.id ??
       "other";
     w.gtag("event", "console_click", {
       placement,
@@ -210,10 +274,14 @@ export default function CookieConsent({ t }: { t: Dictionary["consent"] }) {
     const reopen = () => setOpen(true);
     window.addEventListener(OPEN_COOKIE_SETTINGS, reopen);
     const untrack = trackConsoleClicks();
+    const untrackCalculators = trackCalculators();
+    const untrackQuestions = trackQuestions();
     return () => {
       cancelled = true;
       window.removeEventListener(OPEN_COOKIE_SETTINGS, reopen);
       untrack();
+      untrackCalculators();
+      untrackQuestions();
     };
   }, []);
 

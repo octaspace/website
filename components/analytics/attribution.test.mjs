@@ -96,3 +96,21 @@ test("unmarked direct and campaign links keep different signals", () => {
     cube + "/#octa_origin=&landing=%2F&at=100",
   );
 });
+
+test("every page under app/ counts as an entry page", async () => {
+  const { readdirSync } = await import("node:fs");
+  const files = readdirSync(new URL("../../app", import.meta.url), { recursive: true });
+  const paths = files
+    .map((file) => file.replaceAll("\\", "/"))
+    .filter((file) => file.endsWith("/page.tsx") && !file.includes("[gpu]"))
+    .flatMap((file) => {
+      const path = "/" + file.replace(/\([^)]*\)\//g, "").replace(/\/?page\.tsx$/, "");
+      return path.includes("[locale]")
+        ? ["de", "it", "ru", "uk", "zh"].map((l) => path.replace("[locale]", l))
+        : [path];
+    });
+  for (const path of paths) {
+    const url = new URL(path.replace(/\/$/, "") || "/", "https://octa.space");
+    assert.equal(entry(url, "", 100)?.landing, url.pathname, `add ${url.pathname} to LANDINGS`);
+  }
+});
