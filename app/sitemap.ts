@@ -32,6 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...localized(miningPath),
     ...Object.keys(gpuData).flatMap((gpu) => localized((locale) => gpuPath(locale, gpu))),
     ...localized((locale) => (locale === "en" ? "/ai-inference" : `/${locale}/ai-inference`)),
+    { url: absolute("/gpu-marketplace") },
     ...localized(hostPath),
     ...localized(comfyPath),
     ...localized(storagePath),

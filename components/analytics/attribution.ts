@@ -6,7 +6,7 @@ const LOCALES = ["", "/de", "/it", "/ru", "/uk", "/zh"];
 // Every page under app/. Add new ones here, and to cube's list.
 const PAGES = [
   "", "/ai-agents", "/ai-fine-tuning", "/ai-inference", "/comfyui",
-  "/gpu-mining", "/gpu/h100", "/gpu/rtx-4090", "/gpu/rtx-5090",
+  "/gpu-marketplace", "/gpu-mining", "/gpu/h100", "/gpu/rtx-4090", "/gpu/rtx-5090",
   "/gpu/rtx-pro-6000", "/host-gpu", "/persistent-storage",
 ];
 const LANDINGS = LOCALES.flatMap((locale) => PAGES.map((page) => locale + page || "/"));
