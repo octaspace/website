@@ -1,8 +1,12 @@
 .progress { width: 100%; transform-origin: left; animation: fill 7s linear both; }
-.zoom { animation: arrive 0.6s ease-out both; }
+.zoom { --end: 1.35; animation: arrive 0.6s ease-out both; }
+/* Phones start closer in, so the interface can be read. */
+@media (max-width: 639px) {
+  .zoom { --end: calc(var(--mz, 1) * 1.15); transform: scale(var(--mz, 1)); }
+}
 @media (prefers-reduced-motion: no-preference) {
   .zoom { animation: arrive 0.6s ease-out both, push 6s 0.8s ease-in-out forwards; }
 }
 @keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes arrive { from { opacity: 0; } to { opacity: 1; } }
-@keyframes push { to { transform: scale(1.35); } }
+@keyframes push { to { transform: scale(var(--end)); } }

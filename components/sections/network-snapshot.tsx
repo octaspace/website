@@ -1,5 +1,6 @@
 "use client";
 
+import StickyCta from "@/components/site/sticky-cta";
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 
 import { pulseGpuUrl, siteConfig } from "@/config/site";
@@ -13,7 +14,6 @@ import {
 } from "@/lib/octa-network";
 import { linkTarget } from "@/lib/utils";
 
-import Pricing from "./pricing/custom";
 import Stats from "./stats/default";
 import StatsGridBoxed from "./stats/grid-boxed";
 
@@ -186,35 +186,66 @@ export function NetworkPricing({
   t: Dictionary["pricing"];
   className?: string;
 }) {
-  const plans = offered(useNetworkSnapshot().gpus)
-    .slice(0, PRICING_CARDS)
-    .map((gpu) => ({
-      name: gpu.label,
-      description: format(t.available, { count: gpu.available }),
-      price: dollars(gpu.price),
-      priceLabel: t.from,
-      priceNote: t.perHour,
-      detailsHref: pulseGpuUrl(gpu.model),
-      detailsLabel: t.details,
-      cta: {
-        label: t.rent,
-        href: siteConfig.console.compute,
-        variant: "glow" as const,
-      },
-    }));
+  const cards = offered(useNetworkSnapshot().gpus).slice(0, PRICING_CARDS);
 
-  if (plans.length === 0) {
+  if (cards.length === 0) {
     return null;
   }
 
   return (
-    <Pricing
-      title={t.title}
-      description={t.description}
-      plans={plans}
-      more={{ label: t.more, href: siteConfig.console.pulse }}
-      className={className}
-    />
+    <section className={`px-4 py-12 sm:py-20 ${className ?? ""}`}>
+      <div className="max-w-container mx-auto flex flex-col gap-10">
+        <div className="flex flex-col items-center gap-4 text-center">
+          <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-5xl">{t.title}</h2>
+          <p className="text-muted-foreground max-w-2xl text-lg text-balance">{t.description}</p>
+        </div>
+        <ul className="grid grid-cols-[repeat(auto-fill,minmax(13.5rem,1fr))] gap-3">
+          {cards.map((gpu) => {
+            const scarce = gpu.available <= 3;
+            return (
+              <li
+                key={gpu.model}
+                className={`group bg-foreground/[0.03] hover:border-brand/60 flex flex-col gap-4 rounded-2xl border p-5 transition duration-300 hover:-translate-y-1 motion-reduce:transform-none ${scarce ? "border-brand/40" : "border-foreground/10"}`}
+              >
+                <h3 className="min-h-10 leading-5 font-semibold">{gpu.label}</h3>
+                <div>
+                  <span className="text-muted-foreground block text-xs">{t.from}</span>
+                  <p className="flex items-baseline gap-1.5">
+                    <strong className="text-4xl font-semibold tracking-tight tabular-nums">${dollars(gpu.price)}</strong>
+                    <span className="text-muted-foreground text-sm">{t.perHour}</span>
+                  </p>
+                </div>
+                <p className={`flex items-center gap-2 text-xs ${scarce ? "text-brand font-semibold" : "text-muted-foreground"}`}>
+                  <span aria-hidden className={`size-2 rounded-full ${scarce ? "bg-brand motion-safe:animate-pulse" : "bg-foreground/40"}`} />
+                  {format(t.available, { count: gpu.available })}
+                </p>
+                <a
+                  href={siteConfig.console.compute}
+                  {...linkTarget(siteConfig.console.compute)}
+                  className="border-foreground/20 group-hover:bg-foreground group-hover:text-background inline-flex min-h-11 items-center justify-center rounded-lg border text-sm font-semibold transition-colors"
+                >
+                  {t.rent}
+                </a>
+                <a
+                  href={pulseGpuUrl(gpu.model)}
+                  {...linkTarget(pulseGpuUrl(gpu.model))}
+                  className="text-muted-foreground hover:text-foreground -mt-2 text-center text-xs underline-offset-4 hover:underline"
+                >
+                  {t.details}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+        <a
+          href={siteConfig.console.pulse}
+          {...linkTarget(siteConfig.console.pulse)}
+          className="self-center text-sm font-medium underline underline-offset-4"
+        >
+          {t.more}
+        </a>
+      </div>
+    </section>
   );
 }
 
@@ -259,4 +290,57 @@ export function HostEarnings({ t }: { t: Dictionary["host"] }) {
       <p className="text-muted-foreground text-xs">{t.earningsNote}</p>
     </div>
   );
+}
+
+// Words for the urgency band and the sticky button. {n} is a count.
+const urgency: Record<string, { started: string; lead: string; left: string; cta: string; note: string }> = {
+  en: { started: "{n} sessions started in the last 24 hours", lead: "Renters are picking machines while you read. These are running low:", left: "{n} left", cta: "Grab a GPU", note: "free right now" },
+  de: { started: "{n} Sitzungen in den letzten 24 Stunden gestartet", lead: "Während du liest, werden Rechner vergeben. Hier wird es knapp:", left: "noch {n}", cta: "GPU sichern", note: "jetzt frei" },
+  it: { started: "{n} sessioni avviate nelle ultime 24 ore", lead: "Mentre leggi, le macchine vengono scelte. Queste stanno finendo:", left: "ne restano {n}", cta: "Prendi una GPU", note: "libere ora" },
+  uk: { started: "{n} сесій запущено за останні 24 години", lead: "Поки ви читаєте, машини розбирають. Цих залишилося мало:", left: "лишилось: {n}", cta: "Взяти GPU", note: "вільно зараз" },
+  ru: { started: "{n} сессий запущено за последние 24 часа", lead: "Пока вы читаете, машины разбирают. Этих осталось мало:", left: "осталось: {n}", cta: "Взять GPU", note: "свободно сейчас" },
+  zh: { started: "过去 24 小时启动了 {n} 个会话", lead: "您浏览时，机器正在被租走。以下型号所剩不多：", left: "剩 {n}", cta: "立即租用 GPU", note: "当前空闲" },
+};
+
+/* Live demand and the scarcest cards. Shows nothing without real figures. */
+export function DemandBand({ locale, href }: { locale: string; href: string }) {
+  const { network, gpus } = useNetworkSnapshot();
+  const t = urgency[locale] ?? urgency.en;
+  if (!network?.sessionsDay) return null;
+  // gpus arrive fastest first, so the strongest scarce cards lead.
+  const scarce = gpus.filter((g) => g.price && g.available > 0 && g.available <= 3).slice(0, 3);
+
+  return (
+    <div className="px-4 py-6">
+      <div className="max-w-container border-brand/30 bg-brand/5 mx-auto flex flex-col items-center gap-4 rounded-2xl border px-5 py-8 text-center">
+        <p className="flex items-center gap-3 text-xl font-semibold text-balance sm:text-3xl">
+          <span aria-hidden className="bg-brand size-2.5 shrink-0 rounded-full motion-safe:animate-pulse" />
+          {t.started.replace("{n}", network.sessionsDay.toLocaleString(locale))}
+        </p>
+        {scarce.length > 0 && (
+          <>
+            <p className="text-muted-foreground">{t.lead}</p>
+            <ul className="flex flex-wrap justify-center gap-2">
+              {scarce.map((g) => (
+                <li key={g.model} className="border-foreground/15 bg-background rounded-full border px-4 py-2 text-sm">
+                  <strong>{g.label}</strong>
+                  <span className="text-brand ml-2 font-semibold">{t.left.replace("{n}", String(g.available))}</span>
+                  <span className="text-muted-foreground ml-2">${g.price!.toFixed(2)}/h</span>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+        <a href={href} target="_blank" rel="noopener" className="bg-foreground text-background inline-flex min-h-12 items-center rounded-lg px-7 font-semibold">{t.cta} →</a>
+      </div>
+    </div>
+  );
+}
+
+export function DemandSticky({ locale, href }: { locale: string; href: string }) {
+  const { gpus } = useNetworkSnapshot();
+  const t = urgency[locale] ?? urgency.en;
+  const top = gpus.find((g) => g.price && g.available > 0);
+  if (!top) return null;
+  return <StickyCta href={href} label={t.cta} note={`${top.label}: ${top.available} ${t.note}, $${top.price!.toFixed(2)}/h`} />;
 }

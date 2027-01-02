@@ -8,6 +8,7 @@ import { gpuPath } from "@/components/site/gpu-copy";
 import { hostPath } from "@/components/site/host-copy";
 import { gpuData } from "@/components/site/gpu-data";
 import { miningPath } from "@/components/site/mining-copy";
+import { marketplacePath } from "@/components/site/marketplace-copy";
 import { type Locale, localePath, locales, localeTags } from "@/lib/i18n";
 
 // Built once into out/sitemap.xml (static export).
@@ -32,7 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...localized(miningPath),
     ...Object.keys(gpuData).flatMap((gpu) => localized((locale) => gpuPath(locale, gpu))),
     ...localized((locale) => (locale === "en" ? "/ai-inference" : `/${locale}/ai-inference`)),
-    { url: absolute("/gpu-marketplace") },
+    ...localized(marketplacePath),
     ...localized(hostPath),
     ...localized(comfyPath),
     ...localized(storagePath),

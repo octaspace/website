@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import {
   Blocks,
   Box,
@@ -35,6 +36,8 @@ import { hostPath } from "@/components/site/host-copy";
 import HostSection from "@/components/sections/host/default";
 import Items from "@/components/sections/items/default-brand";
 import {
+  DemandBand,
+  DemandSticky,
   HeroOffer,
   NetworkPricing,
   NetworkSnapshotProvider,
@@ -83,6 +86,15 @@ export default async function HomePage({ locale }: { locale: Locale }) {
     </video>
   );
 
+  // /gpu-marketplace is English only for now.
+  const marketplaceLink = (label: string) =>
+    locale === "en" ? (
+      // h-auto and wrapping let the longest label fit a phone screen.
+      <Button variant="outline" asChild className="relative z-10 h-auto min-h-11 max-w-full whitespace-normal">
+        <a href="/gpu-marketplace">{label} →</a>
+      </Button>
+    ) : null;
+
   return (
     <NetworkSnapshotProvider initialSnapshot={networkSnapshot}>
       <script
@@ -116,6 +128,9 @@ export default async function HomePage({ locale }: { locale: Locale }) {
           />
         </div>
         <NetworkStatsGridBoxed t={t.stats} intl={intl} />
+        <div data-placement="demand" className="contents">
+          <DemandBand locale={locale} href={siteConfig.console.compute} />
+        </div>
         <div data-placement="features" className="contents">
           <BentoGrid
             title={t.platform.title}
@@ -124,9 +139,10 @@ export default async function HomePage({ locale }: { locale: Locale }) {
               {
                 title: t.platform.marketplace.title,
                 description: (
-                  <p className="max-w-[320px] lg:max-w-[460px]">
-                    {t.platform.marketplace.description}
-                  </p>
+                  <div className="flex max-w-[320px] flex-col items-start gap-2 lg:max-w-[460px]">
+                    <p>{t.platform.marketplace.description}</p>
+                    {marketplaceLink("Explore the GPU Marketplace")}
+                  </div>
                 ),
                 visual: (
                   <div className="min-h-[240px] grow basis-0 sm:p-4 md:min-h-[320px] md:py-12 lg:min-h-[360px]">
@@ -300,6 +316,12 @@ export default async function HomePage({ locale }: { locale: Locale }) {
             },
           ]}
         />
+        {locale === "en" && (
+          // Pulled up into the workflow section's bottom padding.
+          <p className="-mt-6 px-4 pb-8 text-center sm:-mt-10 md:-mt-14">
+            {marketplaceLink("See how the GPU marketplace works")}
+          </p>
+        )}
         <AgentsSection t={t.agents} />
         <Items
           title={t.features.title}
@@ -316,6 +338,11 @@ export default async function HomePage({ locale }: { locale: Locale }) {
         </div>
         <div data-placement="pricing" className="contents">
           <NetworkPricing t={t.pricing} className="pt-0 pb-8" />
+          {locale === "en" && (
+            <p className="px-4 pb-10 text-center">
+              {marketplaceLink("Explore all available GPUs and marketplace features")}
+            </p>
+          )}
         </div>
         <div data-placement="host" className="contents">
           <HostSection t={t.host} />
@@ -348,6 +375,9 @@ export default async function HomePage({ locale }: { locale: Locale }) {
           description={<p>{t.vpn.description}</p>}
         />
         <FAQ t={t.faq} />
+        <div data-placement="sticky" className="contents">
+          <DemandSticky locale={locale} href={siteConfig.console.compute} />
+        </div>
         <div data-placement="cta" className="contents">
           <CTA
             title={t.cta.title}

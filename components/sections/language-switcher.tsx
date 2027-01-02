@@ -20,6 +20,7 @@ import { comfyPath } from "../site/comfy-copy";
 import { hostPath } from "../site/host-copy";
 import { gpuPath } from "../site/gpu-copy";
 import { miningPath } from "../site/mining-copy";
+import { marketplacePath } from "../site/marketplace-copy";
 import Flag from "../logos/flags";
 
 // The navbar's language menu: the current language's flag (and code from sm
@@ -45,6 +46,7 @@ export default function LanguageSwitcher({
   const onStorage = usePathname().replace(/\/$/, "").endsWith("/persistent-storage");
   const onComfy = usePathname().replace(/\/$/, "").endsWith("/comfyui");
   const onMining = usePathname().replace(/\/$/, "").endsWith("/gpu-mining");
+  const onMarket = usePathname().replace(/\/$/, "").endsWith("/gpu-marketplace");
   const [place, setPlace] = useState<Place | null>(null);
   const button = useRef<HTMLButtonElement>(null);
   const list = useRef<HTMLUListElement>(null);
@@ -113,7 +115,7 @@ export default function LanguageSwitcher({
             {locales.map((locale) => (
               <li key={locale}>
                 <a
-                  href={onAgents ? (aiAgentsLocales.includes(locale) ? aiAgentsPath(locale) : localePath(locale)) : onStorage ? storagePath(locale) : onTune ? finetunePath(locale) : onHost ? hostPath(locale) : gpu ? gpuPath(locale, gpu) : onMining ? miningPath(locale) : onComfy ? comfyPath(locale) : onAi ? `${localePath(locale).replace(/\/$/, "")}/ai-inference` : localePath(locale)}
+                  href={onMarket ? marketplacePath(locale) : onAgents ? (aiAgentsLocales.includes(locale) ? aiAgentsPath(locale) : localePath(locale)) : onStorage ? storagePath(locale) : onTune ? finetunePath(locale) : onHost ? hostPath(locale) : gpu ? gpuPath(locale, gpu) : onMining ? miningPath(locale) : onComfy ? comfyPath(locale) : onAi ? `${localePath(locale).replace(/\/$/, "")}/ai-inference` : localePath(locale)}
                   hrefLang={localeTags[locale].lang}
                   lang={localeTags[locale].lang}
                   aria-current={locale === current ? "page" : undefined}

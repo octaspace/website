@@ -1,0 +1,6 @@
+.track { display: flex; width: max-content; animation: slide 40s linear infinite; }
+.ticker:hover .track { animation-play-state: paused; }
+@keyframes slide { to { transform: translateX(-50%); } }
+.sweep { position: absolute; inset: 0 auto 0 -40%; width: 40%; pointer-events: none; background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--brand) 16%, transparent), transparent); animation: sweep 2.4s ease-out; }
+@keyframes sweep { to { transform: translateX(350%); } }
+@media (prefers-reduced-motion: reduce) { .track { animation: none; } .sweep { display: none; } }
